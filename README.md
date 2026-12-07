@@ -60,47 +60,119 @@ Imported configurations are analyzed **locally**. Optional device-specification 
 
 ## Screenshots
 
-<table>
-  <tr>
-    <td width="50%" align="center"><b>Site map built from an Auvik site export</b><br><img src="docs/images/site-map.png" alt="Site map with a firewall, core switch and access switches"></td>
-    <td width="50%" align="center"><b>Interfaces at a glance with stack member port layouts</b><br><img src="docs/images/interfaces-at-a-glance.png" alt="Interfaces at a glance with stack member port layouts"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Aligned text comparison with change map</b><br><img src="docs/images/compare-text.png" alt="Aligned text comparison with change map"></td>
-    <td align="center"><b>Configuration review findings</b><br><img src="docs/images/config-review.png" alt="Configuration review findings"></td>
-  </tr>
-</table>
+<details>
+<summary>Site map built from an Auvik site export</summary>
+
+<img src="docs/images/site-map.png" alt="Site map with a firewall, core switch and access switches">
+
+</details>
+
+<details>
+<summary>Interfaces at a glance with stack member port layouts</summary>
+
+<img src="docs/images/interfaces-at-a-glance.png" alt="Interfaces at a glance with stack member port layouts">
+
+</details>
+
+<details>
+<summary>Aligned text comparison with change map</summary>
+
+<img src="docs/images/compare-text.png" alt="Aligned text comparison with change map">
+
+</details>
+
+<details>
+<summary>Configuration review findings</summary>
+
+<img src="docs/images/config-review.png" alt="Configuration review findings">
+
+</details>
 
 <details>
 <summary><b>More screenshots</b></summary>
 
 ### Find useful settings
 
-<table>
-  <tr><td width="50%"><b>Configuration sections with related records</b><br><img src="docs/images/configuration-sections.png" alt="Configuration sections with related records" width="440"></td><td width="50%"><b>Object details with source and copy actions</b><br><img src="docs/images/object-details.png" alt="Object details with source and copy actions" width="440"></td></tr>
-  <tr><td width="50%"><b>Interface table with VLAN membership</b><br><img src="docs/images/interface-table.png" alt="Interface table with VLAN membership" width="440"></td><td width="50%"><b>Compact interface map</b><br><img src="docs/images/network-map.png" alt="Compact interface map" width="440"></td></tr>
-</table>
+<details>
+<summary>Configuration sections with related records</summary>
 
-**Search results across fields, objects and source**
+<img src="docs/images/configuration-sections.png" alt="Configuration sections with related records">
 
-<img src="docs/images/global-search.png" alt="Search results across fields, objects and source" width="900">
+</details>
+
+<details>
+<summary>Object details with source and copy actions</summary>
+
+<img src="docs/images/object-details.png" alt="Object details with source and copy actions">
+
+</details>
+
+<details>
+<summary>Interface table with VLAN membership</summary>
+
+<img src="docs/images/interface-table.png" alt="Interface table with VLAN membership">
+
+</details>
+
+<details>
+<summary>Compact interface map</summary>
+
+<img src="docs/images/network-map.png" alt="Compact interface map">
+
+</details>
+
+<details>
+<summary>Search results across fields, objects and source</summary>
+
+<img src="docs/images/global-search.png" alt="Search results across fields, objects and source">
+
+</details>
 
 ### Site and live data
 
-<table>
-  <tr><td width="50%"><b>Live link state and neighbors on the interface table</b><br><img src="docs/images/live-interfaces.png" alt="Interface table with live link state and connected devices" width="440"></td><td width="50%"><b>Plain-language change summary</b><br><img src="docs/images/change-summary.png" alt="Plain-language change summary" width="440"></td></tr>
-</table>
+<details>
+<summary>Live link state and neighbors on the interface table</summary>
 
-**Common settings, VLANs and addressing across every open configuration**
+<img src="docs/images/live-interfaces.png" alt="Interface table with live link state and connected devices">
 
-<img src="docs/images/site-overview.png" alt="Site overview comparing settings across three switches" width="900">
+</details>
+
+<details>
+<summary>Plain-language change summary</summary>
+
+<img src="docs/images/change-summary.png" alt="Plain-language change summary">
+
+</details>
+
+<details>
+<summary>Common settings, VLANs and addressing across every open configuration</summary>
+
+<img src="docs/images/site-overview.png" alt="Site overview comparing settings across three switches">
+
+</details>
 
 ### Compare, review and export
 
-<table>
-  <tr><td width="50%"><b>Side-by-side configuration object comparison</b><br><img src="docs/images/compare-configurations.png" alt="Side-by-side configuration object comparison" width="440"></td><td width="50%"><b>Convert and export with redaction</b><br><img src="docs/images/convert-and-export.png" alt="Convert and export with redaction" width="440"></td></tr>
-  <tr><td width="50%"><b>Printable client report</b><br><img src="docs/images/client-report.png" alt="Printable client report" width="440"></td><td width="50%"></td></tr>
-</table>
+<details>
+<summary>Side-by-side configuration object comparison</summary>
+
+<img src="docs/images/compare-configurations.png" alt="Side-by-side configuration object comparison">
+
+</details>
+
+<details>
+<summary>Convert and export with redaction</summary>
+
+<img src="docs/images/convert-and-export.png" alt="Convert and export with redaction">
+
+</details>
+
+<details>
+<summary>Printable client report</summary>
+
+<img src="docs/images/client-report.png" alt="Printable client report">
+
+</details>
 
 </details>
 
