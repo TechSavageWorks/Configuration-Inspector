@@ -39,8 +39,9 @@ Set under **Settings > Secrets and variables > Actions > Variables**. These are 
 4. Create a Public Trust certificate profile linked to that validation.
 5. Create an app registration (no secret) with a federated credential (scenario "GitHub Actions deploying Azure
    resources", entity Branch `main`). Its subject uses GitHub's immutable-ID format:
-   `repo:TechSavage1989@44094233/Configuration-Inspector@1432648342:ref:refs/heads/main`, audience
-   `api://AzureADTokenExchange`. The owner's existing `github-codesign` app registration and
+   `repo:TechSavageWorks@365274365/Configuration-Inspector@1432648342:ref:refs/heads/main`, audience
+   `api://AzureADTokenExchange` (before the Dec 5, 2026 move: `repo:TechSavage1989@44094233/...`; signing on
+   main has worked under TechSavageWorks since the move, so no Azure change is outstanding). The owner's existing `github-codesign` app registration and
    `networktoolkit-signing` account are shared with their other apps.
 6. Give that app registration the **Artifact Signing Certificate Profile Signer** role on the certificate
    profile (or the account).

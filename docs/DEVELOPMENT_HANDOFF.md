@@ -23,8 +23,9 @@
   checks only the HTTPS host, so that path already passes).
 - `scripts/backfill_portable.py` uses `GITHUB_REPOSITORY` when it is one of the two official names and accepts
   download URLs under either owner. `build-release.yml` already uses `$GITHUB_REPOSITORY`.
-- After the move: the Azure OIDC federated credential subject in `docs/CODE_SIGNING.md`
-  (`repo:TechSavage1989@44094233/...`, ID-based) must be updated for the new owner, or signing on `main` fails.
+- After the move: signing on `main` works under TechSavageWorks (OIDC subject
+  `repo:TechSavageWorks@365274365/Configuration-Inspector@1432648342:ref:refs/heads/main`); signed main builds
+  passed on Dec 6 and Dec 7, 2026, so no Azure credential change is outstanding.
   Once every installed copy is on 5.75.1 or later, the constants can switch to `TechSavageWorks`.
 
 ## 5.75.0 — Site map like a monitoring map
