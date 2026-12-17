@@ -56,6 +56,13 @@ Configuration Inspector is for network engineers who need to understand, review 
 - **Find an address:** enter an IPv4 address to see which interface it is configured on, which connected subnets and VLANs contain it (with their gateway address), the route each open device would use to reach it, the firewall address objects that include it, and, from imported ARP and MAC tables, its MAC address and the switch port it was seen on.
 - **Trace a path:** enter a source and a destination to follow the traffic hop by hop through the open configurations: the source's gateway, each device's connected subnet or route (longest match, VRF aware; routes and route policies that name address objects or groups are resolved), and where it ends: delivered, dropped for lack of a route, handed to a next hop outside the open devices, or caught in a routing loop. Shut-down interfaces, matching policy routes and an unclear gateway are pointed out. Firewall rules and NAT are not checked.
 
+### Plan
+
+- **Find free subnets:** give a range (10.20.0.0/16) and a size (/26, or "50 hosts") to list the blocks that no open configuration uses yet, with the subnets already used in that range and where. A route that covers the whole range is treated as a summary, not as a subnet in use.
+- **Free addresses in a subnet:** see which addresses in a subnet are taken (interfaces, route next hops, host address objects and ARP entries from live data, each with where it was seen) and the free ranges.
+- **VLAN IDs:** every VLAN ID used across the open devices with its names, IDs that carry different names on different devices, and the next free IDs (1002 to 1005 are skipped).
+- "Free" means not seen in the open files: check DHCP leases, devices that are not open and your IP plan before using an address.
+
 ### Compare and report
 
 - **Compare snapshots:** inspect matched objects and their properties side by side, or compare configuration text/files with aligned lines and synchronized scrolling. Copy a plain-language **change summary** for a ticket or change record.
@@ -212,6 +219,20 @@ Imported configurations are analyzed **locally**. Optional device-specification 
 </details>
 
 <details>
+<summary>Plan: find free subnets</summary>
+
+<img src="docs/images/plan.png" alt="Plan page listing the free /26 subnets in 10.20.0.0/16 and the subnets two switches already use">
+
+</details>
+
+<details>
+<summary>Plan: free addresses in a subnet</summary>
+
+<img src="docs/images/plan-addresses.png" alt="Free address ranges in 10.20.0.0/24 and the three addresses in use, with where each was seen">
+
+</details>
+
+<details>
 <summary>Your rules: your own review checks</summary>
 
 <img src="docs/images/own-rules.png" alt="Your rules page with three review rules, their severity and whether each one has a finding on the open SonicWall demo">
@@ -288,6 +309,7 @@ Prefer a browser-based edition? The same release includes **`Config_Inspector.ht
 - **Search:** the top search box, **/** or **Ctrl/Cmd+K** searches the active configuration.
 - **Site:** **Add files** to open more configurations or monitoring data, then **Site overview**, **Site map** and **Network diagram**.
 - **Troubleshoot:** **Troubleshoot** in the sidebar; type an address under **Find an address**, or a source and destination under **Trace a path**, and press **Enter**. Open every configuration on the path with **Add files** first.
+- **Plan:** **Plan** in the sidebar; fill in **Find free subnets** (range and size), **Free addresses in a subnet** or **VLAN IDs** and press **Enter**. Open every configuration of the site with **Add files** first so nothing in use is missed.
 - **Your rules:** **Your rules** in the sidebar; fill in **Add a rule** (name, **Must include** or **Must not include**, the text or /pattern/, optional **Applies to**, severity) or **Add a lifecycle note** (model or firmware, dates, replacement) and press **Enter**. Results appear under **Config review** in the **Your rules** and **Lifecycle** areas. **Export rules** and **Import rules** move them between computers.
 - **Compare:** **Compare configs** in the sidebar, then **Config objects**, **Config text / files** or **Migration validation**.
 - **Report:** **Convert & export → Client report**, then **Print or save as PDF**; **Client workbook → Download XLSX** gives the same content in Excel. **Report options** chooses the title, devices, sections, ports and finding levels for both.

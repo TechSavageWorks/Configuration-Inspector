@@ -1,5 +1,14 @@
 # Configuration Inspector development handoff
 
+## 5.82.0 — Plan page (planning tools)
+
+- `webview/planning.js` (`SWPlanning`, embedded as `<script id="planning">` after troubleshoot, whose IP helpers it uses):
+  `freeSubnets` (aligned free blocks of a size in a range; routes covering the whole range are summaries, not used),
+  `freeAddresses` (interfaces, route next hops, /32 address objects, ARP; /16 or smaller), `vlanPlan` (used IDs with names
+  and devices, next free, 1002-1005 skipped), `sizeBits` ("/26", "26", masks, "50 hosts"). `planPage()` in app.js feeds it
+  `troubleDevices()`, `troubleLive()` and `planVlans()`. Tests: planning-tests, planning-browser (AREAS entry).
+- Roadmap left: workspace file, Visio checklist.
+
 ## 5.81.0 — Your rules: own review rules and lifecycle notes
 
 - `webview/own_rules.js` (`SWOwnRules`, embedded as `<script id="own-rules">`) checks user rules ("must include" /
