@@ -1,5 +1,18 @@
 # Configuration Inspector development handoff
 
+## 5.83.0 — Workspace file
+
+- `webview/workspace_file.js` (`SWWorkspaceFile`, `<script id="workspace-file">`): `build`/`read` a
+  `config-inspector-workspace/v1` JSON file (`.ciworkspace`) holding the update-restart snapshot
+  (`SWUpdates.snapshot`, now with `options.redact`/`options.text`), supplementary data as imported bytes (base64, with the
+  configuration it is assigned to), the site map edits for the current site and the report options. `showSaveWorkspace`,
+  `saveWorkspaceFile` and `openWorkspaceFile` in app.js; `importFile` routes `.ciworkspace` to it (up to 160 MB).
+  Opening replaces the workspace (`clearWorkspace` then `restoreUpdateWorkspace`). With passwords and keys left out (the
+  default, following `state.redactExport`), configurations are saved with `exportJSON(m,true)` and the Source view text
+  with secrets hidden as `decodedText` (none for SonicWall), so the Network diagram still draws them.
+  Tests: workspace-file-tests, workspace-file-browser (AREAS entry for workspace_file.js and updates.js).
+- Roadmap left: Visio checklist.
+
 ## 5.82.0 — Plan page (planning tools)
 
 - `webview/planning.js` (`SWPlanning`, embedded as `<script id="planning">` after troubleshoot, whose IP helpers it uses):

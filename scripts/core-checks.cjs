@@ -28,6 +28,7 @@ const AREAS = [
   {files: ['webview/troubleshoot.js'], tests: ['tests/troubleshoot-browser.cjs']},
   {files: ['webview/own_rules.js'], tests: ['tests/own-rules-browser.cjs']},
   {files: ['webview/planning.js'], tests: ['tests/planning-browser.cjs']},
+  {files: ['webview/workspace_file.js', 'webview/updates.js'], tests: ['tests/workspace-file-browser.cjs']},
   {files: ['webview/evidence.js', 'webview/site_overview.js', 'tests/xlsx-writer.cjs'], tests: ['tests/supplementary-browser.cjs']},
 ];
 
