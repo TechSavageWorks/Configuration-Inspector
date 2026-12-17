@@ -1,5 +1,16 @@
 # Configuration Inspector development handoff
 
+## 5.81.0 — Your rules: own review rules and lifecycle notes
+
+- `webview/own_rules.js` (`SWOwnRules`, embedded as `<script id="own-rules">`) checks user rules ("must include" /
+  "must not include" a text or `/pattern/`, optional "applies to" filter on vendor, model, name or firmware) and lifecycle
+  notes (model or firmware, end of sale, end of support) and returns findings in the review's shape. `reviewFor()` in
+  app.js runs `C.analyzeConfiguration` and then `SWOwnRules.apply`; use it wherever a review is made, so the Config review
+  page, review exports, the client report and the workbook all include them. Rules match the Source view text
+  (`ownRuleTexts()`); evidence uses the text with secrets hidden. Stored in local storage under
+  `config-inspector-own-rules` (cleared by Delete all app data); export/import as `config-inspector-rules/v1` JSON.
+  Tests: own-rules-tests, own-rules-browser (AREAS entry for own_rules.js).
+
 ## 5.80.0 — Troubleshoot uses route policies and named destinations
 
 - `troubleDevices()` (app.js) treats a route policy with any source, no `inbound` and no `service` as a route

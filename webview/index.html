@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <!-- Content-Security-Policy (5.80.0): text from imported configurations can never load or send
+  <!-- Content-Security-Policy (5.81.0): text from imported configurations can never load or send
        anything outside the app. Only the NetBox device-type catalog may be fetched. See docs/agents. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com/repos/netbox-community/devicetype-library/; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -914,6 +914,7 @@ input.pick-combo{padding-right:30px!important;background-image:url("data:image/s
 .app-update-transfer{margin:14px 0 4px}.update-bar{position:relative;height:9px;border-radius:9px;background:var(--line);overflow:hidden}.update-bar .app-update-progress{position:absolute;inset:0;height:9px;margin:0;border-radius:9px;background:transparent;-webkit-appearance:none;appearance:none}.update-bar .app-update-progress::-webkit-progress-bar{background:transparent}.update-bar .app-update-progress::-webkit-progress-value{border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 75%,#fff),var(--accent));background-image:linear-gradient(135deg,#ffffff38 25%,transparent 25%,transparent 50%,#ffffff38 50%,#ffffff38 75%,transparent 75%),linear-gradient(90deg,color-mix(in srgb,var(--accent) 75%,#fff),var(--accent));background-size:18px 18px,100% 100%;transition:width .3s ease;animation:update-stripes 1s linear infinite}.app-update-transfer.verifying .app-update-progress::-webkit-progress-value{background:var(--green);animation:none}@keyframes update-stripes{to{background-position:18px 0,0 0}}@media(prefers-reduced-motion:reduce){.update-bar .app-update-progress::-webkit-progress-value{animation:none}}.update-transfer-note{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:11px;color:var(--muted)}.update-transfer-note .icon{width:12px;height:12px;color:var(--green)}
 .app-update-actions .button .icon{width:14px;height:14px}.update-assurances{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:7px;font-size:12.5px;color:var(--ink)}.update-assurances li{display:flex;align-items:flex-start;gap:8px;line-height:1.5}.update-assurances .icon{flex:none;width:15px;height:15px;margin-top:2px;padding:2px;border-radius:50%;background:var(--green-soft);color:var(--green)}.update-review-note{font-size:12px;color:var(--muted);margin:8px 0 0}.app-update-notice{border-radius:12px;border:1px solid var(--line);border-top:3px solid var(--accent);box-shadow:0 18px 48px #1b26402e,0 3px 10px #1b26401a}
 .line-handles .line-bend{fill:#fff;stroke:#146b80;stroke-width:1.5px;vector-effect:non-scaling-stroke;cursor:move}.line-handles .line-bend.selected{fill:#146b80;stroke:#fff}.line-handles .line-end{fill:#8096a0;stroke:#fff;stroke-width:1.5px;vector-effect:non-scaling-stroke;pointer-events:none}.line-handles .line-add{cursor:pointer}.line-handles .line-add circle{fill:#fff;stroke:#16839a;stroke-width:1px;vector-effect:non-scaling-stroke}.line-handles .line-add path{stroke:#146b80;stroke-width:1.5px;vector-effect:non-scaling-stroke}.line-handles .line-add:hover circle{fill:#d0eff2}.line-handles .line-sel-box{fill:none;stroke:#16839a;stroke-width:1.5px;stroke-dasharray:5 3;vector-effect:non-scaling-stroke;pointer-events:none}.snap-guide{stroke:#be4b89;stroke-width:1px;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;pointer-events:none}.diagram-linebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;padding-top:6px;margin-top:6px;border-top:1px solid var(--line)}.diagram-line-info{font-size:12px;color:var(--ink);min-width:220px}.diagram-place-info{font-size:12px;color:var(--ink)}.diagram-line-note{margin-left:auto;font-size:11px;color:var(--muted)}.diagram-edit-help{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:600;cursor:help}.bend-table{width:100%;border-collapse:collapse;margin-bottom:12px}.bend-table th,.bend-table td{padding:4px 6px;text-align:left;border-bottom:1px solid var(--line)}.bend-table input{width:110px}
+.rules-form{align-items:flex-end}.rules-form .rules-wide{flex:1 1 420px}.rules-choice{min-width:0;flex:0 0 auto}.rules-choice .segmented .button{min-height:34px}.rules-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 20px}.rules-error{display:flex;gap:8px;align-items:center;margin:0 20px 10px;color:#c2413a;font-size:12px}.rules-error .icon{width:15px;height:15px}.rules-empty{margin:4px 20px 6px;font-size:12px;color:var(--muted)}.rules-sub{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:2px}.trouble-panel .site-table code{font-size:11px;overflow-wrap:anywhere}
 </style>
 <style>
 /* Unified Config Inspector visual system: ConfigLens clarity with Studio tools. */
@@ -1015,7 +1016,7 @@ body{font-size:14px}.brand-mark{background:linear-gradient(145deg,#287dc6,#15578
       <div id="page-heading"></div>
       <div id="workspace-tabs"></div><div id="workspace-notice"></div>
       <div id="content"></div>
-      <footer class="page-footer"><span id="version-label">Config Inspector 5.80.0</span></footer>
+      <footer class="page-footer"><span id="version-label">Config Inspector 5.81.0</span></footer>
     </main>
   </div>
   <input type="file" id="import-file" multiple accept=".exp,.txt,.json,.conf,.cfg,.xml,.tar,.set,.log,.backup,.rsc,.xlsx,.csv,.vssx,.vstx,.vsdx,.vss" hidden>
@@ -4626,7 +4627,7 @@ function pJ(L,pan){const d=E(),I={},R={},T={};
 <script id="app-storage">
 (function(root,factory){'use strict';root.SWAppStorage=factory(root);})(typeof window!=='undefined'?window:globalThis,function(root){
   'use strict';
-  var KEYS=['config-studio.theme','config-inspector-device-specs-v1','config-inspector-auto-specs','config-inspector-recent-pending','config-inspector-nav-collapsed',
+  var KEYS=['config-studio.theme','config-inspector-device-specs-v1','config-inspector-auto-specs','config-inspector-recent-pending','config-inspector-nav-collapsed','config-inspector-own-rules',
     // Left by the diagram tool removed in 5.78.0; nothing reads them now.
     'config-inspector-diagram-edits','config-inspector-diagram-meta','config-inspector-stencil-choice','config-inspector-stencil-points','config-inspector-paper','config-inspector-link-styles','config-inspector-hardware-pack','config-inspector-nds-optics','config-inspector-labs'];
   function create(options){
@@ -6749,6 +6750,142 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
 });
 
 </script>
+<script id="own-rules">
+// Your own review rules and lifecycle (end-of-sale / end-of-support) notes.
+// The user writes them on the "Your rules" page; they are kept on this computer and
+// added to the configuration review as ordinary findings, so the Config review page,
+// review exports, client report and client workbook all show them.
+(function(root,factory){'use strict';var api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.SWOwnRules=api;})(typeof window!=='undefined'?window:globalThis,function(){
+  'use strict';
+  var SCHEMA='config-inspector-rules/v1',KEY='config-inspector-own-rules',MAX_ITEMS=200,MAX_TEXT=300,DAY=86400000,SOON=365;
+  var SEVERITIES=['High','Warning','Info'],CHECKS=[['include','Must include'],['exclude','Must not include']],TARGETS=[['model','Model'],['firmware','Firmware']];
+  function text(v,max){return v===undefined||v===null?'':String(v).replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,max||MAX_TEXT);}
+  function unique(a){return Array.from(new Set(a.filter(Boolean)));}
+  function hash(v){var n=2166136261;for(var i=0;i<v.length;i++){n^=v.charCodeAt(i);n=Math.imul(n,16777619);}return (n>>>0).toString(16);}
+  function newId(prefix){return prefix+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);}
+  function isoDate(v){var s=text(v,10),m=s.match(/^(\d{4})-(\d\d)-(\d\d)$/);if(!m)return '';var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));return d.getUTCFullYear()===+m[1]&&d.getUTCMonth()===+m[2]-1&&d.getUTCDate()===+m[3]?s:'';}
+  // "/pattern/flags" is a regular expression; anything else is plain text, matched without regard to case.
+  function matcher(value){
+    var s=text(value),m=s.match(/^\/(.+)\/([imsu]*)$/);
+    if(m){var re=new RegExp(m[1],m[2]);return {regex:true,label:s,test:function(line){re.lastIndex=0;return re.test(line);}};}
+    var needle=s.toLowerCase();return {regex:false,label:s,test:function(line){return line.toLowerCase().includes(needle);}};
+  }
+  function ruleError(r){
+    if(!text(r.name))return 'Give the rule a name.';
+    if(!text(r.pattern))return 'Enter the text or /pattern/ to look for.';
+    try{matcher(r.pattern);}catch(e){return 'The pattern is not a valid regular expression: '+e.message;}
+    return '';
+  }
+  function noteError(n){
+    if(!text(n.match))return 'Enter the model or firmware version the note is for.';
+    if(n.endOfSale&&!isoDate(n.endOfSale)||n.endOfSupport&&!isoDate(n.endOfSupport))return 'Use real calendar dates.';
+    if(!isoDate(n.endOfSale)&&!isoDate(n.endOfSupport)&&!text(n.note))return 'Add a date or a note.';
+    return '';
+  }
+  function cleanRule(r){r=r||{};var out={id:text(r.id,40)||newId('r'),name:text(r.name,120),check:r.check==='include'?'include':'exclude',pattern:text(r.pattern),appliesTo:text(r.appliesTo,120),severity:SEVERITIES.includes(r.severity)?r.severity:'Warning',advice:text(r.advice)};return ruleError(out)?null:out;}
+  function cleanNote(n){n=n||{};var out={id:text(n.id,40)||newId('l'),target:n.target==='firmware'?'firmware':'model',match:text(n.match,120),endOfSale:isoDate(n.endOfSale),endOfSupport:isoDate(n.endOfSupport),replacement:text(n.replacement,120),note:text(n.note)};return noteError(out)?null:out;}
+  function normalize(data){
+    data=data&&typeof data==='object'?data:{};var seen=new Set();
+    function keep(x){if(!x||seen.has(x.id))return false;seen.add(x.id);return true;}
+    return {schema:SCHEMA,rules:(Array.isArray(data.rules)?data.rules:[]).slice(0,MAX_ITEMS).map(cleanRule).filter(keep),notes:(Array.isArray(data.notes)?data.notes:[]).slice(0,MAX_ITEMS).map(cleanNote).filter(keep)};
+  }
+  function serialize(data){return JSON.stringify(normalize(data),null,2);}
+  // Reads a file written by serialize(). Rules in the file replace rules with the same id; others are added.
+  function merge(current,incoming){
+    var parsed;try{parsed=typeof incoming==='string'?JSON.parse(incoming):incoming;}catch(e){throw new Error('The file is not a Config Inspector rules file.');}
+    if(!parsed||parsed.schema!==SCHEMA)throw new Error('The file is not a Config Inspector rules file.');
+    var a=normalize(current),b=normalize(parsed);
+    function join(x,y){var map=new Map(x.map(function(i){return [i.id,i];}));y.forEach(function(i){map.set(i.id,i);});return Array.from(map.values()).slice(0,MAX_ITEMS);}
+    return {data:{schema:SCHEMA,rules:join(a.rules,b.rules),notes:join(a.notes,b.notes)},added:b.rules.length+b.notes.length};
+  }
+  function load(storage){try{var raw=storage&&storage.getItem(KEY);return normalize(raw?JSON.parse(raw):null);}catch(e){return normalize(null);}}
+  function save(storage,data){var clean=normalize(data);try{if(storage)storage.setItem(KEY,JSON.stringify(clean));}catch(e){}return clean;}
+
+  // The lines a rule is matched against: the Source view's text (secrets already hidden) when the app
+  // passes it, each tied to the record that owns that line; otherwise one line per imported setting.
+  function sourceLines(model,options){
+    var entries=model.entries||[],secretKey=options.secretKey,out=[];
+    if(typeof options.sourceText==='string'){
+      var owner=new Map();entries.forEach(function(e,i){var m=String(e.key||'').match(/^(?:line|junos\/statement)\[(\d+)\]/),a=e.sourceLineStart,b=e.sourceLineEnd||a;
+        if(a)for(var n=a;n<=b&&n<a+500;n++){if(!owner.has(n))owner.set(n,e.recordId);}else if(m&&!owner.has(+m[1]))owner.set(+m[1],e.recordId);});
+      // Rules see the full text, so a rule can be about a credential line; evidence uses the text with secrets hidden.
+      var keyValue=options.keyValueSource,raw=options.sourceText.split(/\r?\n/),hidden=typeof options.shownText==='string'?options.shownText.split(/\r?\n/):null;if(hidden&&hidden.length!==raw.length)hidden=null;
+      raw.forEach(function(line,i){if(!line.trim())return;var rid=keyValue?(entries[i]||{}).recordId:owner.get(i+1),shown=hidden?hidden[i]:secretKey&&secretKey(line)?'[Sensitive setting omitted]':line;if(shown!==line&&!shown.replace(/\[[A-Za-z ]*\]/g,'').trim())shown='[Sensitive setting omitted]';out.push({recordId:rid||null,line:line,shown:text(shown,200),where:'Source line '+(i+1)});});
+      return out;
+    }
+    entries.forEach(function(e){var base=text(e.base,200),key=String(e.key||''),value=e.value===undefined||e.value===null?'':String(e.value);
+      var command=/^(?:line\[|junos\/|routeros\/)/.test(key),line=command?value:(base||key)+' = '+value,sensitive=!!(secretKey&&(secretKey(key)||secretKey(base)||secretKey(value)));
+      out.push({recordId:e.recordId,line:line,shown:sensitive?'[Sensitive setting omitted]':text(line,200),where:''});});
+    return out;
+  }
+  function identity(model){
+    var meta=model.meta||{},system=((model.categories||{}).system||[]),models=[],firmwares=[];
+    function addOne(list,value,record){value=text(value,200);if(value)list.push({value:value,record:record||null});}
+    addOne(models,meta.model);(meta.hardwareModels||[]).forEach(function(v){addOne(models,typeof v==='string'?v:v&&v.model);});addOne(firmwares,meta.firmware);
+    system.forEach(function(r){var s=r.summary||{};addOne(models,s.model,r);addOne(models,s.productName,r);addOne(firmwares,s.firmware,r);});
+    return {models:models,firmwares:firmwares};
+  }
+  function anchor(model){var cats=model.categories||{},system=(cats.system||[]);return system.find(function(r){return r.family==='device';})||system[0]||(model.records||[])[0]||null;}
+  function applies(model,filter){
+    var f=text(filter).toLowerCase();if(!f)return true;var meta=model.meta||{},id=identity(model);
+    return [meta.vendor,meta.vendorId,meta.name,meta.filename].concat(id.models.map(function(m){return m.value;}),id.firmwares.map(function(m){return m.value;})).some(function(v){return text(v,400).toLowerCase().includes(f);});
+  }
+  function norm(v){return text(v,200).toLowerCase().replace(/[^a-z0-9]/g,'');}
+  // canonical (the app passes SWHardware.canonical) lets FGT100F and FG-100F name the same model.
+  function modelMatches(value,match,canonical){var b=norm(match);if(!b)return false;if(norm(value).includes(b))return true;if(!canonical)return false;try{var cb=norm(canonical(match));return !!cb&&norm(canonical(value)).includes(cb);}catch(e){return false;}}
+  // "7.1" matches 7.1, 7.1.2 and "SonicOS 7.1.2-7019", but not 7.10 or 17.1.
+  function firmwareMatches(value,match){var m=text(match);if(!m)return false;var esc=m.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return new RegExp('(?:^|[^0-9.])'+esc+'(?![0-9])','i').test(' '+text(value,200));}
+  function days(a,b){return Math.round((Date.parse(a+'T00:00:00Z')-b.getTime())/DAY);}
+
+  function evaluate(model,data,options){
+    options=options||{};data=normalize(data);var now=options.now?new Date(options.now):new Date();if(!Number.isFinite(now.getTime()))now=new Date();
+    var today=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())),findings=[],ruleRecords=new Set(),noteRecords=new Set(),notes=[],meta=model.meta||{},vendor=meta.vendor||meta.vendorId||'the device',byId=new Map((model.records||[]).map(function(r){return [r.id,r];})),first=anchor(model);
+    if(!first||!data.rules.length&&!data.notes.length)return {findings:[],checks:[]};
+    function finding(check,source,severity,kind,title,detail,impact,steps,records,evidence,sourceEvidence,verification){
+      records=unique(records.map(function(r){return r&&r.id;})).map(function(id){return byId.get(id);}).filter(Boolean);if(!records.length)records=[first];
+      var ids=records.map(function(r){return r.id;});
+      findings.push({id:'finding-own-'+hash(check+'|'+source.id+'|'+ids.slice().sort().join('|')+'|'+title),check:check,ownId:source.id,severity:severity,area:check==='lifecycle'?'Lifecycle':'Your rules',title:title,detail:detail,impact:impact,recommendation:steps.join(' '),
+        resolution:['Review '+records.slice(0,4).map(function(r){return r.name;}).join(', ')+' in '+vendor+' / '+(records[0].scope||'global')+'.'].concat(steps),verification:verification,recordIds:ids,scope:records[0].scope||'global',evidence:evidence,confidence:check==='lifecycle'?'From your lifecycle notes':'From your own rule',kind:kind,inactive:false,
+        locations:unique(sourceEvidence.map(function(x){return x.key;})).slice(0,30).concat(sourceEvidence.length?[]:[records[0].name+' / '+(records[0].scope||'global')]),sourceEvidence:sourceEvidence.slice(0,30),references:[]});
+    }
+    var lines=data.rules.length?sourceLines(model,options):[];
+    data.rules.forEach(function(rule){
+      if(!applies(model,rule.appliesTo))return;var m=matcher(rule.pattern),hits=lines.filter(function(l){return m.test(l.line);});
+      hits.forEach(function(l){var r=byId.get(l.recordId);if(r)ruleRecords.add(r.id);});if(!hits.length)ruleRecords.add(first.id);
+      var advice=rule.advice?[rule.advice]:[],kind=rule.severity==='High'?'Issue':'Recommendation',verify=['Import the revised export and check that "'+rule.name+'" no longer appears on the Config review page.'];
+      if(rule.check==='include'&&!hits.length)finding('own-rule',rule,rule.severity,kind,rule.name,'Your rule says this configuration must include '+(m.regex?'a match for '+m.label:'"'+m.label+'"')+', and no setting does.','Your own standard for this kind of device is not met.',advice.length?advice:['Add the missing setting, or narrow the rule with "Applies to" if this device is an exception.'],[first],['Required: '+m.label,'Not found in '+lines.length+' configuration lines'],[],verify);
+      if(rule.check==='exclude'&&hits.length){var recs=hits.map(function(l){return byId.get(l.recordId)||first;});
+        finding('own-rule',rule,rule.severity,kind,rule.name,'Your rule says this configuration must not include '+(m.regex?'a match for '+m.label:'"'+m.label+'"')+', and '+(hits.length===1?'1 setting does':hits.length+' settings do')+'.','Your own standard for this kind of device is not met.',advice.length?advice:['Remove or change the matching settings, or narrow the rule with "Applies to" if this device is an exception.'],recs,['Not allowed: '+m.label].concat(hits.slice(0,10).map(function(l){return 'Found: '+l.shown;}),hits.length>10?['and '+(hits.length-10)+' more']:[]),hits.map(function(l){var r=byId.get(l.recordId)||first;return {recordId:r.id,key:l.where||r.name+' / '+(r.scope||'global'),setting:'',value:l.shown};}),verify);}
+    });
+    var id=data.notes.length?identity(model):null;
+    data.notes.forEach(function(n){
+      var pool=n.target==='firmware'?id.firmwares:id.models,hit=pool.find(function(x){return n.target==='firmware'?firmwareMatches(x.value,n.match):modelMatches(x.value,n.match,options.canonical);});
+      notes.push(n);if(!hit)return;var rec=hit.record||first;noteRecords.add(rec.id);
+      var what=(n.target==='firmware'?'Firmware ':'Model ')+hit.value,sold=n.endOfSale?days(n.endOfSale,today):null,support=n.endOfSupport?days(n.endOfSupport,today):null,label=n.target==='firmware'?'this firmware':'this model';
+      var evidence=[what,'Your note matches: '+n.match].concat(n.endOfSale?['End of sale: '+n.endOfSale]:[],n.endOfSupport?['End of support: '+n.endOfSupport]:[],n.replacement?['Replacement: '+n.replacement]:[],n.note?['Note: '+n.note]:[]);
+      var steps=(n.replacement?['Plan the move to '+n.replacement+'.']:[n.target==='firmware'?'Plan an upgrade to a supported firmware release.':'Plan a replacement with a supported model.']).concat(n.note?[n.note]:[]),verify=['Check the vendor\'s current lifecycle notice; these dates come from your own notes.'];
+      if(support!==null&&support<0)finding('lifecycle',n,'High','Issue',what+' is past end of support','Your lifecycle note says support for '+label+' ended on '+n.endOfSupport+'.','The vendor may no longer publish security fixes or replacement parts.',steps,[rec],evidence,[],verify);
+      else if(support!==null&&support<=SOON)finding('lifecycle',n,'Warning','Recommendation',what+' reaches end of support '+(support===0?'today':'in '+(support===1?'1 day':support+' days')),'Your lifecycle note says support for '+label+' ends on '+n.endOfSupport+'.','After that date the vendor may stop publishing security fixes.',steps,[rec],evidence,[],verify);
+      else if(sold!==null&&sold<0)finding('lifecycle',n,'Info','Recommendation',what+' is past end of sale','Your lifecycle note says '+label+' stopped being sold on '+n.endOfSale+(n.endOfSupport?'; support continues until '+n.endOfSupport+'.':'.'),'New units or licenses may be hard to buy.',steps,[rec],evidence,[],verify);
+      else if(support===null&&sold===null)finding('lifecycle',n,'Info','Recommendation','Lifecycle note for '+what,n.note||'You added a lifecycle note for '+label+'.','Shown so the note travels with the review.',steps,[rec],evidence,[],verify);
+    });
+    var checks=[];
+    if(data.rules.length)checks.push({id:'own-rule',label:'Your review rules ('+data.rules.length+')',area:'Your rules',sources:[],recordIds:Array.from(ruleRecords),evaluated:ruleRecords.size,findingCount:findings.filter(function(f){return f.check==='own-rule';}).length,status:'',notes:[],references:[]});
+    if(data.notes.length)checks.push({id:'lifecycle',label:'Your lifecycle notes ('+data.notes.length+')',area:'Lifecycle',sources:[],recordIds:Array.from(noteRecords),evaluated:noteRecords.size,findingCount:findings.filter(function(f){return f.check==='lifecycle';}).length,status:'',notes:noteRecords.size?[]:['No note matches this device\'s model or firmware'],references:[]});
+    checks.forEach(function(c){c.status=!c.evaluated?'Not assessed':c.findingCount?'Findings identified':'No issue identified in assessed inputs';});
+    return {findings:findings,checks:checks};
+  }
+  // Adds the user's findings to a configuration review without changing the review it was given.
+  function apply(review,model,data,options){
+    if(!review||!model)return review;var own=evaluate(model,data,options);if(!own.findings.length&&!own.checks.length)return review;
+    var rank={High:0,Warning:1,Info:2},findings=(review.findings||[]).concat(own.findings);
+    findings.sort(function(a,b){return Number(a.kind==='Retained setting')-Number(b.kind==='Retained setting')||rank[a.severity]-rank[b.severity]||Number(a.kind!=='Issue')-Number(b.kind!=='Issue')||String(a.area).localeCompare(String(b.area))||String(a.title).localeCompare(String(b.title))||String(a.id).localeCompare(String(b.id));});
+    return Object.assign({},review,{findings:findings,checks:(review.checks||[]).concat(own.checks),limitations:(review.limitations||[]).concat(['Your own rules and lifecycle notes are applied as you wrote them. Lifecycle dates are not checked against vendor notices.'])});
+  }
+  return {SCHEMA:SCHEMA,KEY:KEY,SEVERITIES:SEVERITIES,CHECKS:CHECKS,TARGETS:TARGETS,matcher:matcher,ruleError:ruleError,noteError:noteError,cleanRule:cleanRule,cleanNote:cleanNote,normalize:normalize,serialize:serialize,merge:merge,load:load,save:save,sourceLines:sourceLines,identity:identity,applies:applies,modelMatches:modelMatches,firmwareMatches:firmwareMatches,evaluate:evaluate,apply:apply};
+});
+
+</script>
 <script id="app-updates">
 (function(root,factory){'use strict';root.SWUpdates=factory(root);})(typeof window!=='undefined'?window:globalThis,function(root){
   'use strict';
@@ -6779,7 +6916,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     return {compareText:compareText,compareMode:['records','text','fields'].includes(data.compareMode)?data.compareMode:'records',models:models.slice(0,data.count),model:data.selected<0?null:models[data.selected],comparison:data.comparison<0?null:models[data.comparison],view:typeof data.view==='string'?data.view:'overview',scope:typeof data.scope==='string'?data.scope:'',categoryTabs:data.categoryTabs&&typeof data.categoryTabs==='object'&&!Array.isArray(data.categoryTabs)?data.categoryTabs:{},showUnassigned:!!data.showUnassigned,showEmpty:!!data.showEmpty};
   }
   function create(options){
-    options=options||{};var bridge=options.bridge||root.chrome&&root.chrome.webview,native=!!(bridge&&typeof bridge.postMessage==='function'&&typeof bridge.addEventListener==='function'),state={current:'5.80.0',state:'idle',message:'',automatic:true,busy:false,ready:false,available:false},handlers={},restoring=false,installing=false;
+    options=options||{};var bridge=options.bridge||root.chrome&&root.chrome.webview,native=!!(bridge&&typeof bridge.postMessage==='function'&&typeof bridge.addEventListener==='function'),state={current:'5.81.0',state:'idle',message:'',automatic:true,busy:false,ready:false,available:false},handlers={},restoring=false,installing=false;
     var commands=['update-ui-ready','update-status','update-check','update-download','update-later','update-auto-on','update-auto-off','update-restored','update-restore-failed'];
     function request(command){if(!native)throw new Error('Built-in updates are available in the Windows desktop edition.');if(!commands.includes(command))throw new Error('Unknown update action.');bridge.postMessage(command);}
     if(native)bridge.addEventListener('message',async function(event){
@@ -7330,7 +7467,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     return '<section class="recent-files" aria-label="Recent files"><div class="recent-files-head"><h3>Recent files</h3><button class="quiet-button" data-action="recent-clear">Clear list</button></div><ul>'+recentList.map(function(r){return '<li><button class="recent-file-open" data-action="recent-open" data-recent-id="'+h(r.id)+'" title="Open '+h(r.name)+'">'+icon('file')+'<span class="recent-file-text"><strong>'+h(r.device||r.name)+'</strong><small>'+h([r.device?r.name:'',r.vendor,when(r.openedAt)].filter(Boolean).join(' / '))+'</small></span></button><button class="icon-button recent-file-remove" data-action="recent-remove" data-recent-id="'+h(r.id)+'" aria-label="Remove '+h(r.name)+' from recent files" title="Remove from list">'+icon('close')+'</button></li>';}).join('')+'</ul><p class="recent-files-note">Only file names and locations are remembered. Files are read again from their original folder.</p></section>';
   }
   var state={review:null,findingsQuery:'',findingsSeverity:'all',findingsArea:'all',findingsLimit:40,model:null,comparison:null,ipRecords:[],view:'overview',query:'',globalQuery:'',filter:'all',page:1,pageSize:40,sortKey:'',sortDir:1,
-    hideSensitive:true,redactExport:true,trouble:{address:'',source:'',destination:''},reportOptions:{title:'',preparedFor:'',sections:{},ports:'all',findings:'all'},reportExcluded:new Set(),overviewTab:'topology',activeRecord:null,drawerQuery:'',drawerLimit:200,compareFilter:'all',compareMode:'records',compareCategory:'all',compareText:null,compareLoadersCollapsed:false,compareLeftCleared:false,compareModeState:{},exportFormat:'json',importTarget:'primary',busy:false,
+    hideSensitive:true,redactExport:true,trouble:{address:'',source:'',destination:''},rulesForm:{check:'exclude',severity:'Warning',target:'model'},reportOptions:{title:'',preparedFor:'',sections:{},ports:'all',findings:'all'},reportExcluded:new Set(),overviewTab:'topology',activeRecord:null,drawerQuery:'',drawerLimit:200,compareFilter:'all',compareMode:'records',compareCategory:'all',compareText:null,compareLoadersCollapsed:false,compareLeftCleared:false,compareModeState:{},exportFormat:'json',importTarget:'primary',busy:false,
     nativeSection:'',nativeSourceOpen:false,nativeSections:[],rawQuery:'',rawPage:1,rawWrap:true,rawCache:null,
     collapsedInterfaces:new Set(),searchCollapsedInterfaces:new Set(),interfaceNodes:new Map(),ipVersionFilter:'all',ipMode:'configured',
     ruleFrom:'',ruleTo:'',mapQuery:'',mapZone:'',showUnassigned:false,unusedSections:new Set(),hiddenGlanceSections:new Set(),sourceSections:new Set(),overviewCollapsed:new Set(),mapCollapsed:new Set(),mapSearchCollapsed:new Set(),mapOpen:new Set(),drawerHistory:[],technicalOpen:false,sourceOpen:false,scope:'',showEmpty:false,categoryTabs:{addresses:'objects',services:'objects',identities:'users'}};
@@ -7366,7 +7503,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
   var titles={netdiagram:['Network diagram','Network pages drawn from the open configurations and monitoring exports, for Visio, SVG or print.'],sitemap:['Site map','Devices and connections from imported monitoring and neighbor data.'],evidence:['Supplementary data','Monitoring exports and command output matched to your configurations.'],deviceinfo:['Device information','Device identity and configuration details.'],findings:['Configuration review','Evidence, recommended resolutions and documented guidance for this configuration.'],sections:['Configuration sections','Every section retained from the imported configuration.'],overview:['Configuration overview','A clear view of your network device configuration.'],topology:['Interface map','Each interface of this configuration grouped by zone, network and connected device.'],
     matrix:['Zone policy matrix','Inspect configured access rules between zones.'],ips:['Device IP addresses','Addresses assigned to device interfaces, VLAN interfaces and management interfaces.'],
     raw:['All original fields','Every parsed setting, including unfamiliar and repeated keys.'],plaintext:['Raw configuration','View, search, copy, or download the configuration as readable text.'],compare:['Compare configurations','Review item and field changes between two configuration snapshots.'],
-    exports:['Convert & export','Turn the configuration into readable, reusable files.'],site:['Site overview','Every open configuration side by side: common settings, VLANs, shared subnets and duplicate addresses.'],trouble:['Troubleshoot','Find where an address lives and trace the path between two addresses through the open configurations.'],search:['Search results','Find configuration fields across every category.']};
+    exports:['Convert & export','Turn the configuration into readable, reusable files.'],site:['Site overview','Every open configuration side by side: common settings, VLANs, shared subnets and duplicate addresses.'],rules:['Your rules','Your own review rules and lifecycle notes, added to the configuration review of every device you open.'],trouble:['Troubleshoot','Find where an address lives and trace the path between two addresses through the open configurations.'],search:['Search results','Find configuration fields across every category.']};
   var familyNames={gav:'Gateway antivirus',ips:'Intrusion prevention',cfs:'Content filtering',appcontrol:'Application control',capture:'Capture ATP',geoip:'Geo-IP filtering',botnet:'Botnet filtering',dpi:'Deep packet inspection',sslvpn:'SSL VPN',netextender:'NetExtender',ldap:'LDAP',radius:'RADIUS',dns:'DNS',dhcp:'DHCP',snmp:'SNMP'};
   var networkCategories=[{id:'authentication',label:'Authentication',icon:'lock',description:'LDAP, RADIUS, TACACS+, SSO and other authentication settings.'},{id:'deviceusers',label:'Device users',icon:'users',description:'Device login accounts, administrators and operators.'},{id:'dns',label:'DNS',icon:'globe',description:'Configured DNS servers, name resolution and domain settings.'},{id:'dhcp',label:'DHCP & relay',icon:'network',description:'Address pools, reservations, relay destinations and client settings.'}];
   networkCategories.push({id:'acls',label:'Switch ACLs',icon:'shield',description:'Ordered switch access control lists and their interface or VLAN attachments.'},{id:'monitoring',label:'Monitoring & logging',icon:'search',description:'Syslog, SNMP, flow collectors and notification destinations.'},{id:'availability',label:'High availability',icon:'link',description:'Cluster peers, synchronization and gateway redundancy.'},{id:'voice',label:'Voice & VoIP',icon:'network',description:'Voice networks, phone provisioning and SIP/H.323 handling.'});
@@ -7618,7 +7755,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     var visibleCategories=new Set(configurationCategories().map(function(c){return c.id;}));
     function group(label,ids){var items=ids.filter(function(id){return categoryInfo(id)?visibleCategories.has(id):state.showEmpty||hasView(id);}).map(function(id){var c=categoryInfo(id);return c?configurationNavItem(c):id==='topology'?navItem(id,'Interface map','interfacemap'):id==='matrix'?navItem(id,'Policy matrix','grid'):id==='ips'?navItem(id,'Device IP addresses','globe',configuredIPRows().length):'';}).join('');return navSection(label,items);}
     el.sidebar.innerHTML='<div class="brand"><span class="brand-mark"><img class="brand-app-icon" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczppPSJodHRwOi8vbnMuYWRvYmUuY29tL0Fkb2JlSWxsdXN0cmF0b3IvMTAuMC8iIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CiAgPHRpdGxlPkNvbmZpZyBJbnNwZWN0b3IgSWNvbi5zdmc8L3RpdGxlPgogIDxnIGlkPSJMYXllcl8xIj4KICAgIDxnIGk6ZXh0cmFuZW91cz0ic2VsZiI+CiAgICAgIDxnIGlkPSJhcHAtdGlsZSI+CiAgICAgICAgPHBhdGggaWQ9IlJvdW5kZWRfQmFja2dyb3VuZF9UaWxlIiBkYXRhLW5hbWU9IlJvdW5kZWQgQmFja2dyb3VuZCBUaWxlIiBkPSJNMTI0IDE2IEwzODggMTYgQzQ0Ny42NSAxNiA0OTYgNjQuMzUgNDk2IDEyNCBMNDk2IDM4OCBDNDk2IDQ0Ny42NSA0NDcuNjUgNDk2IDM4OCA0OTYgTDEyNCA0OTYgQzY0LjM1IDQ5NiAxNiA0NDcuNjUgMTYgMzg4IEwxNiAxMjQgQzE2IDY0LjM1IDY0LjM1IDE2IDEyNCAxNiBaIiBmaWxsPSIjMjQzNDRiIi8+CiAgICAgIDwvZz4KICAgICAgPGcgaWQ9IkNvbmZpZ3VyYXRpb25fRG9jdW1lbnQiIGRhdGEtbmFtZT0iQ29uZmlndXJhdGlvbiBEb2N1bWVudCI+CiAgICAgICAgPHBhdGggaWQ9IkRvY3VtZW50IiBkPSJNMTMyIDg4IEwyOTIgODggTDM1MiAxNDggTDM1MiAzNjggQzM1MiAzODUuNjcgMzM3LjY3IDQwMCAzMjAgNDAwIEwxMzIgNDAwIEMxMTQuMzMgNDAwIDEwMCAzODUuNjcgMTAwIDM2OCBMMTAwIDEyMCBDMTAwIDEwMi4zMyAxMTQuMzMgODggMTMyIDg4IFoiIGZpbGw9IiNmN2Y5ZmMiLz4KICAgICAgICA8cGF0aCBpZD0iQ29ybmVyIiBkPSJNMjkyIDg4IEwyOTIgMTI4IEMyOTIgMTM5LjA1IDMwMC45NSAxNDggMzEyIDE0OCBMMzUyIDE0OCBaIiBmaWxsPSIjYmRjYWU4Ii8+CiAgICAgICAgPHBhdGggaWQ9IlNlY29uZF9Db25maWd1cmF0aW9uX0xpbmUiIGRhdGEtbmFtZT0iU2Vjb25kIENvbmZpZ3VyYXRpb24gTGluZSIgZD0iTTE0NCAxNjQgTDI2MCAxNjQgQzI2NC40MiAxNjQgMjY4IDE2Ny41OCAyNjggMTcyIEwyNjggMTcyIEMyNjggMTc2LjQyIDI2NC40MiAxODAgMjYwIDE4MCBMMTQ0IDE4MCBDMTM5LjU4IDE4MCAxMzYgMTc2LjQyIDEzNiAxNzIgTDEzNiAxNzIgQzEzNiAxNjcuNTggMTM5LjU4IDE2NCAxNDQgMTY0IFoiIGZpbGw9IiNiZGNhZTgiLz4KICAgICAgICA8cGF0aCBpZD0iRmlyc3RfQ29uZmlndXJhdGlvbl9MaW5lIiBkYXRhLW5hbWU9IkZpcnN0IENvbmZpZ3VyYXRpb24gTGluZSIgZD0iTTE0NCAxMjggTDIyOCAxMjggQzIzMi40MiAxMjggMjM2IDEzMS41OCAyMzYgMTM2IEwyMzYgMTM2IEMyMzYgMTQwLjQyIDIzMi40MiAxNDQgMjI4IDE0NCBMMTQ0IDE0NCBDMTM5LjU4IDE0NCAxMzYgMTQwLjQyIDEzNiAxMzYgTDEzNiAxMzYgQzEzNiAxMzEuNTggMTM5LjU4IDEyOCAxNDQgMTI4IFoiIGZpbGw9IiM1Mzc1ZDgiLz4KICAgICAgPC9nPgogICAgICA8ZyBpZD0iTmV0d29ya19EaWFncmFtIiBkYXRhLW5hbWU9Ik5ldHdvcmsgRGlhZ3JhbSI+CiAgICAgICAgPHBhdGggaWQ9Ik5ldHdvcmtfQ29ubmVjdGlvbl9MaW5lcyIgZGF0YS1uYW1lPSJOZXR3b3JrIENvbm5lY3Rpb24gTGluZXMiIGQ9Ik0yMjQgMjM1IEwyMjQgMjc2IE0xNjAgMzEwIEwxNjAgMjc2IEwyODggMjc2IEwyODggMzEwIiBmaWxsPSJub25lIiBzdHJva2U9IiMyNDM0NGIiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgICAgIDxwYXRoIGlkPSJUb3BfTmV0d29ya19EZXZpY2UiIGRhdGEtbmFtZT0iVG9wIE5ldHdvcmsgRGV2aWNlIiBkPSJNMjE0IDIxMCBMMjM0IDIxMCBDMjM5LjUyIDIxMCAyNDQgMjE0LjQ4IDI0NCAyMjAgTDI0NCAyNDAgQzI0NCAyNDUuNTIgMjM5LjUyIDI1MCAyMzQgMjUwIEwyMTQgMjUwIEMyMDguNDggMjUwIDIwNCAyNDUuNTIgMjA0IDI0MCBMMjA0IDIyMCBDMjA0IDIxNC40OCAyMDguNDggMjEwIDIxNCAyMTAgWiIgZmlsbD0iIzUzNzVkOCIvPgogICAgICAgIDxwYXRoIGlkPSJMZWZ0X05ldHdvcmtfRGV2aWNlIiBkYXRhLW5hbWU9IkxlZnQgTmV0d29yayBEZXZpY2UiIGQ9Ik0xNTAgMzA0IEwxNzAgMzA0IEMxNzUuNTIgMzA0IDE4MCAzMDguNDggMTgwIDMxNCBMMTgwIDMzNCBDMTgwIDMzOS41MiAxNzUuNTIgMzQ0IDE3MCAzNDQgTDE1MCAzNDQgQzE0NC40OCAzNDQgMTQwIDMzOS41MiAxNDAgMzM0IEwxNDAgMzE0IEMxNDAgMzA4LjQ4IDE0NC40OCAzMDQgMTUwIDMwNCBaIiBmaWxsPSIjNTM3NWQ4Ii8+CiAgICAgICAgPHBhdGggaWQ9IlJpZ2h0X05ldHdvcmtfRGV2aWNlIiBkYXRhLW5hbWU9IlJpZ2h0IE5ldHdvcmsgRGV2aWNlIiBkPSJNMjc4IDMwNCBMMjk4IDMwNCBDMzAzLjUyIDMwNCAzMDggMzA4LjQ4IDMwOCAzMTQgTDMwOCAzMzQgQzMwOCAzMzkuNTIgMzAzLjUyIDM0NCAyOTggMzQ0IEwyNzggMzQ0IEMyNzIuNDggMzQ0IDI2OCAzMzkuNTIgMjY4IDMzNCBMMjY4IDMxNCBDMjY4IDMwOC40OCAyNzIuNDggMzA0IDI3OCAzMDQgWiIgZmlsbD0iIzUzNzVkOCIvPgogICAgICA8L2c+CiAgICAgIDxnIGlkPSJNYWduaWZ5aW5nX0dsYXNzIiBkYXRhLW5hbWU9Ik1hZ25pZnlpbmcgR2xhc3MiPgogICAgICAgIDxwYXRoIGlkPSJIYW5kbGVfT3V0bGluZSIgZGF0YS1uYW1lPSJIYW5kbGUgT3V0bGluZSIgZD0iTTM2NyAzNjYgTDQyMiA0MjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI0MzQ0YiIgc3Ryb2tlLXdpZHRoPSI0OCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgICAgPHBhdGggaWQ9IkJsdWVfSGFuZGxlIiBkYXRhLW5hbWU9IkJsdWUgSGFuZGxlIiBkPSJNMzY3IDM2NiBMNDIyIDQyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTM3NWQ4IiBzdHJva2Utd2lkdGg9IjI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgICAgICA8cGF0aCBpZD0iT3V0ZXJfTGVuc19SaW5nIiBkYXRhLW5hbWU9Ik91dGVyIExlbnMgUmluZyIgZD0iTTM5OCAzMjUgQzM5OCAzNjQuNzY0IDM2NS43NjQgMzk3IDMyNiAzOTcgQzI4Ni4yMzYgMzk3IDI1NCAzNjQuNzY0IDI1NCAzMjUgQzI1NCAyODUuMjM2IDI4Ni4yMzYgMjUzIDMyNiAyNTMgQzM2NS43NjQgMjUzIDM5OCAyODUuMjM2IDM5OCAzMjUgWiIgZmlsbD0iIzI0MzQ0YiIvPgogICAgICAgIDxwYXRoIGlkPSJCbHVlX0xlbnNfUmluZyIgZGF0YS1uYW1lPSJCbHVlIExlbnMgUmluZyIgZD0iTTM4OCAzMjUgQzM4OCAzNTkuMjQyIDM2MC4yNDIgMzg3IDMyNiAzODcgQzI5MS43NTggMzg3IDI2NCAzNTkuMjQyIDI2NCAzMjUgQzI2NCAyOTAuNzU4IDI5MS43NTggMjYzIDMyNiAyNjMgQzM2MC4yNDIgMjYzIDM4OCAyOTAuNzU4IDM4OCAzMjUgWiIgZmlsbD0iIzUzNzVkOCIvPgogICAgICAgIDxwYXRoIGlkPSJMZW5zX0NlbnRlciIgZGF0YS1uYW1lPSJMZW5zIENlbnRlciIgZD0iTTM2NiAzMjUgQzM2NiAzNDcuMDkxIDM0OC4wOTEgMzY1IDMyNiAzNjUgQzMwMy45MDkgMzY1IDI4NiAzNDcuMDkxIDI4NiAzMjUgQzI4NiAzMDIuOTA5IDMwMy45MDkgMjg1IDMyNiAyODUgQzM0OC4wOTEgMjg1IDM2NiAzMDIuOTA5IDM2NiAzMjUgWiIgZmlsbD0iI2Y3ZjlmYyIvPgogICAgICAgIDxwYXRoIGlkPSJDb25uZWN0aW9uX0luc2lkZV9MZW5zIiBkYXRhLW5hbWU9IkNvbm5lY3Rpb24gSW5zaWRlIExlbnMiIGQ9Ik0zMDYgMzI1IEwzNDYgMzI1IE0zMjYgMzA1IEwzMjYgMzQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZGNhZTgiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICAgIDxwYXRoIGlkPSJEZXZpY2VfSW5zaWRlX0xlbnMiIGRhdGEtbmFtZT0iRGV2aWNlIEluc2lkZSBMZW5zIiBkPSJNMzIwIDMxMyBMMzMyIDMxMyBDMzM1LjMxIDMxMyAzMzggMzE1LjY5IDMzOCAzMTkgTDMzOCAzMzEgQzMzOCAzMzQuMzEgMzM1LjMxIDMzNyAzMzIgMzM3IEwzMjAgMzM3IEMzMTYuNjkgMzM3IDMxNCAzMzQuMzEgMzE0IDMzMSBMMzE0IDMxOSBDMzE0IDMxNS42OSAzMTYuNjkgMzEzIDMyMCAzMTMgWiIgZmlsbD0iIzI0MzQ0YiIvPgogICAgICA8L2c+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K" alt="" aria-hidden="true"></span><div class="brand-name">Config Inspector</div></div>'+
-      '<div class="nav-scroll">'+navSection('WORKSPACE',navItem('overview','Overview','overview')+(state.model?navItem('deviceinfo','Device information','ports')+navItem('findings','Config review','alert',configurationFindings().filter(function(f){return f.kind!=='Retained setting';}).length)+navItem('trouble','Troubleshoot','radar')+(workspace.length>1?navItem('site','Site overview','network',workspace.length):''):'')+(siteMapAvailable()?navItem('sitemap','Site map','network')+navItem('netdiagram','Network diagram','layers'):'')+(evidenceSets.length?navItem('evidence','Supplementary data','layers',evidenceSets.length):'')+navItem('compare','Compare configs','compare'),true)+(state.model?
+      '<div class="nav-scroll">'+navSection('WORKSPACE',navItem('overview','Overview','overview')+(state.model?navItem('deviceinfo','Device information','ports')+navItem('findings','Config review','alert',configurationFindings().filter(function(f){return f.kind!=='Retained setting';}).length)+navItem('trouble','Troubleshoot','radar')+(workspace.length>1?navItem('site','Site overview','network',workspace.length):''):'')+(siteMapAvailable()?navItem('sitemap','Site map','network')+navItem('netdiagram','Network diagram','layers'):'')+(evidenceSets.length?navItem('evidence','Supplementary data','layers',evidenceSets.length):'')+navItem('compare','Compare configs','compare')+navItem('rules','Your rules','shield',ownRulesCount()||undefined),true)+(state.model?
       group('NETWORK',['topology','interfaces','vlans','zones','links','sdwan','routes','dns','dhcp','voice','network','ips'])+
       group('SWITCHING',['switching','acls'])+group('POLICIES & SECURITY',['policies','matrix','nat','vpn','security'])+
       group('OBJECTS',['addresses','services'])+group('USERS & AUTHENTICATION',['identities','authentication','deviceusers'])+group('DEVICE & MANAGEMENT',['system','monitoring','availability','certificates'])+
@@ -7658,7 +7795,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     state.compareLeftCleared=false;
     if(!workspace.includes(model))workspace.push(model);
     clearTimeout(globalTimer);
-    state.model=model;state.review=C.analyzeConfiguration(model);state.findingsQuery='';state.findingsSeverity='all';state.findingsArea='all';state.findingsKind='attention';state.findingsLimit=40;state.nativeSections=window.SWImporters.configurationSections(model);state.nativeSection='';state.nativeSourceOpen=false;state.comparison=null;state.ipRecords=C.ipInventory(model);state.ipMode='configured';
+    state.model=model;state.review=reviewFor(model);state.findingsQuery='';state.findingsSeverity='all';state.findingsArea='all';state.findingsKind='attention';state.findingsLimit=40;state.nativeSections=window.SWImporters.configurationSections(model);state.nativeSection='';state.nativeSourceOpen=false;state.comparison=null;state.ipRecords=C.ipInventory(model);state.ipMode='configured';
     state.rawQuery='';state.rawPage=1;state.rawCache=null;state.rawWrap=true;state.relatedSettings={};
     state.recordMap=new Map(model.records.map(function(r){return [r.id,r];}));
     state.interfaceTree=C.interfaceHierarchy(model.categories.interfaces);
@@ -7742,7 +7879,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     if(state.view==='compare'){el.content.classList.add('comparison-view');if(state.compareLoadersCollapsed)el.content.classList.add('compare-loaders-collapsed');}
     el.content.classList.remove('list-view','with-related-settings','related-subsection-view');el.content.classList.remove('matrix-view');
     // Each comparison mode owns a bounded results viewport; the outer workspace never scrolls.
-    if(state.model&&!['overview','deviceinfo','topology','matrix','exports','findings','compare','site','trouble','sitemap','evidence','netdiagram'].includes(state.view))el.content.classList.add('list-view');
+    if(state.model&&!['overview','deviceinfo','topology','matrix','exports','findings','compare','site','trouble','rules','sitemap','evidence','netdiagram'].includes(state.view))el.content.classList.add('list-view');
     if(state.view==='matrix')el.content.classList.add('matrix-view');
     if(state.view==='compare'){el.content.innerHTML=comparePage();if(state.compareMode==='text'&&window.SWTextComparison)window.SWTextComparison.mount(el.content,state.compareText,renderContent);else {mountObjectComparisonScroll(el.content);if(typeof window!=='undefined'&&window.SWComparisonNavigation)state.comparisonNavigationCleanup=window.SWComparisonNavigation.mount(el.content,{collapsedSections:state.compareCollapsedSections||(state.compareCollapsedSections=new Set())});}return;}
     if(state.view==='sitemap'){el.content.innerHTML=siteMapPage();return;}
@@ -7751,6 +7888,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     if(state.view==='netdiagram'&&!siteMapAvailable())state.view='overview';
     if(state.view==='netdiagram'){el.content.innerHTML=ndsPage();if(state.ndsFit&&nds.pages){state.ndsFit=false;fitSiteZoom(el.content.querySelector('.nds-scroll'));}return;}
     if(state.view==='evidence'){el.content.innerHTML=evidencePage();return;}
+    if(state.view==='rules'){el.content.innerHTML=rulesPage();return;}
     if(state.view==='search'&&!state.model&&evidenceSets.length){el.content.innerHTML=supplementaryOnlySearch();return;}
     if(!state.model){el.content.innerHTML=welcome();return;}
     if(state.view==='search'){el.content.classList.remove('list-view');el.content.innerHTML=searchPageHTML(globalSearchSession());return;}
@@ -9458,6 +9596,62 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
   }
   // Troubleshoot (owner roadmap): address lookup and path trace across every open
   // configuration (SWTroubleshoot), plus ARP / MAC entries from supplementary data.
+  // Your rules: own review rules and lifecycle notes (webview/own_rules.js), kept in this app's local storage.
+  function ownRulesStorage(){try{return window.localStorage;}catch(e){return null;}}
+  state.ownRules=window.SWOwnRules?window.SWOwnRules.load(ownRulesStorage()):{rules:[],notes:[]};
+  function ownRulesCount(){return state.ownRules.rules.length+state.ownRules.notes.length;}
+  // The text a rule is matched against is the Source view's text, so a rule reads like the configuration.
+  function ownRuleTexts(m){
+    if(!m.meta.vendorId||m.meta.vendorId==='sonicwall'){var lines=function(hide){return m.entries.map(function(e){return e.key+' = '+C.redactValue(e.key,String(e.value===undefined||e.value===null?'':e.value),hide).replace(/\r/g,'\\r').replace(/\n/g,'\\n');}).join('\n');};return {sourceText:lines(false),shownText:lines(true),keyValueSource:true};}
+    if(window.SWImporters&&window.SWImporters.configurationText)return {sourceText:window.SWImporters.configurationText(m,false),shownText:window.SWImporters.configurationText(m,true)};
+    return {sourceText:C.readable(m,false),shownText:C.readable(m,true)};
+  }
+  function reviewFor(m,options){
+    var review=C.analyzeConfiguration(m,options);if(!window.SWOwnRules||!ownRulesCount())return review;
+    try{var texts=state.ownRules.rules.length?ownRuleTexts(m):{};return window.SWOwnRules.apply(review,m,state.ownRules,Object.assign({now:options&&options.now,secretKey:C.secretKey,canonical:window.SWHardware&&window.SWHardware.canonical},texts));}catch(e){return review;}
+  }
+  function ownRulesSave(data,message){
+    state.ownRules=window.SWOwnRules.save(ownRulesStorage(),data);
+    if(state.model){invalidateGlobalSearch(false);state.review=reviewFor(state.model);}
+    renderNav();renderContent();if(message)toast(message);
+  }
+  function ownRulesReadForm(){
+    var box=el.content.querySelector('[data-rules]');if(!box)return;var f=state.rulesForm;
+    box.querySelectorAll('[data-rules-field]').forEach(function(i){f[i.getAttribute('data-rules-field')]=i.value;});
+  }
+  function ownRuleAdd(kind){
+    ownRulesReadForm();var O=window.SWOwnRules,f=state.rulesForm,next={rules:state.ownRules.rules.slice(),notes:state.ownRules.notes.slice()},error;
+    if(kind==='rule'){var rule={name:f.name,check:f.check,pattern:f.pattern,appliesTo:f.appliesTo,severity:f.severity,advice:f.advice};error=O.ruleError(rule);if(!error){next.rules.push(O.cleanRule(rule));['name','pattern','appliesTo','advice'].forEach(function(k){f[k]='';});}}
+    else{var note={target:f.target,match:f.match,endOfSale:f.endOfSale,endOfSupport:f.endOfSupport,replacement:f.replacement,note:f.note};error=O.noteError(note);if(!error){next.notes.push(O.cleanNote(note));['match','endOfSale','endOfSupport','replacement','note'].forEach(function(k){f[k]='';});}}
+    if(error){f.error=kind+':'+error;renderContent();return;}
+    f.error='';ownRulesSave(next,kind==='rule'?'Rule added.':'Lifecycle note added.');
+  }
+  async function ownRulesImport(file){
+    try{if(file.size>2*1024*1024)throw new Error('The file is too large for a rules file.');var result=window.SWOwnRules.merge(state.ownRules,await file.text());ownRulesSave(result.data,result.added===1?'1 rule or note imported.':result.added+' rules and notes imported.');}
+    catch(e){toast(e.message||'The rules file could not be read.');}
+  }
+  function rulesPage(){
+    var O=window.SWOwnRules,d=state.ownRules,f=state.rulesForm,own=state.review?state.review.findings.filter(function(x){return x.ownId;}):[];
+    function chip(kind,label){return '<span class="chip '+kind+'">'+h(label)+'</span>';}
+    function segment(name,current,list){return '<div class="segmented" role="group">'+list.map(function(x){var on=current===x[0];return '<button type="button" class="button small'+(on?' primary':'')+'" data-rules-set="'+name+':'+x[0]+'" aria-pressed="'+on+'">'+h(x[1])+'</button>';}).join('')+'</div>';}
+    function field(name,label,placeholder,type,wide){return '<label class="trouble-field'+(wide?' rules-wide':'')+'"><span>'+h(label)+'</span><input class="select" '+(type?'type="'+type+'" ':'')+'data-rules-field="'+name+'" value="'+h(f[name]||'')+'" placeholder="'+h(placeholder||'')+'" maxlength="300" autocomplete="off" spellcheck="false"></label>';}
+    function group(label,control){return '<div class="trouble-field rules-choice"><span>'+h(label)+'</span>'+control+'</div>';}
+    function error(kind){return f.error&&f.error.indexOf(kind+':')===0?'<p class="rules-error" role="alert">'+icon('alert')+h(f.error.slice(kind.length+1))+'</p>':'';}
+    function hits(id){var n=own.filter(function(x){return x.ownId===id;}).length;return state.model?(n?chip('amber',n===1?'1 finding':n+' findings'):chip('green','No finding')):'';}
+    function table(cols,rows,empty,label){return rows.length?'<div class="evidence-wrap site-wrap" role="region" aria-label="'+h(label)+'"><table class="data site-table"><thead><tr>'+cols.map(function(c){return '<th scope="col">'+h(c)+'</th>';}).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>':'<p class="rules-empty">'+h(empty)+'</p>';}
+    function del(attr,id,name){return '<button class="button small" '+attr+'="'+h(id)+'" aria-label="Remove '+h(name)+'" title="Remove">'+icon('trash')+'</button>';}
+    var sev={High:'red',Warning:'amber',Info:'blue'};
+    var ruleRows=d.rules.map(function(r){return '<tr><th scope="row">'+h(r.name)+(r.advice?'<small class="rules-sub">'+h(r.advice)+'</small>':'')+'</th><td>'+h(r.check==='include'?'Must include':'Must not include')+'</td><td><code>'+h(r.pattern)+'</code></td><td>'+h(r.appliesTo||'Every device')+'</td><td>'+chip(sev[r.severity],r.severity)+'</td><td>'+hits(r.id)+'</td><td>'+del('data-rule-delete',r.id,r.name)+'</td></tr>';});
+    var noteRows=d.notes.map(function(n){return '<tr><th scope="row">'+h(n.match)+'<small class="rules-sub">'+h(n.target==='firmware'?'Firmware':'Model')+'</small></th><td>'+h(n.endOfSale||'Not set')+'</td><td>'+h(n.endOfSupport||'Not set')+'</td><td>'+h(n.replacement||'')+'</td><td>'+h(n.note||'')+'</td><td>'+hits(n.id)+'</td><td>'+del('data-note-delete',n.id,n.match)+'</td></tr>';});
+    var intro='<section class="panel trouble-panel"><div class="panel-head"><div><h2 class="panel-title">Your review rules</h2><p class="panel-subtitle">Checks of your own, added to the configuration review of every device you open. A rule matches lines as the Source view shows them. Plain text ignores case; write /pattern/ for a regular expression.</p></div></div>'+
+      table(['Rule','Check','Text or pattern','Applies to','Severity',state.model?'This device':'',''],ruleRows,'No rules yet. Add one below, for example "Must include: ntp server".','Your review rules')+
+      '<h3 class="trouble-sub">Add a rule</h3><div class="trouble-form rules-form" data-rules-form="rule">'+field('name','Name','For example, NTP is configured')+group('Check',segment('check',f.check,O.CHECKS))+field('pattern','Text or /pattern/','For example, ntp server')+field('appliesTo','Applies to (optional)','Vendor, model or name')+group('Severity',segment('severity',f.severity,O.SEVERITIES.map(function(x){return [x,x==='Info'?'Informational':x];})))+field('advice','What to do (optional)','Shown as the recommended fix',null,true)+'</div>'+error('rule')+'<div class="rules-actions"><button class="button primary small" data-action="rule-add">'+icon('check')+'Add rule</button></div></section>';
+    var life='<section class="panel trouble-panel"><div class="panel-head"><div><h2 class="panel-title">Lifecycle notes</h2><p class="panel-subtitle">End-of-sale and end-of-support dates you keep for models and firmware versions. A device that matches shows a finding when support has ended or ends within a year. The dates are yours: check them against the vendor\'s notice.</p></div></div>'+
+      table(['Model or firmware','End of sale','End of support','Replacement','Note',state.model?'This device':'',''],noteRows,'No lifecycle notes yet.','Lifecycle notes')+
+      '<h3 class="trouble-sub">Add a lifecycle note</h3><div class="trouble-form rules-form" data-rules-form="note">'+group('Applies to',segment('target',f.target,O.TARGETS))+field('match',f.target==='firmware'?'Firmware version':'Model',f.target==='firmware'?'For example, 7.0 matches 7.0.x':'For example, FG-100F')+field('endOfSale','End of sale','','date')+field('endOfSupport','End of support','','date')+field('replacement','Replacement (optional)','For example, FG-120G')+field('note','Note (optional)','Shown with the finding',null,true)+'</div>'+error('note')+'<div class="rules-actions"><button class="button primary small" data-action="note-add">'+icon('check')+'Add note</button></div></section>';
+    var share='<section class="panel trouble-panel"><div class="panel-head"><div><h2 class="panel-title">Keep and share</h2><p class="panel-subtitle">Rules and notes stay on this computer. Export them to a file to back them up or use them on another computer; importing adds to what is here.</p></div></div><div class="rules-actions"><button class="button small" data-action="rules-export"'+(ownRulesCount()?'':' disabled')+'>'+icon('download')+'Export rules</button><button class="button small" data-action="rules-import">'+icon('upload')+'Import rules</button>'+(state.model?'<button class="button small" data-view="findings">'+icon('alert')+'Open Config review</button>':'')+'<input type="file" id="rules-import-file" accept=".json,application/json" hidden></div></section>';
+    return '<div class="trouble-page" data-rules>'+intro+life+share+'</div>';
+  }
   function troubleDevices(){
     var models=workspace.length?workspace:state.model?[state.model]:[];
     return models.map(function(m){return withModel(m,function(){
@@ -9535,7 +9729,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
       var logical=interfaces.filter(function(r){return physical.indexOf(r)<0&&!r.derived&&(interfaceHasIP(r)||r.summary.vlan||r.summary.comment);}).sort(naturalName).map(function(r){return {name:r.name,type:r.summary.interfaceType||r.summary.portType||'',addresses:addresses(r).join(', '),vlan:r.summary.vlan||'',description:r.summary.comment||''};});
       var vlanRows=(m.categories.vlans||[]).filter(function(r){return !r.summary.featureRoot&&r.family==='vlan';}).sort(function(a,b){return Number(a.summary.vlan||a.name)-Number(b.summary.vlan||b.name)||naturalName(a,b);}).map(function(r){var s=r.summary,ports=String(s.ports||'').split(/,\s*/).filter(Boolean);return {id:s.vlan||r.name,name:s.vlanName||s.comment||'',ports:ports.length?ports.length+' ('+(ports.slice(0,8).join(', ')+(ports.length>8?', …':''))+')':'0',address:s.ip||''};});
       var addressRows=[];interfaces.filter(interfaceHasIP).sort(naturalName).forEach(function(r){var list=r.addresses&&r.addresses.length?r.addresses:[{ip:r.summary.ip,mask:r.summary.mask,network:r.summary.network}];list.forEach(function(a){if(!a||!a.ip)return;addressRows.push({interface:r.name,address:a.ip+(a.mask?' / '+a.mask:''),network:a.network||r.summary.network||'',context:[r.summary.vlan?'VLAN '+r.summary.vlan:'',r.summary.vrf||'',r.scope&&r.scope!=='global'?r.scope:''].filter(Boolean).join(' / ')});});});
-      var review=m===state.model&&state.review?state.review:null;try{if(!review)review=C.analyzeConfiguration(m,{});}catch(e){review={findings:[]};}
+      var review=m===state.model&&state.review?state.review:null;try{if(!review)review=reviewFor(m,{});}catch(e){review={findings:[]};}
       var findings=(review.findings||[]).filter(function(f){return f.kind!=='Retained setting';}).map(function(f){return {severity:f.severity,kind:f.kind,title:f.title,detail:f.detail,recommendation:f.recommendation,evidence:f.evidence||[]};});
       return {name:m.meta.name,vendor:m.meta.vendor,model:m.meta.model,firmware:m.meta.firmware,serial:m.meta.serial,filename:m.meta.filename,ports:ports,logical:logical,vlans:vlanRows,addresses:addressRows,findings:findings};
     });
@@ -10279,10 +10473,16 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     if(t.hasAttribute('data-export-format')){doExport(t.getAttribute('data-export-format'));return;}
     if(t.hasAttribute('data-unused-section')){var section=t.getAttribute('data-unused-section'),sections=isGlanceSection(section)?state.hiddenGlanceSections:state.unusedSections;if(sections.has(section))sections.delete(section);else sections.add(section);state.page=1;renderContent();return;}
     if(t.hasAttribute('data-report-ports')||t.hasAttribute('data-report-findings')){var key=t.hasAttribute('data-report-ports')?'ports':'findings';state.reportOptions[key]=t.getAttribute('data-report-'+key);t.parentNode.querySelectorAll('button').forEach(function(b){var on=b===t;b.classList.toggle('primary',on);b.setAttribute('aria-pressed',String(on));});return;}
+    if(t.hasAttribute('data-rules-set')){var pair=t.getAttribute('data-rules-set').split(':');ownRulesReadForm();state.rulesForm[pair[0]]=pair[1];renderContent();return;}
+    if(t.hasAttribute('data-rule-delete')||t.hasAttribute('data-note-delete')){var kind=t.hasAttribute('data-rule-delete')?'rules':'notes',id=t.getAttribute(kind==='rules'?'data-rule-delete':'data-note-delete'),next=Object.assign({},state.ownRules);next[kind]=next[kind].filter(function(x){return x.id!==id;});ownRulesSave(next,kind==='rules'?'Rule removed.':'Lifecycle note removed.');return;}
     var action=t.getAttribute('data-action');
     if(action==='app-settings')showAppSettings();
     else if(action==='report-options')showReportOptions();
     else if(action==='trouble-run')troubleRun();
+    else if(action==='rule-add')ownRuleAdd('rule');
+    else if(action==='note-add')ownRuleAdd('note');
+    else if(action==='rules-export'){download(window.SWOwnRules.serialize(state.ownRules),'Config_Inspector_rules.json','application/json;charset=utf-8');toast('Rules exported.');}
+    else if(action==='rules-import'){var picker=document.getElementById('rules-import-file');if(picker){picker.value='';picker.click();}}
     else if(action==='update-settings')showUpdateSettings();
     else if(action==='update-details')showUpdateSettings(false);
     else if(['update-check','update-download','update-later'].includes(action))updateAction(action);
@@ -10320,7 +10520,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     else if(action==='export-center'){el.modal.close();view('exports');}
     else if(action==='copy-findings')copyText(filteredFindings().map(findingText).join('\n\n'));
     else if(action==='export-review')showReviewExport();
-    else if(action==='refresh-review'){invalidateGlobalSearch(false);state.review=C.analyzeConfiguration(state.model);renderNav();renderContent();toast('Configuration review updated.');}
+    else if(action==='refresh-review'){invalidateGlobalSearch(false);state.review=reviewFor(state.model);renderNav();renderContent();toast('Configuration review updated.');}
     else if(action==='more-findings'){state.findingsLimit+=40;renderContent();}
     else if(action==='toggle-section-source'){var key=sectionSourceKey();if(state.sourceSections.has(key))state.sourceSections.delete(key);else state.sourceSections.add(key);renderHeading();renderContent();var src=el.content.querySelector('.section-source');if(src)src.scrollIntoView({block:'start'});}
     else if(action==='copy-section-source')copyText(window.SWImporters.sectionConfigurationText(state.model,contextSourceSpec().rows,state.hideSensitive).text);
@@ -10476,6 +10676,8 @@ function configTree(it){
     else if(t.hasAttribute('data-sitemap-full')){state.siteMapFull=!state.siteMapFull;renderContent();var b=el.content.querySelector('[data-sitemap-full]');if(b)b.focus();return;}
     siteMapRerender();var again=el.content.querySelector(t.hasAttribute('data-sitemap-hide-role')?'[data-sitemap-hide-role="'+t.getAttribute('data-sitemap-hide-role')+'"]':t.hasAttribute('data-sitemap-hide-kind')?'[data-sitemap-hide-kind="'+t.getAttribute('data-sitemap-hide-kind')+'"]':t.hasAttribute('data-sitemap-tab')?'[data-sitemap-tab="'+t.getAttribute('data-sitemap-tab')+'"]':'');if(again)again.focus();});
   document.addEventListener('keydown',function(event){if(event.key==='Enter'&&event.target.closest&&event.target.closest('[data-trouble-form]')){event.preventDefault();troubleRun();}});
+  document.addEventListener('keydown',function(event){var form=event.key==='Enter'&&event.target.closest&&event.target.closest('[data-rules-form]');if(form){event.preventDefault();ownRuleAdd(form.getAttribute('data-rules-form'));}});
+  document.addEventListener('change',function(event){if(event.target.id==='rules-import-file'&&event.target.files&&event.target.files[0])ownRulesImport(event.target.files[0]);});
   document.addEventListener('keydown',function(event){if(event.key!=='Escape'||state.view!=='sitemap'||!state.siteMapFull||el.modal&&el.modal.open)return;var pop=el.content.querySelector('.site-map-export[open]');if(pop){pop.open=false;event.preventDefault();return;}state.siteMapFull=false;renderContent();event.preventDefault();});
   function siteCardAt(card,view,x,y){var r=view.getBoundingClientRect(),w=card.offsetWidth,hh=card.offsetHeight,left=x-r.left+16,top=y-r.top+16;if(left+w>r.width-8)left=Math.max(8,x-r.left-w-16);if(top+hh>r.height-8)top=Math.max(8,y-r.top-hh-16);card.style.left=left+'px';card.style.top=top+'px';}
   document.addEventListener('pointerover',function(event){if(state.view!=='sitemap'||!event.target.closest)return;var e=event.target.closest('.site-map .site-edge[data-sitemap-edge]'),view=e&&e.closest('.site-map-viewport'),card=view&&view.querySelector('.site-hover-card');if(!card)return;if(view.querySelector('.site-map-scroll.dragging')){card.hidden=true;return;}var key=e.getAttribute('data-sitemap-edge');if(card.getAttribute('data-for')!==key){var html=siteHoverCard(key);if(!html){card.hidden=true;return;}card.innerHTML=html;card.setAttribute('data-for',key);}card.hidden=false;siteCardAt(card,view,event.clientX,event.clientY);});
