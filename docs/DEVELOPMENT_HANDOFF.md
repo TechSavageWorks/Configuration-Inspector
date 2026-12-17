@@ -1,5 +1,18 @@
 # Configuration Inspector development handoff
 
+## 5.79.0 — Troubleshoot page (address lookup and path trace)
+
+- `webview/troubleshoot.js` (embedded `troubleshoot`, `window.SWTroubleshoot`): IPv4 prefix parsing (CIDR, dotted and
+  wildcard masks, `default`), `lookup(address, devices, live)` and `trace(source, destination, devices)` (connected
+  subnets and routes, longest prefix, connected before static, then distance; VRF of the ingress interface; stops on
+  delivery, no route, unknown next hop, loop or 16 hops). See docs/agents rule 4.
+- index.html: `troubleDevices()`, `troubleLive()`, `troublePage()`, `troubleRun()` (Enter in a `[data-trouble-form]`
+  input runs it), `state.trouble`, sidebar item `trouble` (Workspace), excluded from `list-view`.
+- Tests: `tests/troubleshoot-tests.cjs`, `tests/troubleshoot-browser.cjs` (in `test:browser` and an `AREAS` entry for
+  troubleshoot.js). README screenshots `troubleshoot.png` and `troubleshoot-trace.png`.
+- Not yet: firewall rule and NAT evaluation, IPv6, live routing tables from supplementary data in the trace.
+- Roadmap next: own rules and EOL notes, then planning tools.
+
 ## 5.78.0 — Network diagram on NetworkDiagramStudio's engine; the old drawing removed
 
 - `netdiagram` is in the sidebar whenever `siteMapAvailable()` (no preview flag; `NDS_ON`, `DIAGRAM_ON`,
@@ -45,7 +58,6 @@
   `clientWorkbook()`, the **Report options** dialog (`reportOptionsHTML`, `readReportOptions`) and a **Client
   workbook** export card (`binary: true`, so it is left out of the text preview). See docs/agents rule 1.
 - Tests: `tests/xlsx-export-tests.cjs` (new) and `tests/report-summary-browser.cjs` (options dialog, both downloads).
-- Roadmap next: troubleshooting tools, then own rules and EOL notes.
 
 ## Quicker releases: core checks per release, full suite nightly (no version change)
 

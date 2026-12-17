@@ -51,6 +51,11 @@ Configuration Inspector is for network engineers who need to understand, review 
 - **Add live network data:** open Auvik site or device reports (.xlsx or .csv) and show command output (routes, interface status, LLDP / CDP neighbors, MAC and ARP tables). The app draws a **site map** of firewalls and switches with the ports that connect them (device icons, link types, VLANs on each end of a link, attached-device counts, map views, export), and adds link state, neighbors and the devices seen on each port to the matching configuration.
 - **Network diagram:** network, site map, port map, wireless and VLAN pages drawn from the open files by the same engine as NetworkDiagramStudio, downloaded as an editable Visio file, SVG or printable pages.
 
+### Troubleshoot
+
+- **Find an address:** enter an IPv4 address to see which interface it is configured on, which connected subnets and VLANs contain it (with their gateway address), the route each open device would use to reach it, the firewall address objects that include it, and, from imported ARP and MAC tables, its MAC address and the switch port it was seen on.
+- **Trace a path:** enter a source and a destination to follow the traffic hop by hop through the open configurations: the source's gateway, each device's connected subnet or route (longest match, VRF aware), and where it ends: delivered, dropped for lack of a route, handed to a next hop outside the open devices, or caught in a routing loop. Shut-down interfaces, matching policy routes and an unclear gateway are pointed out. Firewall rules and NAT are not checked.
+
 ### Compare and report
 
 - **Compare snapshots:** inspect matched objects and their properties side by side, or compare configuration text/files with aligned lines and synchronized scrolling. Copy a plain-language **change summary** for a ticket or change record.
@@ -192,6 +197,20 @@ Imported configurations are analyzed **locally**. Optional device-specification 
 </details>
 
 <details>
+<summary>Troubleshoot: find an address</summary>
+
+<img src="docs/images/troubleshoot.png" alt="Troubleshoot page showing the connected subnets, routes and ARP entry for 10.0.10.25">
+
+</details>
+
+<details>
+<summary>Troubleshoot: trace a path</summary>
+
+<img src="docs/images/troubleshoot-trace.png" alt="Path trace from 10.0.10.25 to 8.8.8.8 through a core switch and a router">
+
+</details>
+
+<details>
 <summary>Report options for the client report and Excel workbook</summary>
 
 <img src="docs/images/report-options.png" alt="Report options dialog with title, devices, sections, port and finding choices">
@@ -246,6 +265,7 @@ Prefer a browser-based edition? The same release includes **`Config_Inspector.ht
 - **View source:** on any section page, shows the original configuration lines for that section.
 - **Search:** the top search box, **/** or **Ctrl/Cmd+K** searches the active configuration.
 - **Site:** **Add files** to open more configurations or monitoring data, then **Site overview**, **Site map** and **Network diagram**.
+- **Troubleshoot:** **Troubleshoot** in the sidebar; type an address under **Find an address**, or a source and destination under **Trace a path**, and press **Enter**. Open every configuration on the path with **Add files** first.
 - **Compare:** **Compare configs** in the sidebar, then **Config objects**, **Config text / files** or **Migration validation**.
 - **Report:** **Convert & export → Client report**, then **Print or save as PDF**; **Client workbook → Download XLSX** gives the same content in Excel. **Report options** chooses the title, devices, sections, ports and finding levels for both.
 - **Recent files:** reopen a recent configuration from the start screen.
@@ -486,6 +506,7 @@ The **Dark** / **Light** button at the top of the window switches between the da
 
 - **The app does not open or shows an empty window:** Install the **Microsoft Edge WebView2 Evergreen Runtime**, then extract the ZIP to a local folder and run **`Config_Inspector.exe`** from there, not from inside the ZIP viewer.
 - **Windows warns about an unrecognized app:** Releases from 5.74.0 are signed, but SmartScreen can still warn about a new signed release until it has built up reputation. Check the publisher under **Properties → Digital Signatures**, and the download against **`Config_Inspector_Portable.zip.sha256`** or **`SHA256SUMS`** from the same release, before running it.
+- **Trace a path says "Leaves the open devices" or "Start not found":** the trace only follows devices whose configurations are open. Add the configuration of the next hop it names, or of the source's gateway, with **Add files**.
 - **A setting is missing from the structured views:** Unsupported or ambiguous syntax is kept in original source rather than interpreted. Use **global search** with **Raw text**, or open the object's original source.
 - **"The application folder is not writable":** Move the executable to a folder your account can write to, then use **App settings → App updates** again.
 - **"Close other copies of this app before installing the update":** Close every other window running the same executable, then choose **Review and restart** again.
