@@ -56,6 +56,10 @@ Configuration Inspector is for network engineers who need to understand, review 
 - **Find an address:** enter an IPv4 address to see which interface it is configured on, which connected subnets and VLANs contain it (with their gateway address), the route each open device would use to reach it, the firewall address objects that include it, and, from imported ARP and MAC tables, its MAC address and the switch port it was seen on.
 - **Trace a path:** enter a source and a destination to follow the traffic hop by hop through the open configurations: the source's gateway, each device's connected subnet or route (longest match, VRF aware; routes and route policies that name address objects or groups are resolved), and where it ends: delivered, dropped for lack of a route, handed to a next hop outside the open devices, or caught in a routing loop. Shut-down interfaces, matching policy routes and an unclear gateway are pointed out. Firewall rules and NAT are not checked.
 
+### Keep your work
+
+- **Workspace file:** save everything open (configurations, monitoring and show-command data, site map edits, report options, the open comparison and the current page) in one `.ciworkspace` file, and open it later or hand it to a colleague. Passwords and keys are left out unless you choose to keep them.
+
 ### Plan
 
 - **Find free subnets:** give a range (10.20.0.0/16) and a size (/26, or "50 hosts") to list the blocks that no open configuration uses yet, with the subnets already used in that range and where. A route that covers the whole range is treated as a summary, not as a subnet in use.
@@ -219,6 +223,13 @@ Imported configurations are analyzed **locally**. Optional device-specification 
 </details>
 
 <details>
+<summary>Save workspace</summary>
+
+<img src="docs/images/save-workspace.png" alt="Save workspace dialog with the file name, what the file will hold and the option to leave out passwords and keys">
+
+</details>
+
+<details>
 <summary>Plan: find free subnets</summary>
 
 <img src="docs/images/plan.png" alt="Plan page listing the free /26 subnets in 10.20.0.0/16 and the subnets two switches already use">
@@ -314,6 +325,7 @@ Prefer a browser-based edition? The same release includes **`Config_Inspector.ht
 - **Compare:** **Compare configs** in the sidebar, then **Config objects**, **Config text / files** or **Migration validation**.
 - **Report:** **Convert & export → Client report**, then **Print or save as PDF**; **Client workbook → Download XLSX** gives the same content in Excel. **Report options** chooses the title, devices, sections, ports and finding levels for both.
 - **Recent files:** reopen a recent configuration from the start screen.
+- **Save workspace:** **Save workspace** at the bottom of the sidebar writes one `.ciworkspace` file with every open configuration, supplementary data, site map edits, report options, the open comparison and the current page. Open it again with **Add files** (or drag it in) to pick up where you left off. **Leave out passwords and keys** is on by default.
 
 | Keys | What they do |
 | --- | --- |

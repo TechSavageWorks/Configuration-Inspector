@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <!-- Content-Security-Policy (5.82.0): text from imported configurations can never load or send
+  <!-- Content-Security-Policy (5.83.0): text from imported configurations can never load or send
        anything outside the app. Only the NetBox device-type catalog may be fetched. See docs/agents. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com/repos/netbox-community/devicetype-library/; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1017,10 +1017,10 @@ body{font-size:14px}.brand-mark{background:linear-gradient(145deg,#287dc6,#15578
       <div id="page-heading"></div>
       <div id="workspace-tabs"></div><div id="workspace-notice"></div>
       <div id="content"></div>
-      <footer class="page-footer"><span id="version-label">Config Inspector 5.82.0</span></footer>
+      <footer class="page-footer"><span id="version-label">Config Inspector 5.83.0</span></footer>
     </main>
   </div>
-  <input type="file" id="import-file" multiple accept=".exp,.txt,.json,.conf,.cfg,.xml,.tar,.set,.log,.backup,.rsc,.xlsx,.csv,.vssx,.vstx,.vsdx,.vss" hidden>
+  <input type="file" id="import-file" multiple accept=".ciworkspace,.exp,.txt,.json,.conf,.cfg,.xml,.tar,.set,.log,.backup,.rsc,.xlsx,.csv,.vssx,.vstx,.vsdx,.vss" hidden>
   <input type="file" id="compare-left-file" accept=".exp,.txt,.json,.conf,.cfg,.xml,.tar,.set,.log,.backup,.rsc" hidden>
   <input type="file" id="compare-file" accept=".exp,.txt,.json,.conf,.cfg,.xml,.tar,.set,.log,.backup,.rsc" hidden>
   <dialog id="modal" aria-labelledby="modal-title"></dialog>
@@ -6966,6 +6966,45 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
 });
 
 </script>
+<script id="workspace-file">
+(function(root,factory){
+ 'use strict';
+ var api=factory(root);
+ if(typeof module==='object'&&module.exports)module.exports=api;
+ if(root)root.SWWorkspaceFile=api;
+})(typeof window!=='undefined'?window:globalThis,function(root){
+ 'use strict';
+ // Workspace file (owner roadmap): save everything open (configurations, supplementary data,
+ // site map edits, report options) in one .ciworkspace file and open it again later.
+ // The configurations use the same snapshot as the update restart (SWUpdates.snapshot), so a
+ // file is read back by the same, tested decoder. Nothing here reads or sends anything else.
+ var SCHEMA='config-inspector-workspace/v1',EXT='.ciworkspace',MAX=160*1024*1024;
+ function text(v,max){return v===undefined||v===null?'':String(v).replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,max||200);}
+ function toBase64(bytes){var out='',chunk=0x8000;for(var i=0;i<bytes.length;i+=chunk)out+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));return btoa(out);}
+ function fromBase64(s){var bin=atob(s),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return bytes;}
+ // A safe file name from the workspace name: letters, digits, spaces, dots, dashes and underscores.
+ function filename(name){var base=text(name,80).replace(/[^A-Za-z0-9 ._-]+/g,'_').replace(/^[ ._]+|[ ._]+$/g,'')||'Config_Inspector_workspace';return base+EXT;}
+ function isWorkspaceFile(name){return new RegExp('\\'+EXT+'$','i').test(String(name||''));}
+ function build(parts){
+  parts=parts||{};var snapshot=typeof parts.snapshot==='string'?JSON.parse(parts.snapshot):parts.snapshot;
+  if(!snapshot||snapshot.schema!==1)throw new Error('The open workspace could not be saved.');
+  var data={schema:SCHEMA,name:text(parts.name,120),savedAt:new Date(parts.now||Date.now()).toISOString(),appVersion:text(parts.appVersion,20),secretsLeftOut:!!parts.secretsLeftOut,workspace:snapshot,
+   evidence:(parts.evidence||[]).filter(function(e){return e&&e.bytes&&e.name;}).map(function(e){return {name:text(e.name,200),assigned:Number.isInteger(e.assigned)?e.assigned:-1,data:toBase64(e.bytes)};}),
+   siteEdits:parts.siteEdits&&typeof parts.siteEdits==='object'?parts.siteEdits:null,reportOptions:parts.reportOptions&&typeof parts.reportOptions==='object'?parts.reportOptions:null};
+  var out=JSON.stringify(data);if(out.length>MAX)throw new Error('The workspace is too large to save in one file. Close some configurations or supplementary data first.');return out;
+ }
+ function read(content){
+  if(typeof content!=='string'||content.length>MAX)throw new Error('The file is too large to be a workspace file.');
+  var data;try{data=JSON.parse(content);}catch(e){throw new Error('The file is not a Config Inspector workspace.');}
+  if(!data||data.schema!==SCHEMA||!data.workspace||typeof data.workspace!=='object')throw new Error('The file is not a Config Inspector workspace.');
+  var evidence=(Array.isArray(data.evidence)?data.evidence:[]).filter(function(e){return e&&typeof e.data==='string'&&typeof e.name==='string';}).map(function(e){try{return {name:text(e.name,200),assigned:Number.isInteger(e.assigned)?e.assigned:-1,bytes:fromBase64(e.data)};}catch(err){return null;}}).filter(Boolean);
+  function plain(v){return v&&typeof v==='object'&&!Array.isArray(v)?v:null;}
+  return {name:text(data.name,120),savedAt:text(data.savedAt,40),appVersion:text(data.appVersion,20),secretsLeftOut:!!data.secretsLeftOut,workspace:data.workspace,evidence:evidence,siteEdits:plain(data.siteEdits),reportOptions:plain(data.reportOptions)};
+ }
+ return {SCHEMA:SCHEMA,EXT:EXT,filename:filename,isWorkspaceFile:isWorkspaceFile,build:build,read:read,toBase64:toBase64,fromBase64:fromBase64};
+});
+
+</script>
 <script id="app-updates">
 (function(root,factory){'use strict';root.SWUpdates=factory(root);})(typeof window!=='undefined'?window:globalThis,function(root){
   'use strict';
@@ -6978,11 +7017,12 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     var copy=states[phase]||states.idle;
     return {phase:phase,title:copy[0],description:copy[1],icon:copy[2],percent:percent,size:size,bytes:bytes,sizeLabel:size?format(size):'',progressLabel:size?format(bytes)+' of '+format(size):format(bytes),busy:!!v.busy||phase==='installing',action:v.ready?'update-review':'update-download',actionLabel:phase==='downloading'?(percent===100?'Verifying...':'Downloading...'):v.ready?'Review and restart':phase==='error'?'Retry download':'Download update'};
   }
-  function snapshot(core,workspace,state){
-    var models=workspace.slice(),count=models.length;
+  // options.redact (workspace files): passwords and keys left out; options.text(model) gives the source text to keep.
+  function snapshot(core,workspace,state,options){
+    options=options||{};var models=workspace.slice(),count=models.length;
     function index(model){if(!model)return -1;var i=models.indexOf(model);if(i<0){i=models.length;models.push(model);}return i;}
     var selected=index(state.model),comparison=index(state.comparison);
-    var result={schema:1,count:count,selected:selected,comparison:comparison,models:models.map(function(m){return {filename:m.meta.filename||'Configuration',snapshot:core.exportJSON(m,false),decodedText:m.decodedText||''};}),view:state.view,scope:state.scope||'',categoryTabs:state.categoryTabs||{},showUnassigned:!!state.showUnassigned,showEmpty:!!state.showEmpty};
+    var result={schema:1,count:count,selected:selected,comparison:comparison,models:models.map(function(m){return {filename:m.meta.filename||'Configuration',snapshot:core.exportJSON(m,!!options.redact),decodedText:options.redact?(options.text?String(options.text(m)||''):''):m.decodedText||''};}),view:state.view,scope:state.scope||'',categoryTabs:state.categoryTabs||{},showUnassigned:!!state.showUnassigned,showEmpty:!!state.showEmpty};
     result.compareMode=['records','text','fields'].includes(state.compareMode)?state.compareMode:'records';
     if(state.compareText){if(!root.SWTextComparison)throw new Error('Text comparison cannot be preserved. Close it before updating.');if(state.compareText.editor)throw new Error('Save or cancel the pending text comparison input before updating.');result.textComparison=root.SWTextComparison.exportState(state.compareText);}
     var text=JSON.stringify(result);if(new TextEncoder().encode(text).length>maxWorkspace)throw new Error('The open workspace is too large to preserve during an update. Export and close configurations before restarting.');return text;
@@ -6996,7 +7036,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     return {compareText:compareText,compareMode:['records','text','fields'].includes(data.compareMode)?data.compareMode:'records',models:models.slice(0,data.count),model:data.selected<0?null:models[data.selected],comparison:data.comparison<0?null:models[data.comparison],view:typeof data.view==='string'?data.view:'overview',scope:typeof data.scope==='string'?data.scope:'',categoryTabs:data.categoryTabs&&typeof data.categoryTabs==='object'&&!Array.isArray(data.categoryTabs)?data.categoryTabs:{},showUnassigned:!!data.showUnassigned,showEmpty:!!data.showEmpty};
   }
   function create(options){
-    options=options||{};var bridge=options.bridge||root.chrome&&root.chrome.webview,native=!!(bridge&&typeof bridge.postMessage==='function'&&typeof bridge.addEventListener==='function'),state={current:'5.82.0',state:'idle',message:'',automatic:true,busy:false,ready:false,available:false},handlers={},restoring=false,installing=false;
+    options=options||{};var bridge=options.bridge||root.chrome&&root.chrome.webview,native=!!(bridge&&typeof bridge.postMessage==='function'&&typeof bridge.addEventListener==='function'),state={current:'5.83.0',state:'idle',message:'',automatic:true,busy:false,ready:false,available:false},handlers={},restoring=false,installing=false;
     var commands=['update-ui-ready','update-status','update-check','update-download','update-later','update-auto-on','update-auto-off','update-restored','update-restore-failed'];
     function request(command){if(!native)throw new Error('Built-in updates are available in the Windows desktop edition.');if(!commands.includes(command))throw new Error('Unknown update action.');bridge.postMessage(command);}
     if(native)bridge.addEventListener('message',async function(event){
@@ -7522,7 +7562,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
   }
   var workspace=[];
   // Recent files: browser file references and display names only, never contents.
-  var IMPORT_EXTENSIONS=['.exp','.txt','.json','.conf','.cfg','.xml','.tar','.set','.log','.backup','.rsc','.xlsx','.csv'];
+  var IMPORT_EXTENSIONS=['.ciworkspace','.exp','.txt','.json','.conf','.cfg','.xml','.tar','.set','.log','.backup','.rsc','.xlsx','.csv'];
   var recentFiles=null;try{recentFiles=window.SWRecentFiles?window.SWRecentFiles.create(window.SWRecentFilesStore?{store:window.SWRecentFilesStore}:{}):null;}catch(e){recentFiles=null;}
   var recentList=[],recentNotice='';
   function refreshRecent(){if(recentFiles&&recentFiles.interrupted()&&!recentNotice){recentNotice='Recent files were turned off because a file could not be reopened last time. Your configuration files are unchanged.';return recentFiles.recover().then(function(){if(!state.model)renderContent();},function(){});}if(!recentFiles||!recentFiles.supported())return Promise.resolve();return recentFiles.list().then(function(items){recentList=items;if(!state.model)renderContent();},function(){recentList=[];});}
@@ -7841,7 +7881,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
       group('OBJECTS',['addresses','services'])+group('USERS & AUTHENTICATION',['identities','authentication','deviceusers'])+group('DEVICE & MANAGEMENT',['system','monitoring','availability','certificates'])+
       navSection('SOURCE & EXPORT',navItem('plaintext','Raw configuration','file')+navItem('sections','Configuration sections','layers')+navItem('raw','All original fields','code',scopedFields().length)+navItem('exports','Convert & export','download')):'')+'</div>'+
       '<div class="sidebar-bottom">'+
-      '<button class="nav-item subtle-nav" data-action="app-settings">'+icon('settings')+'App settings</button><button class="nav-item subtle-nav" data-action="help">'+icon('help')+'Help & format support</button><button class="nav-item subtle-nav" data-action="clear">'+icon('trash')+'Clear workspace</button></div>';
+      '<button class="nav-item subtle-nav" data-action="app-settings">'+icon('settings')+'App settings</button><button class="nav-item subtle-nav" data-action="help">'+icon('help')+'Help & format support</button>'+(workspace.length||evidenceSets.length?'<button class="nav-item subtle-nav" data-action="workspace-save">'+icon('download')+'Save workspace</button>':'')+'<button class="nav-item subtle-nav" data-action="clear">'+icon('trash')+'Clear workspace</button></div>';
     var nextScroll=el.sidebar.querySelector('.nav-scroll');if(nextScroll)nextScroll.scrollTop=navScrollTop;
   }
   function renderHeading(){
@@ -9983,6 +10023,39 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     try{if(state.busy||appSettingsState.busy||state.compareText&&state.compareText.editor)throw new Error('Wait for the current operation to finish before updating.');if(document.getElementById('paste-config')?.value.trim())throw new Error('Import or close the pasted configuration before updating.');var payload=window.SWUpdates.snapshot(C,workspace,state);updateManager().install(payload);document.querySelectorAll('[data-action="update-install"]').forEach(function(b){b.disabled=true;});}
     catch(e){var box=document.getElementById('update-install-error');if(box)box.textContent=e.message;else toast(e.message);}
   }
+  // Workspace file (owner roadmap): everything open in one .ciworkspace file (webview/workspace_file.js).
+  function workspaceFileName(){var site=siteTitle();return site&&site!=='Site'?site:state.model?(state.model.meta.name||state.model.meta.filename||''):'';}
+  function showSaveWorkspace(){
+    var leave=state.redactExport!==false,n=workspace.length,e=evidenceSets.filter(function(s){return s.raw;}).length;
+    openModal(modalHeader('Save workspace','One file with everything open, to pick up later or hand to a colleague.')+'<div class="modal-body report-options" data-workspace-save>'+
+      '<div class="report-fields"><div><label class="report-option-title" for="workspace-name">File name</label><input class="select report-input" id="workspace-name" maxlength="80" value="'+h(workspaceFileName())+'" placeholder="For example, Example Branch"></div></div>'+
+      '<h3 class="report-option-title">Contents</h3><p class="support-note">'+h(sitePlural(n,'configuration')+(e?', '+sitePlural(e,'supplementary data file'):'')+', site map edits, report options, the open comparison and the current page.')+'</p>'+
+      '<div class="report-chips"><label class="report-chip"><input type="checkbox" id="workspace-leave-secrets"'+(leave?' checked':'')+'><span>Leave out passwords and keys</span></label></div>'+
+      '<p class="support-note">With passwords and keys left out, exports made after opening the file will not contain them either. Without it the file holds the full configurations: keep it as safe as the original files. Supplementary data is saved as imported.</p></div>'+
+      '<div class="modal-foot"><button class="button" data-action="close-modal">Cancel</button><button class="button primary" data-action="workspace-save-confirm">'+icon('download')+'Save workspace</button></div>');
+  }
+  function saveWorkspaceFile(){
+    var W=window.SWWorkspaceFile,box=document.querySelector('[data-workspace-save]');if(!W||!box)return;
+    var name=(box.querySelector('#workspace-name').value||'').trim()||workspaceFileName(),leave=box.querySelector('#workspace-leave-secrets').checked;
+    try{
+      var snapshot=window.SWUpdates.snapshot(C,workspace,state,{redact:leave,text:function(m){return m.meta.vendorId&&m.meta.vendorId!=='sonicwall'&&window.SWImporters&&window.SWImporters.configurationText?window.SWImporters.configurationText(m,true):'';}});
+      var content=W.build({snapshot:snapshot,name:name,appVersion:window.SWUpdates.manager.state().current,secretsLeftOut:leave,evidence:evidenceSets.filter(function(x){return x.raw&&x.raw.bytes;}).map(function(x){return {name:x.raw.name,bytes:x.raw.bytes,assigned:x.assigned?workspace.indexOf(x.assigned):-1};}),siteEdits:siteEdits(),reportOptions:state.reportOptions});
+      download(content,W.filename(name),'application/json;charset=utf-8');el.modal.close();toast('Workspace saved.');
+    }catch(err){toast(err.message||'The workspace could not be saved.');}
+  }
+  async function openWorkspaceFile(content){
+    var W=window.SWWorkspaceFile,file;
+    try{file=W.read(content);}catch(err){importError(err.message);return;}
+    try{
+      clearWorkspace();await restoreUpdateWorkspace(file.workspace);
+      for(var item of file.evidence){try{var ev=window.SWEvidence?await window.SWEvidence.load(item.bytes,item.name):null;if(ev){addEvidence(ev,{name:item.name,bytes:item.bytes});var set=evidenceSets[evidenceSets.length-1];set.assigned=item.assigned>=0?workspace[item.assigned]||null:set.assigned;}}catch(e){}}
+      liveCache=new Map();
+      if(file.siteEdits){siteEdits();state.siteEditsAll[siteEditKey()]=file.siteEdits;try{localStorage.setItem('config-inspector-site-edits',JSON.stringify(state.siteEditsAll));}catch(e){}}
+      if(file.reportOptions)state.reportOptions=Object.assign({},state.reportOptions,file.reportOptions);
+      if(el.modal.open)el.modal.close();render();
+      toast('Opened '+(file.name||'workspace')+': '+sitePlural(workspace.length,'configuration')+(file.secretsLeftOut?' (passwords and keys were left out)':'')+'.');
+    }catch(err){importError(err.message||'The workspace file could not be opened.');}
+  }
   async function restoreUpdateWorkspace(data){
     state.busy=true;
     try{var restored=await window.SWUpdates.decodeWorkspace(data,parseAsync);workspace.splice(0,workspace.length);workspace.push.apply(workspace,restored.models);if(restored.model)setModel(restored.model);state.comparison=restored.comparison;state.compareText=restored.compareText;state.compareMode=restored.compareMode;state.categoryTabs=restored.categoryTabs;state.scope=restored.scope;state.showUnassigned=restored.showUnassigned;state.showEmpty=restored.showEmpty;state.view=restored.view;ensureRelevantView();render();await new Promise(function(resolve){requestAnimationFrame(function(){requestAnimationFrame(resolve);});});}
@@ -10078,8 +10151,9 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     if(!file||state.busy)return;
     if(target)state.importTarget=target;
     if(!el.modal.open||!document.getElementById('paste-config'))showImport(state.importTarget);
-    if(file.size>25*1024*1024){importError('This file exceeds the 25 MB limit. Choose a smaller EXP or decoded text file.');return;}
+    if(file.size>25*1024*1024&&!(window.SWWorkspaceFile&&window.SWWorkspaceFile.isWorkspaceFile(file.name)&&file.size<=160*1024*1024)){importError('This file exceeds the 25 MB limit. Choose a smaller EXP or decoded text file.');return;}
     try{if(window.SWImporters&&file.arrayBuffer){var bytes=new Uint8Array(await file.arrayBuffer());
+      if(window.SWWorkspaceFile&&window.SWWorkspaceFile.isWorkspaceFile(file.name)){if(state.importTarget&&state.importTarget!=='primary'){importError('A workspace file opens in the main workspace, not in Compare configs.');return;}await openWorkspaceFile(new TextDecoder().decode(bytes));return;}
       if(state.importTarget==='primary'||!state.importTarget){state.busy=true;var handled=false;try{handled=await importEvidenceBytes(bytes,file.name);}finally{state.busy=false;}if(handled)return;}
       else if(/\.(?:xlsx|csv)$/i.test(file.name)){importError('Supplementary data such as monitoring exports opens in the main workspace, not in Compare configs.');return;}
       var unpacked=window.SWImporters.unpack(bytes,file.name);await importText(unpacked.text,unpacked.filename);}else await importText(await file.text(),file.name);}catch(err){importError(err.message||'The file could not be read. Try selecting it again.');}
@@ -10673,6 +10747,8 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     else if(action==='unparsed-details')openModal(modalHeader('Unparsed fragments','Original content follows the sensitive-values setting.')+'<div class="modal-body"><pre class="original-fragments">'+h(state.hideSensitive?'Content is hidden. Use the sensitive-values control to inspect it.':state.model.unparsed.map(function(p){return p.position+': '+p.text;}).join('\n'))+'</pre></div><div class="modal-foot"><button class="button" data-action="close-modal">Close</button></div>');
     else if(action==='demo')loadDemo();
     else if(action==='clear')clearWorkspace();
+    else if(action==='workspace-save')showSaveWorkspace();
+    else if(action==='workspace-save-confirm')saveWorkspaceFile();
     else if(action==='menu')el.sidebar.classList.toggle('open');
     else if(action==='clear-matrix'){state.ruleFrom='';state.ruleTo='';state.page=1;renderContent();}
     else if(action==='swap-rule-zones'){var from=state.ruleFrom;state.ruleFrom=state.ruleTo;state.ruleTo=from;state.page=1;renderContent();}
