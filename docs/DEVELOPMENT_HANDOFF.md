@@ -2,6 +2,20 @@
 
 - Documentation (Dec 6 2026, docs only, no version change): README.md moved to the shared showcase layout of docs/REPOSITORY_STANDARDS.md (logo in docs/images/logo.png, resized from webview/icon.png; long walkthroughs in collapsible blocks); the standard file was updated to the shared version.
 
+## 5.76.0 — report options and client workbook (Excel)
+
+- `webview/xlsx_export.js` (embedded `xlsx-export`, `window.SWXlsxExport`): a small XLSX writer (stored ZIP, styles
+  for the header row, frozen header, autofilter with `_xlnm._FilterDatabase`, column widths, numbers for numeric
+  cells, never formulas) and `clientWorkbook(devices, options)`. Checked in LibreOffice and openpyxl; read back in
+  tests with `SWEvidence.readXlsx`.
+- `client_report.js` gained `SECTIONS`, `normalize`, `prepare` (ports in use only, finding levels, port totals kept in
+  `portCounts`) and `notes`; `build` honours `options.sections` and lists the notes on the cover.
+- index.html: `state.reportOptions`/`state.reportExcluded` (kept until the app closes), `reportData()`,
+  `clientWorkbook()`, the **Report options** dialog (`reportOptionsHTML`, `readReportOptions`) and a **Client
+  workbook** export card (`binary: true`, so it is left out of the text preview). See docs/agents rule 1.
+- Tests: `tests/xlsx-export-tests.cjs` (new) and `tests/report-summary-browser.cjs` (options dialog, both downloads).
+- Roadmap next: troubleshooting tools, then own rules and EOL notes.
+
 ## Quicker releases: core checks per release, full suite nightly (no version change)
 
 - Owner decision (2026-12-06): quicker releases with fewer tests. The `checks` job of `build-release.yml` now runs
