@@ -14,7 +14,8 @@ Give a new rule the next free number (rule 1 if `rules/` does not exist yet), pu
 
 ## Numbered rules
 
-None yet.
+- [Rule 1](rules/001-010.md#rule-1): Content-Security-Policy in `index.html`; add exactly the source a feature needs, with a test.
+- [Rule 2](rules/001-010.md#rule-2): the Windows build is skipped for docs-only changes and already-released versions (`scripts/windows_build_needed.py`).
 
 ## Moved sections
 
@@ -72,7 +73,7 @@ None yet.
 - Line hops are true arcs: a drawn line carries `arcs` ({point index: bow px}); SVG samples them
 - Dropdowns are in-app (owner request): the `ui-pickers` script at the end of index.html opens a styl…
 - Port modules (owner request): cage ports in use draw the module from `moduleFor()` (link type cable
-- Repository move (5.75.1): the updater accepts release downloads under `TechSavage1989` or `TechSava…
+- Repository move (5.75.1; feed on TechSavageWorks from 5.76.0): the updater accepts release downloads under `TechSavage1989` or `TechSava…
 - The updater UI (`updateCardBody`, `updateWhatsNew`, `updateTransfer` in index.html) renders release
 - Diagrams must work with any network (owner request): `tests/diagram-variety-tests.cjs` draws eleven
 - Access points and other endpoints stay within their device's left and right edges when they fit

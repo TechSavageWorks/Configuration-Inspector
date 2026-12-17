@@ -13,6 +13,18 @@
 - `.github/workflows/nightly-full-tests.yml` runs the complete suite at 08:17 UTC every night and on demand.
 - Locally: `npm run test:core` (compares with `origin/main`; `--base <ref>`, `--list` to see the plan).
 
+## 5.76.0 — Update feed on TechSavageWorks, Content-Security-Policy, docs-only builds skip Windows
+
+- `repository`, `repositoryURL` and `feedURL` in `webview/update_protocol.h` (and the UI link in `updates.js`)
+  now use `TechSavageWorks/Configuration-Inspector`. `repositoryURLs` still accepts release downloads under either
+  owner, new name first; `safeURL` still allows GitHub's `api.github.com/repositories/<id>` redirect.
+  `backfill_portable.py` defaults to the new name. Copies older than 5.76.0 keep using the old feed via GitHub's redirect.
+- `webview/index.html` has a `<meta http-equiv="Content-Security-Policy">` right after the charset (rule 1 in
+  `docs/agents/rules/001-010.md`). `tests/csp-browser.cjs` (core set) loads the app with no violations and checks
+  outside requests are refused.
+- `build-release.yml` has a `plan` job (`scripts/windows_build_needed.py`, rule 2): docs-only changes and pushes
+  to `main` whose VERSION is already released skip `route`/`windows`; `publish` still runs for portable backfill.
+
 ## 5.75.1 — Ready for the move to the TechSavageWorks organization
 
 - The repository will move from the `TechSavage1989` account to the `TechSavageWorks` organization (same name).

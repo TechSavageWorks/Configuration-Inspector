@@ -56,7 +56,7 @@ Configuration Inspector is for network engineers who need to understand, review 
 - **Review findings and export:** inspect configuration review results, including unused objects, undefined or unused VLANs, access ports in VLAN 1 and trunks that carry every VLAN, and create reports for further analysis.
 - **Client report:** a printable report that summarizes every open configuration: devices, port usage, VLANs, IP addresses and findings.
 
-Imported configurations are analyzed **locally**. Optional device-specification downloads request public hardware definitions without sending configuration contents.
+Imported configurations are analyzed **locally**. Optional device-specification downloads request public hardware definitions without sending configuration contents. A built-in Content-Security-Policy keeps text from an imported file from loading or sending anything outside the app.
 
 ## Screenshots
 
@@ -427,7 +427,7 @@ Open **App settings → App updates**, or use the update notice in the corner of
 
 Automatic checks start as soon as the interface is ready and run every six hours while the app is open, pausing for the delay GitHub reports if it limits requests. They can be disabled; **Later** hides that release’s notice for 24 hours without hiding a newer release. **Help → Check for updates** opens the update controls and checks immediately. Nothing downloads or restarts automatically.
 
-Updates come from this repository's stable GitHub Releases. The downloaded executable must match the release's SHA-256 digest, size, product identity, architecture and version. From 5.74.0, `Config_Inspector.exe` is **Authenticode signed** with Azure Artifact Signing (check **Properties → Digital Signatures** in Explorer); the hashes add a check against corrupted or mismatched downloads.
+Updates come from this repository's stable GitHub Releases (`TechSavageWorks/Configuration-Inspector`). The downloaded executable must match the release's SHA-256 digest, size, product identity, architecture and version. From 5.74.0, `Config_Inspector.exe` is **Authenticode signed** with Azure Artifact Signing (check **Properties → Digital Signatures** in Explorer); the hashes add a check against corrupted or mismatched downloads.
 
 During an update, loaded configurations and the comparison are encrypted using Windows DPAPI for the current account and restored after restart. The temporary workspace handoff is removed after successful restoration; interrupted transactions may retain the encrypted file. A previous executable is kept for recovery.
 

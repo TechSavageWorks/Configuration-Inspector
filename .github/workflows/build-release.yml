@@ -45,7 +45,23 @@ jobs:
         with:
           name: browser-diagnostics
           path: test-results/
+  # Docs-only changes and merges that leave VERSION unchanged skip the Windows build,
+  # signing and publishing (scripts/windows_build_needed.py; owner request 2026-12-17).
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      build: ${{ steps.decide.outputs.build }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 scripts/windows_build_needed.py --event "${{ github.event_name }}" --ref "${{ github.ref }}" --base "$BASE"
   route:
+    needs: plan
+    if: needs.plan.outputs.build == 'true'
     # Shared routing: idle SERVER2025 runners first, GitHub-hosted otherwise.
     # The windows job needs Visual Studio C++ and Python, which SERVER2025
     # doesn't have yet, so it stays on GitHub-hosted runners for now.
@@ -113,7 +129,11 @@ jobs:
           path: dist/*
           if-no-files-found: error
   publish:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Runs after a skipped Windows build too, so an existing release can still get any
+    # missing portable downloads (backfill_portable.py downloads the released executable).
+    if: >-
+      always() && github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      needs.checks.result == 'success' && (needs.windows.result == 'success' || needs.windows.result == 'skipped')
     needs: [checks, windows]
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -122,6 +142,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: needs.windows.result == 'success'
         with:
           name: windows-release
           path: dist
@@ -139,5 +160,6 @@ jobs:
             exit 0
           fi
           test -s "docs/releases/$version.md"
+          test -s dist/Config_Inspector.exe || { echo "No Windows build for new version $version"; exit 1; }
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Config Inspector $version" --notes-file "docs/releases/$version.md" --draft dist/*
           gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --latest
