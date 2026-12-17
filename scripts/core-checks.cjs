@@ -20,7 +20,7 @@ const CORE_BROWSER = [
   'tests/migration-browser.cjs', 'tests/ui-pickers-browser.cjs', 'tests/csp-browser.cjs',
 ];
 // Slower tests and the files whose changes call for them (prefix match on changed paths).
-const DIAGRAM = ['webview/nds_engine.js', 'webview/site_map.js', 'scripts/sync-nds-'];
+const DIAGRAM = ['webview/nds_engine.js', 'webview/visio_check.js', 'webview/site_map.js', 'scripts/sync-nds-'];
 const AREAS = [
   {files: DIAGRAM, tests: ['tests/nds-diagram-browser.cjs']},
   {files: ['webview/comparison', 'webview/change_summary.js'], tests: ['tests/comparison-browser.cjs']},

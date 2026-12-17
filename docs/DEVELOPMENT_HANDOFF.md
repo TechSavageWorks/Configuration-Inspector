@@ -1,5 +1,15 @@
 # Configuration Inspector development handoff
 
+## 5.84.0 — Visio checklist
+
+- `webview/visio_check.js` (`SWVisioCheck`, `<script id="visio-check">`): `check(bytes or Blob, {pages})` unzips a .vsdx in
+  memory and runs ten checks (package, required parts, XML, content types, relationships, RecalcDocument + windows.xml,
+  pages, shape IDs, masters with numeric IDs linked from their page, glued cables); `visioSteps(pageNames)` lists the six
+  checks only Visio can show. **Visio checklist** on the Network diagram page (`showVisioChecklist` in app.js) makes the
+  file with the engine, checks it and downloads that same file. Ticks live in `state.visioTicks` for the open site only.
+  Tests: visio-check-tests (engine file plus one broken copy per check), nds-diagram-browser (DIAGRAM area). Rule 8.
+- Roadmap agreed in 5.70.0 is complete. Owner to confirm on their machine that a Visio download opens in Visio.
+
 ## 5.83.0 — Workspace file
 
 - `webview/workspace_file.js` (`SWWorkspaceFile`, `<script id="workspace-file">`): `build`/`read` a

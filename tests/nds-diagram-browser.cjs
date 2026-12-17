@@ -37,6 +37,23 @@ const file=(name,buffer,type)=>({name,mimeType:type||'text/plain',buffer:Buffer.
   // Downloads.
   const save=async kind=>{const [d]=await Promise.all([page.waitForEvent('download',{timeout:120000}),page.locator('[data-nds-save="'+kind+'"]').click()]);return {name:d.suggestedFilename(),data:fs.readFileSync(await d.path())};};
   const visio=await save('visio');ok(/\.vsdx$/.test(visio.name)&&visio.data.slice(0,2).toString()==='PK'&&visio.data.includes('visio/pages/pages.xml'),'Visio download is a drawing package');
+  // Visio checklist: the file is made and checked in the app, then the steps for Visio can be ticked.
+  await page.locator('[data-nds-save="checklist"]').click();await page.locator('#modal [data-visio-check]').waitFor({timeout:120000});
+  const vc=await page.evaluate(()=>({rows:[...document.querySelectorAll('#modal .visio-row')].map(r=>r.className+' '+r.textContent),steps:[...document.querySelectorAll('#modal [data-visio-step]')].length,chip:document.querySelector('#modal .report-option-title .chip').textContent,foot:!!document.querySelector('#modal .modal-foot [data-action="visio-check-download"]')}));
+  ok(vc.rows.length===10&&vc.rows.every(r=>/\bok\b/.test(r))&&/All 10 passed/.test(vc.chip),'every file check passes in the app: '+vc.chip+' '+vc.rows.filter(r=>!/\bok\b/.test(r)).join(' | '));
+  ok(vc.rows.some(r=>/Every page is there/.test(r)&&/\d+ pages/.test(r)),'the page check counts the pages');
+  ok(vc.steps===6&&vc.foot,'six steps for Visio and a download button in the footer');
+  ok((await page.locator('#modal .visio-steps').innerText()).includes(tabs[0]),'the page tab step names the drawn pages');
+  await page.locator('#modal .visio-step').nth(0).click();await page.locator('#modal .visio-step').nth(2).click();
+  ok(await page.locator('#modal [data-visio-done]').innerText()==='2 of 6 checked','ticking steps counts them');
+  const [vd]=await Promise.all([page.waitForEvent('download',{timeout:60000}),page.locator('#modal [data-action="visio-check-download"]').click()]);
+  const checked=fs.readFileSync(await vd.path());ok(/\.vsdx$/.test(vd.suggestedFilename())&&checked.slice(0,2).toString()==='PK','the checked file downloads from the checklist');
+  await page.locator('#modal [data-action="close-modal"]').first().click();
+  await page.locator('[data-nds-save="checklist"]').click();await page.locator('#modal [data-visio-check]').waitFor({timeout:120000});
+  ok(await page.locator('#modal [data-visio-done]').innerText()==='2 of 6 checked'&&await page.locator('#modal [data-visio-step="opens"]').isChecked(),'ticks are kept when the checklist is opened again');
+  const fit=await page.evaluate(()=>{const m=document.querySelector('#modal'),f=m.querySelector('.modal-foot').getBoundingClientRect();return f.bottom<=innerHeight&&m.scrollHeight<=m.clientHeight+1;});
+  ok(fit,'the footer stays in view and the window does not scroll as a whole');
+  await page.locator('#modal [data-action="close-modal"]').first().click();
   const svg=await save('svg');ok(/\.svg$/.test(svg.name)&&svg.data.toString().startsWith('<svg'),'this page downloads as SVG');
   const print=await save('print');ok(/\.html$/.test(print.name)&&/<svg/.test(print.data.toString()),'printable pages download as one HTML file');
   const project=JSON.parse((await save('project')).data.toString());ok(project.format==='NetworkDiagramStudio'&&project.project.devices.some(d=>d.name==='EXAMPLE-ACCESS1'),'the project file opens in NetworkDiagramStudio');
