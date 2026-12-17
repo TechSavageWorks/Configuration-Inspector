@@ -14,7 +14,7 @@ Give a new rule the next free number (rule 1 if `rules/` does not exist yet), pu
 
 ## Numbered rules
 
-None yet.
+- [Rule 1](rules/001-010.md#rule-1): the client report and client workbook share one data path and one set of report options; the workbook never writes formulas.
 
 ## Moved sections
 

@@ -34,6 +34,47 @@ const file=(name,text)=>({name,mimeType:'text/plain',buffer:Buffer.from(text)});
   ok(await page.locator('[data-remove-workspace]').count()===2,'the workspace is unchanged after the report');
   const glance=await page.evaluate(()=>document.querySelector('.workspace-file.active, [data-remove-workspace]')!==null);ok(glance,'the active configuration is restored');
 
+  // Client workbook (Excel) with the same content, then report options for both formats.
+  const E=require('../webview/evidence.js');
+  const [xl]=await Promise.all([page.waitForEvent('download'),page.locator('.export-card [data-export-format="xlsx"]').first().click()]);
+  ok(xl.suggestedFilename()==='Config_Inspector_client_report.xlsx','workbook filename: '+xl.suggestedFilename());
+  const book=await E.readXlsx(new Uint8Array(fs.readFileSync(await xl.path()))),sheet=n=>book.find(t=>t.name===n).rows;
+  ok(book.map(t=>t.name).join()==='Summary,Ports,Logical interfaces,VLANs,IP addresses,Findings','workbook sheets: '+book.map(t=>t.name));
+  ok(sheet('Ports').some(r=>r[0]==='CORE-SW1'&&r[1]==='GigabitEthernet1/0/1'&&r[2]==='In use'&&r[4]==='Untagged 10'),'workbook port row');
+  ok(sheet('Findings').some(r=>r[3]==='Trunks carry every VLAN'),'workbook findings');
+  ok(!JSON.stringify(book).includes('TEST_SECRET_ONLY')&&!JSON.stringify(book).includes('TEST_COMMUNITY_ONLY'),'workbook never includes secrets');
+  ok(!(await page.locator('#export-preview-format option[value="xlsx"]').count()),'binary workbook is not offered as a text preview');
+
+  await page.locator('.export-card [data-action="report-options"]').first().click();await page.locator('[data-report-options]').waitFor();
+  ok(await page.locator('[data-report-device]').count()===2&&await page.locator('[data-report-section]').count()===5,'options list every device and section');
+  const foot=await page.locator('#modal .modal-foot').boundingBox(),vh=page.viewportSize().height;ok(foot&&foot.y+foot.height<=vh,'dialog footer is visible');
+  await page.locator('#report-title').fill('Example site review');await page.locator('#report-prepared-for').fill('Example Client');
+  await page.locator('label.report-chip:has([data-report-device="1"])').click();
+  await page.locator('label.report-chip:has([data-report-section="addresses"])').click();
+  await page.locator('[data-report-ports="used"]').click();ok(await page.locator('[data-report-ports="used"]').getAttribute('aria-pressed')==='true','segmented choice is shown as chosen');
+  await page.locator('[data-report-findings="high"]').click();
+  const [opt]=await Promise.all([page.waitForEvent('download'),page.locator('#modal [data-export-format="client"]').click()]);
+  ok(opt.suggestedFilename()==='CORE-SW1_client_report.html','one chosen device names the file: '+opt.suggestedFilename());
+  const oh=fs.readFileSync(await opt.path(),'utf8');
+  ok(oh.includes('<title>Example site review</title>')&&oh.includes('Prepared for Example Client'),'title and recipient from the options');
+  ok(oh.includes('<h2>CORE-SW1</h2>')&&!oh.includes('<h2>BRANCH-SW2</h2>'),'only the chosen devices');
+  ok(!oh.includes('<h3>IP addresses</h3>')&&oh.includes('<h3>VLANs</h3>'),'only the chosen sections');
+  ok(!/GigabitEthernet1\/0\/3</.test(oh)&&/GigabitEthernet1\/0\/1</.test(oh),'only ports in use');
+  ok(!oh.includes('Trunks carry every VLAN')&&oh.includes('High severity findings only'),'only high findings, and the cover says so');
+  ok(!(await page.locator('#modal').evaluate(m=>m.open)),'the dialog closes after the download');
+  await page.locator('.export-card [data-action="report-options"]').first().click();await page.locator('[data-report-options]').waitFor();
+  ok(await page.locator('#report-title').inputValue()==='Example site review'&&!(await page.locator('[data-report-device="1"]').isChecked()),'options are kept for the next report');
+  const [xl2]=await Promise.all([page.waitForEvent('download'),page.locator('#modal [data-export-format="xlsx"]').click()]);
+  const book2=await E.readXlsx(new Uint8Array(fs.readFileSync(await xl2.path())));
+  ok(book2.map(t=>t.name).join()==='Summary,Ports,Logical interfaces,VLANs,Findings','workbook follows the same options: '+book2.map(t=>t.name));
+  ok(book2[0].rows[0][0]==='Example site review','workbook title from the options');
+  await page.locator('.export-card [data-action="report-options"]').first().click();await page.locator('[data-report-options]').waitFor();
+  await page.locator('label.report-chip:has([data-report-device="0"])').click();
+  await page.locator('#modal [data-export-format="client"]').click();
+  await page.waitForFunction(()=>/at least one device/.test(document.getElementById('toast').textContent));ok(true,'a report needs at least one device');
+  await page.locator('label.report-chip:has([data-report-device="0"])').click();await page.locator('label.report-chip:has([data-report-device="1"])').click();
+  await page.locator('#report-title').fill('');await page.locator('#modal [data-action="close-modal"]').last().click();
+
   // Change summary in the object comparison.
   await page.locator('[data-view="compare"]').first().click();
   await page.locator('#compare-left-file').setInputFiles(file('before.conf',cfg('ACCESS-SW')));await page.locator('#modal').waitFor({state:'hidden'});
