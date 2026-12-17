@@ -7,7 +7,7 @@ let checks=0;function ok(v,m){checks++;assert.ok(v,m);}
  const browser=await chromium.launch({headless:true,args:['--no-sandbox'],...(process.env.CI_CHROME_PATH?{executablePath:process.env.CI_CHROME_PATH}:{})});
  try{
   const page=await browser.newPage({viewport:{width:1400,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('file://'+path.resolve('webview/index.html')+'?labs=diagram');
+  await page.goto('file://'+path.resolve('webview/index.html'));
   await page.locator('#import-file').setInputFiles({name:'example-3650.conf',mimeType:'text/plain',buffer:Buffer.from(configuration())});
   await page.locator('#modal').waitFor({state:'hidden'});await page.locator('.hardware-chassis[data-hardware-member="1"]').waitFor();
   ok(await page.locator('input[list]').count()===0,'no box uses the native suggestion popup');
@@ -29,7 +29,7 @@ let checks=0;function ok(v,m){checks++;assert.ok(v,m);}
   await page.keyboard.press('Escape');
   const search=page.locator('input[type=search]:visible, .table-search:visible').first();if(await search.count()){await search.fill('Gi');await search.hover();await clear.waitFor({state:'visible'});await clear.click();ok((await search.inputValue())==='','search boxes get the clear button too');}
   // A select opens the in-app menu; choosing an option changes it like the native list would.
-  await page.locator('.nav-scroll [data-view="diagram"]').first().click();const sel=page.locator('#diagram-depth');await sel.waitFor();
+  await page.locator('.nav-scroll [data-view="sitemap"]').first().click();const sel=page.locator('#sitemap-view');await sel.waitFor();
   const opts=await sel.evaluate(s=>Array.from(s.options).filter(o=>!o.hidden).map(o=>o.value)),before=await sel.inputValue();
   await sel.click();await menu.waitFor({state:'visible'});
   ok(await menu.locator('.pick-option').count()===opts.length,'the menu lists every option of the select');

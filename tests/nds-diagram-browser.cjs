@@ -1,5 +1,5 @@
-// Network diagram (preview): pages drawn by NetworkDiagramStudio's engine from the files the app has open.
-// Off by default; App settings > Preview features turns it on. Fictional data only.
+// Network diagram: pages drawn by NetworkDiagramStudio's engine from the files the app has open.
+// In the sidebar whenever a site map can be drawn; the engine starts on first use. Fictional data only.
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs'),{demoSite}=require('./xlsx-writer.cjs');
 let playwright;try{playwright=require('playwright');}catch{playwright=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES+'/playwright');}
 let checks=0;function ok(v,m){checks++;assert.ok(v,m);}
@@ -14,11 +14,10 @@ const file=(name,buffer,type)=>({name,mimeType:type||'text/plain',buffer:Buffer.
   await page.goto('file://'+path.resolve('webview/index.html'));
   await page.locator('#import-file').setInputFiles([file('example-access1.txt',L.join('\n')+'\n'),file('example-site.xlsx',demoSite(),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')]);
   await page.locator('.nav-scroll [data-view="sitemap"]').first().waitFor({timeout:15000});
-  ok(await page.locator('.nav-scroll [data-view="netdiagram"]').count()===0,'the preview diagram is off by default');
-  ok(await page.evaluate(()=>!window.NDSEngine),'the engine is not started until a diagram is drawn');
-  // App settings turns it on.
-  await page.locator('[data-action="app-settings"]').first().click();await page.locator('#app-settings-nds').check();
-  ok(await page.evaluate(()=>/nds/.test(localStorage.getItem('config-inspector-labs')||'')),'the choice is remembered');
+  ok(await page.locator('.nav-scroll [data-view="netdiagram"]').count()===1,'Network diagram is in the sidebar');
+  ok(await page.evaluate(()=>!window.NDSEngine&&!document.querySelector('.nds-panel')),'the engine is not started until a diagram is drawn');
+  await page.locator('[data-action="app-settings"]').first().click();await page.locator('#modal .app-settings').waitFor();
+  ok(await page.locator('#app-settings-nds').count()===0,'no preview switch is left in App settings');
   await page.locator('#modal [data-action="close-modal"]').first().click();
   await page.locator('.nav-scroll [data-view="netdiagram"]').first().click();
   await page.locator('.nds-svg').waitFor({timeout:120000});
@@ -32,19 +31,16 @@ const file=(name,buffer,type)=>({name,mimeType:type||'text/plain',buffer:Buffer.
   const pm=tabs.findIndex(t=>/port map/i.test(t));await page.locator('[data-nds-page="'+pm+'"]').click();await page.waitForTimeout(300);
   ok(await page.locator('.nds-tab.active').innerText()===tabs[pm]&&(await page.locator('.nds-svg').textContent()).includes('EXAMPLE-ACCESS1'),'a port map page opens');
   const z0=await page.locator('.nds-viewport .zoom-level').innerText();await page.locator('.nds-viewport [data-sitemap-zoom="in"]').click();ok(await page.locator('.nds-viewport .zoom-level').innerText()!==z0,'zoom works on a page');
-  const count0=await page.locator('.nds-panel .panel-count').innerText();await page.locator('#nds-others').check();
+  const count0=await page.locator('.nds-panel .panel-count').innerText();ok(await page.locator('#nds-others').isChecked(),'with one configuration open every device is drawn');await page.locator('#nds-others').uncheck();
   await page.waitForFunction(c=>{const e=document.querySelector('.nds-panel .panel-count');return e&&e.textContent!==c&&document.querySelector('.nds-svg');},count0,{timeout:120000});
-  ok((await page.locator('.nds-panel .panel-count').innerText())!==count0,'every other device can be added: '+await page.locator('.nds-panel .panel-count').innerText());
+  ok((await page.locator('.nds-panel .panel-count').innerText())!==count0,'devices without a configuration can be left out: '+await page.locator('.nds-panel .panel-count').innerText());
   // Downloads.
   const save=async kind=>{const [d]=await Promise.all([page.waitForEvent('download',{timeout:120000}),page.locator('[data-nds-save="'+kind+'"]').click()]);return {name:d.suggestedFilename(),data:fs.readFileSync(await d.path())};};
   const visio=await save('visio');ok(/\.vsdx$/.test(visio.name)&&visio.data.slice(0,2).toString()==='PK'&&visio.data.includes('visio/pages/pages.xml'),'Visio download is a drawing package');
   const svg=await save('svg');ok(/\.svg$/.test(svg.name)&&svg.data.toString().startsWith('<svg'),'this page downloads as SVG');
   const print=await save('print');ok(/\.html$/.test(print.name)&&/<svg/.test(print.data.toString()),'printable pages download as one HTML file');
   const project=JSON.parse((await save('project')).data.toString());ok(project.format==='NetworkDiagramStudio'&&project.project.devices.some(d=>d.name==='EXAMPLE-ACCESS1'),'the project file opens in NetworkDiagramStudio');
-  // Turning it off again removes it.
-  await page.locator('[data-action="app-settings"]').first().click();await page.locator('#app-settings-nds').uncheck();await page.locator('#modal [data-action="close-modal"]').first().click();
-  ok(await page.locator('.nav-scroll [data-view="netdiagram"]').count()===0&&await page.locator('.nds-panel').count()===0,'turning the preview off removes the page');
   ok(!errors.length,'no page errors: '+errors.join('; '));
-  console.log(checks+' network diagram preview browser checks passed');
+  console.log(checks+' network diagram browser checks passed');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1);});
