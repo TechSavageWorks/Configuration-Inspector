@@ -62,6 +62,7 @@ Configuration Inspector is for network engineers who need to understand, review 
 - **Review findings and export:** inspect configuration review results, including unused objects, undefined or unused VLANs, access ports in VLAN 1 and trunks that carry every VLAN, and create reports for further analysis.
 - **Client report:** a printable report that summarizes every open configuration: devices, port usage, VLANs, IP addresses and findings.
 - **Client workbook (Excel):** the same report as an .xlsx workbook, with a summary sheet and one sheet each for ports, logical interfaces, VLANs, IP addresses and findings, with frozen, filterable headings.
+- **Your rules:** add review checks of your own (a configuration must include, or must not include, a line or a /pattern/, for every device or only those whose vendor, model or name you give) and lifecycle notes (end-of-sale and end-of-support dates for a model or firmware version). They show up in the configuration review, review exports, the client report and the workbook. Export them to a file to back them up or share them.
 - **Report options:** choose the title, who it is prepared for, which devices and sections to include, all ports or only those in use, and which finding levels to show. Both the report and the workbook follow them.
 
 Imported configurations are analyzed **locally**. Optional device-specification downloads request public hardware definitions without sending configuration contents. A built-in Content-Security-Policy keeps text from an imported file from loading or sending anything outside the app.
@@ -211,6 +212,27 @@ Imported configurations are analyzed **locally**. Optional device-specification 
 </details>
 
 <details>
+<summary>Your rules: your own review checks</summary>
+
+<img src="docs/images/own-rules.png" alt="Your rules page with three review rules, their severity and whether each one has a finding on the open SonicWall demo">
+
+</details>
+
+<details>
+<summary>Your rules: lifecycle notes</summary>
+
+<img src="docs/images/own-rules-lifecycle.png" alt="Lifecycle notes for a firmware version and a model, with end-of-support dates and replacement">
+
+</details>
+
+<details>
+<summary>Your rules in the configuration review</summary>
+
+<img src="docs/images/own-rules-review.png" alt="Configuration review filtered to Lifecycle, showing that firmware 7.1.2 reaches end of support in 195 days">
+
+</details>
+
+<details>
 <summary>Report options for the client report and Excel workbook</summary>
 
 <img src="docs/images/report-options.png" alt="Report options dialog with title, devices, sections, port and finding choices">
@@ -266,6 +288,7 @@ Prefer a browser-based edition? The same release includes **`Config_Inspector.ht
 - **Search:** the top search box, **/** or **Ctrl/Cmd+K** searches the active configuration.
 - **Site:** **Add files** to open more configurations or monitoring data, then **Site overview**, **Site map** and **Network diagram**.
 - **Troubleshoot:** **Troubleshoot** in the sidebar; type an address under **Find an address**, or a source and destination under **Trace a path**, and press **Enter**. Open every configuration on the path with **Add files** first.
+- **Your rules:** **Your rules** in the sidebar; fill in **Add a rule** (name, **Must include** or **Must not include**, the text or /pattern/, optional **Applies to**, severity) or **Add a lifecycle note** (model or firmware, dates, replacement) and press **Enter**. Results appear under **Config review** in the **Your rules** and **Lifecycle** areas. **Export rules** and **Import rules** move them between computers.
 - **Compare:** **Compare configs** in the sidebar, then **Config objects**, **Config text / files** or **Migration validation**.
 - **Report:** **Convert & export → Client report**, then **Print or save as PDF**; **Client workbook → Download XLSX** gives the same content in Excel. **Report options** chooses the title, devices, sections, ports and finding levels for both.
 - **Recent files:** reopen a recent configuration from the start screen.
@@ -507,6 +530,7 @@ The **Dark** / **Light** button at the top of the window switches between the da
 - **The app does not open or shows an empty window:** Install the **Microsoft Edge WebView2 Evergreen Runtime**, then extract the ZIP to a local folder and run **`Config_Inspector.exe`** from there, not from inside the ZIP viewer.
 - **Windows warns about an unrecognized app:** Releases from 5.74.0 are signed, but SmartScreen can still warn about a new signed release until it has built up reputation. Check the publisher under **Properties → Digital Signatures**, and the download against **`Config_Inspector_Portable.zip.sha256`** or **`SHA256SUMS`** from the same release, before running it.
 - **Trace a path says "Leaves the open devices" or "Start not found":** the trace only follows devices whose configurations are open. Add the configuration of the next hop it names, or of the source's gateway, with **Add files**.
+- **A rule of mine reports a line as missing that is there:** a rule matches lines as the **Source** view shows them. For SonicWall and other key-value exports that is `name = value`; copy the text from the Source view into the rule. Plain text ignores case; a /pattern/ is a JavaScript regular expression.
 - **A setting is missing from the structured views:** Unsupported or ambiguous syntax is kept in original source rather than interpreted. Use **global search** with **Raw text**, or open the object's original source.
 - **"The application folder is not writable":** Move the executable to a folder your account can write to, then use **App settings → App updates** again.
 - **"Close other copies of this app before installing the update":** Close every other window running the same executable, then choose **Review and restart** again.
