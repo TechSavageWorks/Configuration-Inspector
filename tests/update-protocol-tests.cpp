@@ -37,10 +37,11 @@ int main(){try{
  for(auto key:{"draft","prerelease"}){auto x=j;x.fields[key]=Json(true);rejects([&]{release(dump(x));});}
  for(auto tag:{"5.17.0","v5.17.0-beta","v5.17.0/../v5.16.0"}){auto x=j;x.fields["tag_name"]=Json(tag);rejects([&]{release(dump(x));});}
  for(auto url:{"https://github.com/other/repo/releases/download/v5.17.0/Config_Inspector.exe","https://evil.example/Config_Inspector.exe","https://github.com/TechSavage1989/Configuration-Inspector/releases/download/v5.16.0/Config_Inspector.exe"}){auto x=j;x.fields["assets"].items[0].fields["browser_download_url"]=Json(url);rejects([&]{release(dump(x));});}
- // Repository move bridge: the old owner, the TechSavageWorks organization and the
+ // Repository move bridge: the TechSavageWorks organization (the feed), the old owner and the
  // API's /repositories/<id> redirect are accepted; any other owner is still refused.
  ok(std::string(repositoryURLs[0])==repositoryURL);
- ok(std::string(feedURL)=="https://api.github.com/repos/TechSavage1989/Configuration-Inspector/releases/latest");
+ ok(std::string(feedURL)=="https://api.github.com/repos/TechSavageWorks/Configuration-Inspector/releases/latest");
+ ok(std::string(repository)=="TechSavageWorks/Configuration-Inspector"&&std::string(repositoryURLs[1])=="https://github.com/TechSavage1989/Configuration-Inspector");
  for(auto url:{"https://github.com/TechSavage1989/Configuration-Inspector/releases/download/v5.17.0/Config_Inspector.exe","https://github.com/TechSavageWorks/Configuration-Inspector/releases/download/v5.17.0/Config_Inspector.exe"}){auto x=j;x.fields["assets"].items[0].fields["browser_download_url"]=Json(url);ok(release(dump(x)).url==url);}
  for(auto url:{"https://github.com/evil/Configuration-Inspector/releases/download/v5.17.0/Config_Inspector.exe","https://github.com/techsavageworks/Configuration-Inspector/releases/download/v5.17.0/Config_Inspector.exe","https://github.com/TechSavageWorks.evil/Configuration-Inspector/releases/download/v5.17.0/Config_Inspector.exe","https://github.com/TechSavageWorks/Other-App/releases/download/v5.17.0/Config_Inspector.exe","https://github.com/TechSavageWorks/Configuration-Inspector/releases/download/v5.16.0/Config_Inspector.exe","http://github.com/TechSavageWorks/Configuration-Inspector/releases/download/v5.17.0/Config_Inspector.exe"}){auto x=j;x.fields["assets"].items[0].fields["browser_download_url"]=Json(url);rejects([&]{release(dump(x));});}
  for(auto url:{"https://api.github.com/repositories/123456789/releases/latest","https://github.com/TechSavageWorks/Configuration-Inspector/releases/download/v5.17.0/Config_Inspector.exe","https://github.com/TechSavage1989/Configuration-Inspector/releases/download/v5.17.0/Config_Inspector.exe"})ok(safeURL(url));
