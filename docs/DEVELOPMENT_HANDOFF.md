@@ -2,6 +2,32 @@
 
 - Documentation (Dec 6 2026, docs only, no version change): README.md moved to the shared showcase layout of docs/REPOSITORY_STANDARDS.md (logo in docs/images/logo.png, resized from webview/icon.png; long walkthroughs in collapsible blocks); the standard file was updated to the shared version.
 
+## 5.77.0 — Update feed on TechSavageWorks, Content-Security-Policy, docs-only builds skip Windows
+
+- `repository`, `repositoryURL` and `feedURL` in `webview/update_protocol.h` (and the UI link in `updates.js`)
+  now use `TechSavageWorks/Configuration-Inspector`. `repositoryURLs` still accepts release downloads under either
+  owner, new name first; `safeURL` still allows GitHub's `api.github.com/repositories/<id>` redirect.
+  `backfill_portable.py` defaults to the new name. Copies older than 5.77.0 keep using the old feed via GitHub's redirect.
+- `webview/index.html` has a `<meta http-equiv="Content-Security-Policy">` right after the charset (rule 2 in
+  `docs/agents/rules/001-010.md`). `tests/csp-browser.cjs` (core set) loads the app with no violations and checks
+  outside requests are refused.
+- `build-release.yml` has a `plan` job (`scripts/windows_build_needed.py`, rule 3): docs-only changes and pushes
+  to `main` whose VERSION is already released skip `route`/`windows`; `publish` still runs for portable backfill.
+
+## 5.76.0 — report options and client workbook (Excel)
+
+- `webview/xlsx_export.js` (embedded `xlsx-export`, `window.SWXlsxExport`): a small XLSX writer (stored ZIP, styles
+  for the header row, frozen header, autofilter with `_xlnm._FilterDatabase`, column widths, numbers for numeric
+  cells, never formulas) and `clientWorkbook(devices, options)`. Checked in LibreOffice and openpyxl; read back in
+  tests with `SWEvidence.readXlsx`.
+- `client_report.js` gained `SECTIONS`, `normalize`, `prepare` (ports in use only, finding levels, port totals kept in
+  `portCounts`) and `notes`; `build` honours `options.sections` and lists the notes on the cover.
+- index.html: `state.reportOptions`/`state.reportExcluded` (kept until the app closes), `reportData()`,
+  `clientWorkbook()`, the **Report options** dialog (`reportOptionsHTML`, `readReportOptions`) and a **Client
+  workbook** export card (`binary: true`, so it is left out of the text preview). See docs/agents rule 1.
+- Tests: `tests/xlsx-export-tests.cjs` (new) and `tests/report-summary-browser.cjs` (options dialog, both downloads).
+- Roadmap next: troubleshooting tools, then own rules and EOL notes.
+
 ## Quicker releases: core checks per release, full suite nightly (no version change)
 
 - Owner decision (2026-12-06): quicker releases with fewer tests. The `checks` job of `build-release.yml` now runs
@@ -12,18 +38,6 @@
   Static checks, the Python script tests, the C++ updater tests and the Windows build are unchanged.
 - `.github/workflows/nightly-full-tests.yml` runs the complete suite at 08:17 UTC every night and on demand.
 - Locally: `npm run test:core` (compares with `origin/main`; `--base <ref>`, `--list` to see the plan).
-
-## 5.76.0 — Update feed on TechSavageWorks, Content-Security-Policy, docs-only builds skip Windows
-
-- `repository`, `repositoryURL` and `feedURL` in `webview/update_protocol.h` (and the UI link in `updates.js`)
-  now use `TechSavageWorks/Configuration-Inspector`. `repositoryURLs` still accepts release downloads under either
-  owner, new name first; `safeURL` still allows GitHub's `api.github.com/repositories/<id>` redirect.
-  `backfill_portable.py` defaults to the new name. Copies older than 5.76.0 keep using the old feed via GitHub's redirect.
-- `webview/index.html` has a `<meta http-equiv="Content-Security-Policy">` right after the charset (rule 1 in
-  `docs/agents/rules/001-010.md`). `tests/csp-browser.cjs` (core set) loads the app with no violations and checks
-  outside requests are refused.
-- `build-release.yml` has a `plan` job (`scripts/windows_build_needed.py`, rule 2): docs-only changes and pushes
-  to `main` whose VERSION is already released skip `route`/`windows`; `publish` still runs for portable backfill.
 
 ## 5.75.1 — Ready for the move to the TechSavageWorks organization
 

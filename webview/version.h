@@ -1,4 +1,4 @@
 #pragma once
-#define CI_VERSION "5.76.0"
-#define CI_VERSION_W L"5.76.0"
-#define CI_VERSION_RESOURCE 5,76,0,0
+#define CI_VERSION "5.77.0"
+#define CI_VERSION_W L"5.77.0"
+#define CI_VERSION_RESOURCE 5,77,0,0

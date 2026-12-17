@@ -1,4 +1,4 @@
-// Content-Security-Policy (5.76.0): the app works with no policy violations, while text from
+// Content-Security-Policy (5.77.0): the app works with no policy violations, while text from
 // an imported configuration can never load or send anything outside the app.
 const assert=require('node:assert/strict'),path=require('node:path');
 let playwright;try{playwright=require('playwright');}catch{playwright=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES+'/playwright');}

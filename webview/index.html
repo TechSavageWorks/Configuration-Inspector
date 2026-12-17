@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <!-- Content-Security-Policy (5.76.0): text from imported configurations can never load or send
+  <!-- Content-Security-Policy (5.77.0): text from imported configurations can never load or send
        anything outside the app. Only the NetBox device-type catalog may be fetched. See docs/agents. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com/repos/netbox-community/devicetype-library/; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -789,7 +789,7 @@ table.data th,table.data td{vertical-align:top}
 .stencil-bulk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.stencil-choose{max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stencil-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:4px 0 10px}.stencil-pane>input[type=search]{width:100%;max-width:420px;margin:0 0 8px;font-size:12px}.stencil-actions{margin:8px 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .diagram-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}.diagram-bar-gap{flex:1 1 0;min-width:0}.diagram-bar .diagram-field .select{max-width:190px}.diagram-bar{column-gap:6px}
-.segmented{display:inline-flex}.segmented .button{border-radius:0;margin-left:-1px}.segmented .button:first-child{border-radius:8px 0 0 8px;margin-left:0}.segmented .button:last-child{border-radius:0 8px 8px 0}
+.export-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.report-options{display:grid;gap:4px}.report-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.report-fields .report-input{display:block;width:100%;max-width:none;font-size:12px;color:var(--ink);min-height:34px}.report-fields .report-option-title{display:block;margin-top:0}.report-option-title{font-size:12px;font-weight:600;margin:14px 0 8px;color:var(--ink)}.report-segments{display:flex;flex-wrap:wrap;gap:0 28px}.report-chips{display:flex;flex-wrap:wrap;gap:8px}.report-chip{position:relative;display:inline-flex}.report-chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.report-chip span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;color:var(--muted);background:var(--theme-surface-ffffff,white);cursor:pointer;user-select:none}.report-chip span::before{content:'';width:12px;height:12px;border:1.5px solid currentColor;border-radius:4px;box-sizing:border-box}.report-chip input:checked+span{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}.report-chip input:checked+span::before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--theme-surface-ffffff,white)}.report-chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}@media(max-width:640px){.report-fields{grid-template-columns:1fr}}.segmented{display:inline-flex}.segmented .button{border-radius:0;margin-left:-1px}.segmented .button:first-child{border-radius:8px 0 0 8px;margin-left:0}.segmented .button:last-child{border-radius:0 8px 8px 0}
 .diagram-pop{position:relative}.diagram-pop>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;user-select:none}.diagram-pop>summary::-webkit-details-marker{display:none}.diagram-pop[open]>summary{border-color:var(--accent);color:var(--accent)}.pop-caret{font-size:10px;opacity:.7}
 .pop-body{position:absolute;top:calc(100% + 6px);left:0;z-index:30;min-width:240px;max-height:min(70vh,560px);overflow:auto;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--theme-surface-ffffff,var(--paper));box-shadow:0 12px 32px #18243a29;display:flex;flex-direction:column;gap:10px;cursor:default}
 .diagram-pop.wide .pop-body{width:min(620px,calc(100vw - 48px))}.diagram-pop.right .pop-body{left:auto;right:0}
@@ -1012,7 +1012,7 @@ body{font-size:14px}.brand-mark{background:linear-gradient(145deg,#287dc6,#15578
       <div id="page-heading"></div>
       <div id="workspace-tabs"></div><div id="workspace-notice"></div>
       <div id="content"></div>
-      <footer class="page-footer"><span id="version-label">Config Inspector 5.76.0</span></footer>
+      <footer class="page-footer"><span id="version-label">Config Inspector 5.77.0</span></footer>
     </main>
   </div>
   <input type="file" id="import-file" multiple accept=".exp,.txt,.json,.conf,.cfg,.xml,.tar,.set,.log,.backup,.rsc,.xlsx,.csv,.vssx,.vstx,.vsdx,.vss" hidden>
@@ -5572,38 +5572,68 @@ function pJ(L,pan){const d=E(),I={},R={},T={};
   return '<table><thead><tr>'+headers.map(function(x){return '<th scope="col">'+h(x)+'</th>';}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+(text(c).trim()?h(c):'<span class="none">—</span>')+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
  }
  var STATE_LABELS={used:'In use',configured:'Configured, not in use',disabled:'Disabled',unconfigured:'Unconfigured'};
- function portCounts(ports){var c={used:0,configured:0,disabled:0,unconfigured:0};ports.forEach(function(p){if(c[p.state]!==undefined)c[p.state]++;});return c;}
+ function portCounts(ports){var c={used:0,configured:0,disabled:0,unconfigured:0,total:ports.length};ports.forEach(function(p){if(c[p.state]!==undefined)c[p.state]++;});return c;}
+ function countsOf(d){return d.portCounts||portCounts(d.ports);}
+ // Report options (owner roadmap: report options and Excel export). Shared by the HTML
+ // report and the Excel workbook so both always contain the same thing.
+ var SECTIONS=[['ports','Port usage'],['logical','Logical interfaces'],['vlans','VLANs'],['addresses','IP addresses'],['findings','Review findings']];
+ var FINDING_LEVELS={all:['High','Warning','Info'],warning:['High','Warning'],high:['High']};
+ function normalize(o){
+  o=o||{};var sections={};SECTIONS.forEach(function(s){sections[s[0]]=!(o.sections&&o.sections[s[0]]===false);});
+  return {sections:sections,ports:o.ports==='used'?'used':'all',findings:FINDING_LEVELS[o.findings]?o.findings:'all'};
+ }
+ // Applies the port and finding filters. Port totals are kept from before filtering so the
+ // cover still says how many ports each device has.
+ function prepare(devices,options){
+  var o=normalize(options);
+  return (devices||[]).map(function(d){
+   var copy=Object.assign({},d);copy.portCounts=countsOf(d);
+   if(o.ports==='used')copy.ports=(d.ports||[]).filter(function(p){return p.state==='used';});
+   copy.findings=(d.findings||[]).filter(function(f){return o.findings==='all'||FINDING_LEVELS[o.findings].indexOf(f.severity)>=0;});
+   return copy;
+  });
+ }
+ // Plain-language notes on what the options left out, for the cover of both formats.
+ function notes(options){
+  var o=normalize(options),out=[],off=SECTIONS.filter(function(s){return !o.sections[s[0]];}).map(function(s){return s[1];});
+  if(o.ports==='used')out.push('Ports in use only');
+  if(o.findings==='warning')out.push('High and warning findings only');else if(o.findings==='high')out.push('High severity findings only');
+  if(off.length)out.push('Left out: '+off.join(', '));
+  return out;
+ }
  function severityRank(s){return {High:0,Warning:1,Info:2}[s]===undefined?3:{High:0,Warning:1,Info:2}[s];}
- function device(d,i){
-  var counts=portCounts(d.ports),physical=d.ports.length,findings=(d.findings||[]).slice().sort(function(a,b){return severityRank(a.severity)-severityRank(b.severity)||text(a.title).localeCompare(text(b.title));});
+ function device(d,i,sections){
+  sections=sections||normalize().sections;
+  var counts=countsOf(d),physical=counts.total,findings=(d.findings||[]).slice().sort(function(a,b){return severityRank(a.severity)-severityRank(b.severity)||text(a.title).localeCompare(text(b.title));});
   var facts=[['Vendor',d.vendor],['Model',d.model],['Firmware',d.firmware],['Serial number',d.serial],['Source file',d.filename]].filter(function(f){return text(f[1]).trim();});
   return '<section class="device" id="device-'+(i+1)+'"><h2>'+h(d.name||'Device '+(i+1))+'</h2>'+
    '<dl class="facts">'+facts.map(function(f){return '<div><dt>'+h(f[0])+'</dt><dd>'+h(f[1])+'</dd></div>';}).join('')+'</dl>'+
    '<div class="tiles"><div><strong>'+physical+'</strong><span>Physical ports</span></div><div><strong>'+counts.used+'</strong><span>In use</span></div><div><strong>'+(counts.configured+counts.disabled)+'</strong><span>Configured, disabled or idle</span></div><div><strong>'+counts.unconfigured+'</strong><span>Unconfigured</span></div><div><strong>'+d.vlans.length+'</strong><span>VLANs</span></div><div><strong>'+findings.length+'</strong><span>Review findings</span></div></div>'+
-   '<h3>Port usage</h3>'+table(['Port','State','Mode','VLANs','Description','Speed'],d.ports.map(function(p){return [p.name,STATE_LABELS[p.state]||p.state,p.mode,p.vlans,p.description,p.speed];}),'No physical ports are recorded in this export.')+
-   (d.logical&&d.logical.length?'<h3>Logical interfaces</h3>'+table(['Interface','Type','Addresses','VLAN','Description'],d.logical.map(function(p){return [p.name,p.type,p.addresses,p.vlan,p.description];})):'')+
-   '<h3>VLANs</h3>'+table(['VLAN','Name','Ports','Interface address'],d.vlans.map(function(v){return [v.id,v.name,v.ports,v.address];}),'No VLANs are recorded in this export.')+
-   '<h3>IP addresses</h3>'+table(['Interface','Address','Network','VLAN / context'],d.addresses.map(function(a){return [a.interface,a.address,a.network,a.context];}),'No interface addresses are recorded in this export.')+
-   '<h3>Review findings</h3>'+(findings.length?'<ol class="findings">'+findings.map(function(f){return '<li class="sev-'+h(text(f.severity).toLowerCase())+'"><div class="finding-head"><span class="severity">'+h(f.severity)+'</span><span class="kind">'+h(f.kind)+'</span><strong>'+h(f.title)+'</strong></div><p>'+h(f.detail)+'</p>'+(f.recommendation?'<p class="rec"><b>Recommended:</b> '+h(f.recommendation)+'</p>':'')+(f.evidence&&f.evidence.length?'<p class="evidence">'+h(f.evidence.slice(0,3).join(' · '))+'</p>':'')+'</li>';}).join('')+'</ol>':'<p class="empty">No issues or recommendations were found by the checks that apply to this export.</p>')+
+   (sections.ports?'<h3>Port usage</h3>'+table(['Port','State','Mode','VLANs','Description','Speed'],d.ports.map(function(p){return [p.name,STATE_LABELS[p.state]||p.state,p.mode,p.vlans,p.description,p.speed];}),d.portCounts&&d.portCounts.total&&!d.ports.length?'No ports are in use.':'No physical ports are recorded in this export.'):'')+
+   (sections.logical&&d.logical&&d.logical.length?'<h3>Logical interfaces</h3>'+table(['Interface','Type','Addresses','VLAN','Description'],d.logical.map(function(p){return [p.name,p.type,p.addresses,p.vlan,p.description];})):'')+
+   (sections.vlans?'<h3>VLANs</h3>'+table(['VLAN','Name','Ports','Interface address'],d.vlans.map(function(v){return [v.id,v.name,v.ports,v.address];}),'No VLANs are recorded in this export.'):'')+
+   (sections.addresses?'<h3>IP addresses</h3>'+table(['Interface','Address','Network','VLAN / context'],d.addresses.map(function(a){return [a.interface,a.address,a.network,a.context];}),'No interface addresses are recorded in this export.'):'')+
+   (sections.findings?'<h3>Review findings</h3>'+(findings.length?'<ol class="findings">'+findings.map(function(f){return '<li class="sev-'+h(text(f.severity).toLowerCase())+'"><div class="finding-head"><span class="severity">'+h(f.severity)+'</span><span class="kind">'+h(f.kind)+'</span><strong>'+h(f.title)+'</strong></div><p>'+h(f.detail)+'</p>'+(f.recommendation?'<p class="rec"><b>Recommended:</b> '+h(f.recommendation)+'</p>':'')+(f.evidence&&f.evidence.length?'<p class="evidence">'+h(f.evidence.slice(0,3).join(' · '))+'</p>':'')+'</li>';}).join('')+'</ol>':'<p class="empty">No issues or recommendations were found by the checks that apply to this export.</p>'):'')+
    '</section>';
  }
  function build(devices,options){
   options=options||{};devices=devices||[];
   var title=text(options.title).trim()||'Network configuration report',prepared=options.preparedFor?text(options.preparedFor).trim():'',date=options.date||new Date(),stamp=date.toLocaleString?date.toLocaleString([], {dateStyle:'long',timeStyle:'short'}):String(date);
-  var totals=devices.reduce(function(t,d){var c=portCounts(d.ports);t.ports+=d.ports.length;t.used+=c.used;t.findings+=(d.findings||[]).length;t.high+=(d.findings||[]).filter(function(f){return f.severity==='High';}).length;return t;},{ports:0,used:0,findings:0,high:0});
-  var summary=table(['Device','Vendor','Model','Ports in use','VLANs','Findings'],devices.map(function(d){var c=portCounts(d.ports);return [d.name,d.vendor,d.model,d.ports.length?c.used+' of '+d.ports.length:'—',String(d.vlans.length),String((d.findings||[]).length)];}));
+  var sections=normalize(options).sections,included=options.notes||notes(options);
+  var totals=devices.reduce(function(t,d){var c=countsOf(d);t.ports+=c.total;t.used+=c.used;t.findings+=(d.findings||[]).length;t.high+=(d.findings||[]).filter(function(f){return f.severity==='High';}).length;return t;},{ports:0,used:0,findings:0,high:0});
+  var summary=table(['Device','Vendor','Model','Ports in use','VLANs','Findings'],devices.map(function(d){var c=countsOf(d);return [d.name,d.vendor,d.model,c.total?c.used+' of '+c.total:'—',String(d.vlans.length),String((d.findings||[]).length)];}));
   var css='*{box-sizing:border-box}body{font:13px/1.55 "Segoe UI",Calibri,Arial,sans-serif;color:#1f2a3d;background:#f5f7fb;margin:0}main{max-width:1080px;margin:0 auto;padding:32px 28px 60px}.cover{background:#fff;border:1px solid #dde3ee;border-radius:12px;padding:34px 36px;margin-bottom:24px}.cover h1{font-size:28px;margin:0 0 6px;letter-spacing:-.3px}.cover .sub{color:#5b6680;margin:0 0 18px}.cover .meta{display:flex;flex-wrap:wrap;gap:8px 24px;color:#5b6680;font-size:12px}.cover .meta b{color:#1f2a3d}.totals{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 4px}.totals div,.tiles div{background:#f3f5fa;border-radius:8px;padding:10px 12px}.totals strong,.tiles strong{display:block;font-size:20px;color:#2d3e9a}.totals span,.tiles span{font-size:11px;color:#5b6680}.note{font-size:11px;color:#5b6680;margin:14px 0 0}.device{background:#fff;border:1px solid #dde3ee;border-radius:12px;padding:26px 30px;margin:22px 0;break-before:page}.device:first-of-type{break-before:auto}h2{font-size:21px;margin:0 0 12px}h3{font-size:14px;margin:24px 0 8px;color:#2d3e9a;border-bottom:1px solid #e6eaf2;padding-bottom:5px}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 20px;margin:0 0 14px}.facts dt{font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:#7a849b}.facts dd{margin:0;font-weight:600;overflow-wrap:anywhere}.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}table{width:100%;border-collapse:collapse;table-layout:auto;font-size:12px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e9edf4;vertical-align:top;overflow-wrap:anywhere}th{background:#f3f5fa;font-weight:600;color:#3b4660}tr{break-inside:avoid}.empty{color:#7a849b;font-style:italic}.none{color:#b3bacb}.findings{list-style:none;padding:0;margin:0;display:grid;gap:8px}.findings li{border:1px solid #e3e8f1;border-left:4px solid #8a94ab;border-radius:6px;padding:9px 12px;break-inside:avoid}.findings li.sev-high{border-left-color:#c2413a}.findings li.sev-warning{border-left-color:#d48a1c}.findings li.sev-info{border-left-color:#4b67c9}.finding-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.severity,.kind{font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:#5b6680;background:#f0f2f7;border-radius:4px;padding:1px 6px}.findings p{margin:5px 0 0}.rec{color:#2b3550}.evidence{font-size:11px;color:#6b7590;overflow-wrap:anywhere}.toolbar{display:flex;justify-content:flex-end;margin-bottom:12px}.toolbar button{font:inherit;border:1px solid #c9d1e2;background:#fff;border-radius:6px;padding:6px 14px;cursor:pointer}footer{color:#7a849b;font-size:11px;margin-top:30px}@media print{body{background:#fff}main{padding:0;max-width:none}.toolbar{display:none}.cover,.device{border:0;padding:0;border-radius:0}.device{margin:0}a{color:inherit}}@media(max-width:760px){.totals,.tiles{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:1fr 1fr}}';
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(title)+'</title><style>'+css+'</style></head><body><main>'+
    '<div class="toolbar"><button type="button" onclick="window.print()">Print or save as PDF</button></div>'+
    '<section class="cover"><h1>'+h(title)+'</h1>'+(prepared?'<p class="sub">Prepared for '+h(prepared)+'</p>':'<p class="sub">Configuration summary</p>')+
-   '<div class="meta"><span><b>Generated:</b> '+h(stamp)+'</span><span><b>Devices:</b> '+devices.length+'</span><span><b>Sensitive values:</b> '+(options.redacted?'masked':'included')+'</span>'+(options.appVersion?'<span><b>Config Inspector</b> '+h(options.appVersion)+'</span>':'')+'</div>'+
+   '<div class="meta"><span><b>Generated:</b> '+h(stamp)+'</span><span><b>Devices:</b> '+devices.length+'</span><span><b>Sensitive values:</b> '+(options.redacted?'masked':'included')+'</span>'+(options.appVersion?'<span><b>Config Inspector</b> '+h(options.appVersion)+'</span>':'')+included.map(function(n){return '<span class="included">'+h(n)+'</span>';}).join('')+'</div>'+
    '<div class="totals"><div><strong>'+devices.length+'</strong><span>'+(devices.length===1?'Device':'Devices')+'</span></div><div><strong>'+totals.used+' / '+totals.ports+'</strong><span>Physical ports in use</span></div><div><strong>'+totals.findings+'</strong><span>Review findings</span></div><div><strong>'+totals.high+'</strong><span>High severity</span></div></div>'+
    '<h3>Devices</h3>'+summary+
    '<p class="note">Built from saved configuration exports, not live device state. Ports, VLANs and findings reflect only what each export contains. Confirm against the devices and vendor documentation before making changes.</p></section>'+
-   devices.map(device).join('')+
+   devices.map(function(d,i){return device(d,i,sections);}).join('')+
    '<footer>'+h(plural(devices.length,'device'))+' · '+h(stamp)+(options.appVersion?' · Config Inspector '+h(options.appVersion):'')+'</footer></main></body></html>';
  }
- return {build:build,STATE_LABELS:STATE_LABELS};
+ return {build:build,prepare:prepare,normalize:normalize,notes:notes,SECTIONS:SECTIONS,STATE_LABELS:STATE_LABELS};
 });
 
 </script>
@@ -8951,6 +8981,139 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
 `)){let P=F.trim(),y;if((y=nn.exec(F))||/^(show|get|diagnose|display)\s+/i.test(P)){g(),p=(y?.[2]||P).toLowerCase(),s=null,h=null;let E=/(?:interfaces?|nic|transceiver)\s+([\w./:-]+)(?:\s|$)/i.exec(p)?.[1];E&&Ca.test(E)&&(n=Ao(E),s=Oe(d,n));continue}if(/^-{4,}$/.test(P)){g();continue}if(/\b(?:lldp|cdp)\b/.test(p)&&(y=/^Chassis(?:[ -]ID)?\s*:\s*(.+)$/i.exec(P))){c=ca(y[1]);continue}if(/\b(?:lldp|cdp)\b/.test(p)){let E=P.split(/\s{2,}/),k=E.map(v=>v.toLowerCase().replace(/[ -]/g,""));if(k.some(v=>/^(?:localintf|localport|localinterface)$/.test(v))&&k.some(v=>/^(?:systemname|sysname|deviceid)$/.test(v)))h=k;else if(h&&E.length>=h.length){let v=W=>h.findIndex(G=>W.test(G)),K=E[v(/^(?:localintf|localport|localinterface)$/)],N=E[v(/^(?:systemname|sysname|deviceid)$/)],z=E[v(/^portid$/)];K&&N&&z&&Ca.test(K)&&(S.push({local:Ao(K),peer:N,remote:Ao(z),kind:"unknown"}),w=!0)}}if(y=/^(?:Model(?: name)?|Product(?: name)?|Platform)\s*[:=]\s*(.+)$/i.exec(P)){let E=Ru(y[1]);E.model&&(Object.assign(d,E),w=!0)}if(!/\b(?:lldp|cdp|arp|mac.address-table)\b/.test(p)){let E=/^(?:Base (?:ethernet )?MAC(?: address)?|System MAC(?: address)?|MAC address)\s*[:=]\s*(\S+)/i.exec(P)?.[1],k=ca(E);k&&((s||d).mac=k,w=!0);let v=ca(/(?:Current_HWaddr|Current address|Hardware address)\s*[:=]\s*(\S+)/i.exec(P)?.[1]||/\baddress is\s+([\da-f:.\-]+)/i.exec(P)?.[1]);s&&v&&(s.mac=v,w=!0)}if(/\broute\b/.test(p))if(y=/^(?:[A-Z*+>]+(?:\s+[A-Z*+>]+)*\s+)?(\d+\.\d+\.\d+\.\d+\/\d+)\s+(.*)$/i.exec(P)){R=y[1];let E=y[2],k=/\bvia\s+(\d+\.\d+\.\d+\.\d+)(?:,\s*([\w./:-]+))?/i.exec(E),v=/directly connected,\s*([\w./:-]+)/i.exec(E),K=/^(\d+\.\d+\.\d+\.\d+)\s+([\w./:-]+)/.exec(E);(k||v||K)&&(d.routes.push({destination:R,nextHop:k?.[1]||K?.[1]||"",interface:k?.[2]||v?.[1]||K?.[2]||"",type:"observed"}),R="",w=!0)}else R&&(y=/^>?\s*to\s+(\d+\.\d+\.\d+\.\d+)\s+via\s+([\w./:-]+)/i.exec(P))&&(d.routes.push({destination:R,nextHop:y[1],interface:y[2],type:"observed"}),R="",w=!0);if(/\bvlans?\b/.test(p)&&(y=/^(\d{1,4})\s+(\S+)\s+(?:active|static|port-based|up)\b/i.exec(P))){let E=oo(d,y[1]);E.id&&(E.name=y[2],w=!0)}if(y=/^(?:Local (?:Port|Intf|Interface)(?:\s+(?:ID|Id))?|Interface)\s*:\s*([^,]+)(?:,\s*Port ID \(outgoing port\):\s*(.+))?$/i.exec(P)){n&&t&&l&&g(),n=Ao(y[1]),s=Oe(d,n),y[2]&&(l=Ao(y[2]));continue}if(y=/^(?:System[ -]Name|SysName|Device ID)\s*:\s*(.+)$/i.exec(P)){t&&n&&l&&g(),t=y[1].trim();continue}if(y=/^(?:Port[ -](?:id|ID)|PortId|Port ID \(outgoing port\))\s*:\s*(.+)$/i.exec(P)){l=Ao(y[1]);continue}if(y=/^(?:Management Address|Management Address\(es\)|IP(?:v4)? address)\s*:\s*(\d+\.\d+\.\d+\.\d+)/i.exec(P)){J=y[1];continue}if(/(?:System Capabilities|Enabled Capabilities|Capabilities)\s*:/i.test(P)&&(/\bwlan|wireless|access point/i.test(P)?b="ap":/bridge|switch/i.test(P)&&(b="switch")),(y=/^([\w./:-]+)\s+is\s+(?:administratively\s+)?(up|down)(?:,.*)?$/i.exec(P))&&Ca.test(y[1])&&(s=Oe(d,y[1]),s.state=y[2].toLowerCase(),w=!0),(y=/^Physical interface:\s*([^,]+),.*Physical link is\s+(Up|Down)/i.exec(P))&&(s=Oe(d,y[1]),s.state=y[2].toLowerCase(),w=!0),(y=/^(?:name|interface)\s*[:=]\s*([\w./:-]+)$/i.exec(P))&&Ca.test(y[1])&&(s=Oe(d,y[1]),n=s.name),s){if((y=/^(?:Link(?: State)?|Status|link_status)\s*[:=]\s*(up|down|connected|notconnect|1|0)\b/i.exec(P))&&(s.state=/^(up|connected|1)$/i.test(y[1])?"up":"down",w=!0),y=/(?:^|\b)(?:Speed|BW|link_speed)\s*[:=]?\s*(\d+(?:\.\d+)?\s*[TGKM]?(?:\s*(?:bits?\/?s|bps|b\/s|b\/sec))?)/i.exec(P)){let k=xa(y[1]);k&&(s.speed=k,w=!0)}let E=/\b(?:\d+G(?:BASE)?[- ](?:SR\d?|LR\d?|ER\d?|T)|DAC|direct.attach(?: copper)?|twinax)\b/i.exec(P)?.[0];E&&/transceiver|optic|sfp|type|media|description/i.test(P+" "+p)&&(s.media=/DAC|direct.attach|twinax/i.test(E)?"DAC":E.toUpperCase(),w=!0)}let A=P.split(/\s+/),M=A[0];if(Ca.test(M||"")&&A.length>=3){let E=A.findIndex((v,K)=>K>0&&/^(connected|notconnect|disabled|up|down|err-disabled)$/i.test(v)),k=A.find(v=>/^\d+\/(?:full|half)\/(?:up|down)$/i.test(v));if(E>0||k){let v=Oe(d,M);v.state=k?k.split("/").at(-1):/^(up|connected)$/i.test(A[E])?"up":"down";let K=k?xa(k.split("/")[0]):A.slice(E+1).map((N,z,W)=>/^\d+$/.test(N)&&/^[TGKM]?bps$/i.test(W[z+1]||"")?xa(N+" "+W[z+1]):/^(?:a-)?\d+(?:\.\d+)?[TGKM]$/i.test(N)?xa(N):"").find(Boolean);if(K&&(v.speed=K),!v.speed&&/interfaces? status/.test(p)){let N=A.findIndex(z=>/^(a-)?(full|half|auto)$/i.test(z));N>=0&&(v.speed=xa(A[N+1]))}w=!0}}}g();let f=new Map;for(let F of S){let P=Xe(F.peer);f.has(P)||f.set(P,Uo(F.peer,{kind:F.kind,...F.ip?{ip:F.ip}:{},...F.mac?{mac:F.mac}:{}})),Oe(d,F.local),Oe(f.get(P),F.remote),u.links.push({a:d.id,ap:F.local,b:P,bp:F.remote,media:"unknown",status:"observed"})}return u.devices.push(...f.values()),w||u.warnings.push(o+": no supported operational fields found. Use interface status, detailed LLDP/CDP, or transceiver output with a device prompt."),u}async function w4(e){let o=[],u=[],r=eu();for(let i of Array.from(e||[])){let a=i.name||"input.txt";try{if(Number(i.size)>48*1024*1024)throw new Error("File exceeds the 48 MiB limit.");if(/\.xlsx$/i.test(a)){let m=await l1(i);m.length||r.warnings.push(a+": no Devices, Interfaces or Routes worksheets found.");for(let d of m)u.push(dn(d.rows,a+" / "+d.name))}else if(/\.csv$/i.test(a))u.push(dn(n1(await i.text()),a));else if(/\.(txt|cfg|conf|config|log|rsc|cli|xml|exp|backup)$/i.test(a)||!a.includes(".")){if(/\.backup$/i.test(a)&&i.arrayBuffer){let d=new Uint8Array(await i.arrayBuffer()),n=i1(d);if([2980162696,1922148591,1938925807].includes(n)){o.push(Pm(t4(d),a));continue}}let m=await i.text();o.push(za(m)?tn(m,a):a1(m,a))}else r.warnings.push(a+": unsupported format. Use a text configuration, Auvik XLSX or CSV.")}catch(m){r.warnings.push(a+": "+m.message+" Use a supported clear-text export or Auvik CSV, or add the device manually.")}}return Wr([...o,...u,r])}var g4=e=>JSON.parse(JSON.stringify(e)),Ji=e=>[e.a+"/"+e.ap,e.b+"/"+e.bp].sort().join("|"),c1=e=>{let o=0;for(let u of JSON.stringify([e]))o=Math.imul(o,31)+u.charCodeAt(0)|0;return String(o)},b1=e=>{let o=14695981039346656037n;for(let u of e)o=BigInt.asUintN(64,(o^BigInt(u.codePointAt(0)))*1099511628211n);return o.toString(36)};function h4(e,o,u){let r=e.layout;if(!r)return;let i=new Set(e.devices.map(P=>P.id)),a=new Set(o.devices.map(P=>P.id)),m=new Map;for(let P of u)for(let y of[P.id,...P.identityAliases||[]]){let A=String(y).toLowerCase();A!==P.id&&!i.has(A)&&m.set(A,P.id)}for(let P of o.devices){let y=Pr(u,P.id);y&&y.id!==P.id&&!i.has(P.id)&&m.set(P.id,y.id)}let d=new Set(e.links.map(Ji)),n=P=>({...P,ap:Ao(P.ap),bp:Ao(P.bp)}),t=o.links.some(P=>{let y=n(P);return Ji(y)!==Ji(P)&&d.has(Ji(y))});if(!m.size&&!t)return;let l=[...m].sort(([P],[y])=>y.length-P.length),J=P=>m.get(P)||P,b=P=>{if(m.has(P))return J(P);for(let[y,A]of l)if(P.startsWith("handoff:"+y+"/"))return"handoff:"+A+P.slice(8+y.length);return P},c=P=>[...new Set(P.map(b))];for(let P of["order","coreExclude","suppressedHandoffs"])Array.isArray(r[P])&&(r[P]=c(r[P]));for(let P of[...r.corePages||[],...r.reportPages||[]])Array.isArray(P.devices)&&(P.devices=c(P.devices));for(let P of r.deviceStacks||[])for(let y of P.members||[])y.deviceId=J(y.deviceId);Array.isArray(r.switchport?.deviceIds)&&(r.switchport.deviceIds=c(r.switchport.deviceIds));let s=new Set(l.filter(([P,y])=>a.has(P)&&!a.has(y)).map(([P])=>P)),p=new Map,w=new Map,R=new Set,h=new Map(o.devices.map(P=>[P.id,P.name||P.id])),S=new Map(e.devices.map(P=>[P.id,P.name||P.id]));for(let P of o.links){let y={...P,a:b(P.a),b:b(P.b)},A=n(y),M=d.has(Ji(A))?A:y,E=Ji(P),k=Ji(M);E!==k&&p.set(E,k);let v=(h.get(P.a)||P.a)+" "+P.ap+" / "+(h.get(P.b)||P.b)+" "+P.bp,K=(S.get(M.a)||h.get(P.a)||P.a)+" "+M.ap+" / "+(S.get(M.b)||h.get(P.b)||P.b)+" "+M.bp;v!==K&&(w.set(c1(v),c1(K)),(s.has(P.a)||s.has(P.b))&&R.add(c1(v)))}let g=P=>{let y=P;for(let[A,M]of p)y=y.split(A).join(M);for(let[A,M]of w)y=y.split("|path|"+A+"|").join("|path|"+M+"|");for(let[A,M]of l)y=y.split("|device|"+b1(A)+"|").join("|device|"+b1(M)+"|");return y.split("|").map((A,M)=>M===0?A:A.includes(",")?A.split(",").map(b).join(","):b(A)).join("|")};for(let P of r.corePages||[])Array.isArray(P.hiddenReferences)&&(P.hiddenReferences=P.hiddenReferences.map(y=>p.get(y)||y));let f=P=>[...s].some(y=>P.includes("|device|"+b1(y)+"|")||P.split("|").slice(1).some(A=>A===y||A.split(",").includes(y)||A.startsWith("handoff:"+y+"/")||A.startsWith(y+"/")))||[...R].some(y=>P.includes("|path|"+y+"|"));for(let P of["drawingEdits"]){let y=r[P];if(y)for(let[A,M]of Object.entries(y)){let E=g(A);E!==A&&(!Object.hasOwn(y,E)||f(A))&&(y[E]=g4(M))}}let F=r.presentation?.pages;if(F)for(let[P,y]of Object.entries(F)){let A=g(P);A!==P&&(!Object.hasOwn(F,A)||f(P))&&(F[A]=g4(y))}}var Ri=["identity","ports","links","vlans","routes","bridges"],J1=e=>JSON.parse(JSON.stringify(e)),ln=(e,o)=>o==="links"?JSON.stringify([e.a+"|"+e.ap.toLowerCase(),e.b+"|"+e.bp.toLowerCase()].sort()):String(e.id??e.name),y4=e=>J1({devices:e.devices||[],links:e.links||[],warnings:e.warnings||[]});function p1(e){return e.evidence||(e.evidence={base:y4(e),sources:[],edits:{}}),e.evidence}async function f4(e){let o=[];for(let u of e){let r=/\.(xlsx|csv)$/i.test(u.name)?"Auvik":za(await u.text())?"Show commands":"Configuration",i=await w4([u]);o.push({id:"input-"+crypto.randomUUID(),name:u.name,kind:r,enabled:!0,categories:[...Ri],model:i})}return o}var cn=(e,o)=>Object.keys(e||{}).find(u=>u.toLowerCase()===o.toLowerCase())||o,pi=(e,o)=>e?.[cn(e,o)],Yu=(e,o,u)=>{e[cn(e,o)]=u};function bs(e,o,u){let r=e.switchportInventory;if(r){if(Ri.every(a=>u.has(a))||Yu(r,"assumptions",[]),!u.has("ports")){for(let a of["ports","logicalInterfaces"])Yu(r,a,(pi(r,a)||[]).map(m=>{let d={};for(let n of["id","group","number","displayNumber","relatedInterfaces","media"])pi(m,n)!==void 0&&Yu(d,cn(m,n),pi(m,n));return Yu(d,cn(m,"notes"),[]),d}));Yu(r,"mirrors",[])}u.has("vlans")||(Yu(r,"vlans",[]),Yu(r,"svis",[])),u.has("routes")||Yu(r,"routes",[]),(!u.has("ports")||!u.has("routes"))&&Yu(r,"management",[])}u.has("ports")||delete e.mirrors,(!u.has("ports")||!u.has("routes"))&&delete e.management;let i=a=>{let m=String(pi(a,"category")||"").toLowerCase(),d=String(pi(a,"field")||"").toLowerCase();if(m==="route")return u.has("routes");if(m==="neighbor")return u.has("links");if(["interface","ip interface","dhcp","dhcp relay","arp","mac table"].includes(m))return u.has("ports");if(m==="device")return u.has(d==="connected to"?"links":d==="ip addresses"?"ports":"identity");if(m==="reference"){if(/lldp|cdp|neighbor/.test(d))return u.has("links");if(/route|routing/.test(d))return u.has("routes");if(/interface|dhcp|relay|arp|mac.address|auvik configuration/.test(d))return u.has("ports");if(/vlan/.test(d))return u.has("vlans")}return Ri.every(n=>u.has(n))};for(let a of["reportSupplementary","switchportSupplementary","supplementarySources"])o[a]&&(e[a]=o[a].map(m=>(Yu(m,"observations",(pi(m,"observations")||[]).filter(i)),m)).filter(m=>pi(m,"observations").length))}function S4(e){if(!e.enabled)return{devices:[],links:[],warnings:[]};let o=new Set(e.categories||Ri),u=J1(e.model),r=u.devices[0]?.id;if(e.targetId&&r){for(let a of u.devices)a.id===r&&(a.id=e.targetId,a.name=e.targetName||e.targetId,a.identityLocked=!0);for(let a of u.links)a.a===r&&(a.a=e.targetId),a.b===r&&(a.b=e.targetId)}let i=new Set(o.has("links")?u.links.flatMap(a=>[a.a,a.b]):[]);return u.devices=u.devices.map(a=>{let m={id:a.id,name:a.name,kind:"unknown",ports:[],vlans:[],routes:[]};if(o.has("identity"))for(let[d,n]of Object.entries(a))["ports","vlans","routes","bridges"].includes(d)||(m[d]=n);for(let d of["ports","vlans","routes","bridges"])o.has(d)&&(m[d]=a[d]||[]);return a.placeholderOf&&(m.placeholderOf=a.placeholderOf),o.has("links")&&a.placeholderUplinks&&(m.placeholderUplinks=a.placeholderUplinks),bs(m,a,o),m}).filter(a=>i.has(a.id)||o.has("identity")||["ports","vlans","routes","bridges","reportSupplementary","switchportSupplementary","supplementarySources"].some(m=>a[m]?.length)),o.has("links")||(u.links=[]),u}function s1(e,o,u="root",r=[]){if(o?.remove)return;if(Object.hasOwn(o||{},"set"))return J1(o.set);if(o?.rows){let a=new Map((e||[]).map(l=>[ln(l,u),l])),m=new Map,d=new Map;if(u==="links")for(let[l,J]of a)for(let b of J.reportedEndpoints||[])try{let c=ln(b,"links"),s=b.observation?d:m;!a.has(c)&&!s.has(c)&&s.set(c,l)}catch{}let n=l=>{let J=l,b=!1;if(!a.has(J)&&u==="devices"&&(J=Pr(r,J)?.id||J),!a.has(J)&&u==="links")try{J=JSON.stringify(JSON.parse(J).map(c=>{let s=c.lastIndexOf("|"),p=c.slice(0,s);return(Pr(r,p)?.id||p)+c.slice(s)}).sort())}catch{}!a.has(J)&&u==="ports"&&a.has(Ao(J))&&(J=Ao(J));for(let c of[J,l])!a.has(J)&&m.has(c)&&(J=m.get(c));for(let c of[J,l])!a.has(J)&&d.has(c)&&(J=d.get(c),b=!0);return{k:J,via:b}},t=Object.entries(o.rows).map(([l,J])=>({original:l,p:J,...n(l)}));for(let{original:l,p:J,k:b,via:c}of t){if(!a.has(b)&&!Object.hasOwn(J,"set")||u==="links"&&J?.remove&&(c||t.some(p=>p.k===b&&p.via&&!p.p?.remove)))continue;let s=s1(a.get(b),J,"root",r);s===void 0?a.delete(b):(u==="devices"&&b!==l&&(s.id=b),a.set(b,s))}return[...a.values()]}let i={...e||{}};for(let[a,m]of Object.entries(o?.fields||{})){let d=s1(i[a],m,a,r);d===void 0?delete i[a]:i[a]=d}return i}function ss(e,o){let u=a=>String(a).toLowerCase(),r=e.identityGroups||[];for(let a of o.devices){let m=(a.identityAliases||[]).filter(n=>!a.placeholderOf||u(n)!==u(a.placeholderOf));if(!m.length)continue;let d=[...new Set([a.id,...m].map(u))].sort();r.some(n=>JSON.stringify(n)===JSON.stringify(d))||r.push(d)}r.length&&(e.identityGroups=r);let i=o.devices.map(a=>({...a,identityAliases:[...a.identityAliases||[]]}));for(let a of r){let m=i.filter(d=>a.includes(u(d.id))||d.identityAliases.some(n=>a.includes(u(n))));m.length===1&&(m[0].identityAliases=[...new Set([...m[0].identityAliases,...a])])}return i}function P4(e){let o={devices:(e.devices||[]).map(b=>({id:b.id,name:b.name})),links:(e.links||[]).map(({a:b,ap:c,b:s,bp:p})=>({a:b,ap:c,b:s,bp:p}))},u=p1(e),r=u.sources.filter(b=>b.enabled).sort((b,c)=>(b.kind==="Configuration"?0:1)-(c.kind==="Configuration"?0:1)),i=Wr(u.base,...r.map(S4));for(let b of r.filter(c=>c.kind==="Show commands"&&(c.categories||Ri).includes("ports"))){let c=S4(b);for(let s of c.devices){let p=Pr(i.devices,s.id);if(p)for(let w of s.ports){let R=p.ports.find(h=>h.name.toLowerCase()===w.name.toLowerCase());if(R)for(let h of["state","speed","media"])w[h]&&(R[h]=w[h])}}}for(let b of i.links)for(let[c,s]of[[b.a,b.ap],[b.b,b.bp]]){let p=i.devices.find(w=>w.id===c)?.ports.find(w=>w.name.toLowerCase()===s.toLowerCase());p?.speed&&!b.speed&&(b.speed=p.speed),p?.media&&(!b.media||b.media==="unknown")&&(b.media=p.media)}let a=ss(u,i),m=s1(i,u.edits,"root",a),d=new Map((i.links||[]).map(b=>[ln(b,"links"),JSON.stringify(b)])),n=new Set((m.links||[]).filter(b=>b.status==="confirmed"||d.get(ln(b,"links"))!==JSON.stringify(b)));for(let b of m.links)for(let c of["a","b"])b[c]=Pr(a,b[c])?.id||b[c];let t=b=>[b.a+"|"+String(b.ap).toLowerCase(),b.b+"|"+String(b.bp).toLowerCase()],l=new Set;for(let b of n)if(b.endpointSource!=="logical neighbor observations"&&hr(b,m.devices||[]))for(let c of t(b))l.add(c);let J=(m.links||[]).filter(b=>b.endpointSource==="logical neighbor observations"&&b.status!=="confirmed"&&!n.has(b)&&t(b).some(c=>l.has(c)));if(J.length){m.links=m.links.filter(c=>!J.includes(c));let b=new Set(J.map(c=>E1(c)).filter(Boolean));Array.isArray(m.warnings)&&(m.warnings=m.warnings.filter(c=>!b.has(c)))}return Object.assign(e,m),h4(e,o,a),y4(e)}return v4(Js);})();
 
 </script>
+<script id="xlsx-export">
+(function(root,factory){
+ 'use strict';
+ var api=factory();
+ if(typeof module==='object'&&module.exports)module.exports=api;
+ if(root)root.SWXlsxExport=api;
+})(typeof globalThis!=='undefined'?globalThis:this,function(){
+ 'use strict';
+ // Writes Excel workbooks (.xlsx, Office Open XML) without any library: plain sheets with
+ // a styled, frozen and filterable header row. Every value is written as text or a number,
+ // never as a formula, so text from imported configurations cannot run in Excel.
+ // Used for the client workbook, built from the same masked data as the client report.
+ function text(v){return v===undefined||v===null?'':String(v);}
+ function xml(v){return text(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/g,'$1').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ function utf8(s){
+  if(typeof TextEncoder!=='undefined')return new TextEncoder().encode(s);
+  return Uint8Array.from(Buffer.from(s,'utf8'));
+ }
+ var CRC=(function(){var t=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+ function crc32(b){var c=0xffffffff;for(var i=0;i<b.length;i++)c=CRC[(c^b[i])&0xff]^(c>>>8);return (c^0xffffffff)>>>0;}
+ // A ZIP archive with stored (uncompressed) entries: every spreadsheet app reads it, and
+ // it needs no compression code. Dates are fixed so the same report gives the same bytes.
+ function zip(files){
+  var parts=[],central=[],offset=0;
+  function u16(a,o,v){a[o]=v&255;a[o+1]=(v>>>8)&255;}
+  function u32(a,o,v){a[o]=v&255;a[o+1]=(v>>>8)&255;a[o+2]=(v>>>16)&255;a[o+3]=(v>>>24)&255;}
+  files.forEach(function(f){
+   var name=utf8(f[0]),data=typeof f[1]==='string'?utf8(f[1]):f[1],crc=crc32(data),local=new Uint8Array(30),head=new Uint8Array(46);
+   u32(local,0,0x04034b50);u16(local,4,20);u16(local,6,0x0800);u16(local,8,0);u16(local,10,0);u16(local,12,0x21);u32(local,14,crc);u32(local,18,data.length);u32(local,22,data.length);u16(local,26,name.length);
+   u32(head,0,0x02014b50);u16(head,4,20);u16(head,6,20);u16(head,8,0x0800);u16(head,10,0);u16(head,12,0);u16(head,14,0x21);u32(head,16,crc);u32(head,20,data.length);u32(head,24,data.length);u16(head,28,name.length);u32(head,42,offset);
+   parts.push(local,name,data);central.push(head,name);offset+=30+name.length+data.length;
+  });
+  var size=central.reduce(function(n,p){return n+p.length;},0),end=new Uint8Array(22);
+  u32(end,0,0x06054b50);u16(end,8,files.length);u16(end,10,files.length);u32(end,12,size);u32(end,16,offset);
+  var all=parts.concat(central,[end]),out=new Uint8Array(offset+size+22),at=0;
+  all.forEach(function(p){out.set(p,at);at+=p.length;});
+  return out;
+ }
+ function column(i){var s='';i++;while(i){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;}
+ // Sheet names: at most 31 characters, none of : \ / ? * [ ], unique ignoring case.
+ function sheetNames(names){
+  var used=new Set();
+  return names.map(function(n){
+   var base=text(n).replace(/[:\\\/?*\[\]]/g,' ').replace(/^'+|'+$/g,'').trim().slice(0,31)||'Sheet',name=base,i=2;
+   while(used.has(name.toLowerCase())){var suffix=' ('+(i++)+')';name=base.slice(0,31-suffix.length)+suffix;}
+   used.add(name.toLowerCase());return name;
+  });
+ }
+ var STYLE={normal:0,header:1,wrap:2,title:3,label:4};
+ var STYLES='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+  '<fonts count="3"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><color rgb="FF1F2A3D"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="16"/><color rgb="FF2D3E9A"/><name val="Calibri"/><family val="2"/></font></fonts>'+
+  '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8ECF6"/><bgColor indexed="64"/></patternFill></fill></fills>'+
+  '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FFB8C2D8"/></bottom><diagonal/></border></borders>'+
+  '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+  '<cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top"/></xf>'+
+  '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>'+
+  '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>'+
+  '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>'+
+  '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top"/></xf></cellXfs>'+
+  '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+ var WRAP_AT=60;
+ function cellXML(ref,v,style){
+  if(v===''||v===undefined||v===null)return style?'<c r="'+ref+'" s="'+style+'"/>':'';
+  if(typeof v==='number'&&isFinite(v))return '<c r="'+ref+'"'+(style?' s="'+style+'"':'')+'><v>'+v+'</v></c>';
+  var s=text(v);if(s.length>32767)s=s.slice(0,32760)+' [cut]';
+  return '<c r="'+ref+'"'+(style?' s="'+style+'"':'')+' t="inlineStr"><is><t'+(/^\s|\s$|\n/.test(s)?' xml:space="preserve"':'')+'>'+xml(s)+'</t></is></c>';
+ }
+ // sheet: {name, rows: [[cell...]], header: row index of the column headings (default 0; -1 for none),
+ // styles: {rowIndex: style name} for rows above the header}
+ function sheetXML(sheet){
+  var rows=sheet.rows||[],header=sheet.header===undefined?0:sheet.header,width=rows.reduce(function(n,r){return Math.max(n,r.length);},0);
+  var widths=[];for(var c=0;c<width;c++){var w=8;rows.forEach(function(r,ri){if(ri<header)return;var v=r[c];if(v===undefined||v===null)return;text(v).split('\n').forEach(function(line){w=Math.max(w,line.length+2);});});widths.push(Math.min(w,WRAP_AT));}
+  var wrapCols=widths.map(function(w,c){return rows.some(function(r,ri){return ri>header&&(text(r[c]).length>WRAP_AT-2||/\n/.test(text(r[c])));});});
+  var view='<sheetViews><sheetView workbookViewId="0"'+(sheet.first?' tabSelected="1"':'')+'>'+(header>=0&&rows.length>header+1?'<pane ySplit="'+(header+1)+'" topLeftCell="A'+(header+2)+'" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A'+(header+2)+'" sqref="A'+(header+2)+'"/>':'')+'</sheetView></sheetViews>';
+  var cols=width?'<cols>'+widths.map(function(w,i){return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>';}).join('')+'</cols>':'';
+  var data='<sheetData>'+rows.map(function(r,ri){
+   var named=sheet.styles&&sheet.styles[ri],style=ri===header?STYLE.header:named?STYLE[named]:0;
+   return '<row r="'+(ri+1)+'">'+r.map(function(v,ci){return cellXML(column(ci)+(ri+1),v,style||(ri>header&&wrapCols[ci]?STYLE.wrap:0));}).join('')+'</row>';
+  }).join('')+'</sheetData>';
+  var filter=header>=0&&width&&rows.length>header?'<autoFilter ref="'+filterRef(sheet)+'"/>':'';
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+view+'<sheetFormatPr defaultRowHeight="15"/>'+cols+data+filter+'<pageMargins left="0.5" right="0.5" top="0.75" bottom="0.75" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
+ }
+ function filterRef(sheet){var rows=sheet.rows,header=sheet.header===undefined?0:sheet.header,width=rows.reduce(function(n,r){return Math.max(n,r.length);},0);return 'A'+(header+1)+':'+column(width-1)+rows.length;}
+ // Returns the workbook as bytes (Uint8Array).
+ function workbook(sheets,options){
+  options=options||{};sheets=(sheets||[]).filter(Boolean);if(!sheets.length)sheets=[{name:'Sheet1',rows:[],header:-1}];
+  var names=sheetNames(sheets.map(function(s){return s.name;}));sheets=sheets.map(function(s,i){return Object.assign({},s,{name:names[i],first:i===0});});
+  var defined=sheets.map(function(s,i){var header=s.header===undefined?0:s.header,width=(s.rows||[]).reduce(function(n,r){return Math.max(n,r.length);},0);if(header<0||!width||s.rows.length<=header)return '';var ref=filterRef(s).split(':');return '<definedName name="_xlnm._FilterDatabase" localSheetId="'+i+'" hidden="1">\''+xml(s.name.replace(/'/g,"''"))+'\'!$'+ref[0].replace(/(\d+)$/,'$$$1')+':$'+ref[1].replace(/(\d+)$/,'$$$1')+'</definedName>';}).join('');
+  var created=(options.date instanceof Date&&!isNaN(options.date)?options.date:new Date()).toISOString().replace(/\.\d+Z$/,'Z');
+  var files=[
+   ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map(function(s,i){return '<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';}).join('')+'<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>'],
+   ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>'],
+   ['docProps/core.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>'+xml(options.title||'')+'</dc:title><dc:creator>Config Inspector</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">'+created+'</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">'+created+'</dcterms:modified></cp:coreProperties>'],
+   ['docProps/app.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Config Inspector</Application></Properties>'],
+   ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>'+sheets.map(function(s,i){return '<sheet name="'+xml(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>';}).join('')+'</sheets>'+(defined?'<definedNames>'+defined+'</definedNames>':'')+'</workbook>'],
+   ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map(function(s,i){return '<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>';}).join('')+'<Relationship Id="rId'+(sheets.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+   ['xl/styles.xml',STYLES]
+  ];
+  sheets.forEach(function(s,i){files.push(['xl/worksheets/sheet'+(i+1)+'.xml',sheetXML(s)]);});
+  return zip(files);
+ }
+ // Numbers stay numbers (VLAN IDs, counts) so Excel sorts and sums them.
+ function num(v){var s=text(v).trim();return /^\d{1,9}$/.test(s)?Number(s):s;}
+ var STATE_LABELS={used:'In use',configured:'Configured, not in use',disabled:'Disabled',unconfigured:'Unconfigured'};
+ // devices: the client report's device list (already masked and filtered by the caller).
+ // options: {title, preparedFor, date, redacted, appVersion, sections, notes: [text]}
+ function clientWorkbook(devices,options){
+  options=options||{};devices=devices||[];
+  var on=options.sections||{},show=function(k){return on[k]!==false;};
+  var date=options.date instanceof Date?options.date:new Date(),stamp=date.toLocaleString?date.toLocaleString([], {dateStyle:'long',timeStyle:'short'}):String(date);
+  function counts(d){if(d.portCounts)return d.portCounts;var c={used:0,configured:0,disabled:0,unconfigured:0,total:d.ports.length};d.ports.forEach(function(p){if(c[p.state]!==undefined)c[p.state]++;});return c;}
+  var meta=[[text(options.title).trim()||'Network configuration report'],[options.preparedFor?'Prepared for':'',options.preparedFor||''],['Generated',stamp],['Devices',devices.length],['Sensitive values',options.redacted===false?'included':'masked']];
+  if(options.appVersion)meta.push(['Config Inspector',options.appVersion]);
+  (options.notes||[]).forEach(function(n){meta.push(['Includes',n]);});
+  meta=meta.filter(function(r){return r.length===1||r[0]!=='';});
+  meta.push(['Built from saved configuration exports, not live device state. Confirm against the devices before making changes.'],[]);
+  var styles={0:'title'};meta.forEach(function(r,i){if(i>0&&r.length===2)styles[i]='label';});
+  var header=meta.length;
+  var summary=meta.concat([['Device','Vendor','Model','Firmware','Serial number','Source file','Physical ports','In use','Configured, disabled or idle','Unconfigured','VLANs','Review findings','High severity']]).concat(devices.map(function(d){var c=counts(d),f=d.findings||[];return [d.name,d.vendor,d.model,d.firmware,d.serial,d.filename,c.total!==undefined?c.total:d.ports.length,c.used,c.configured+c.disabled,c.unconfigured,(d.vlans||[]).length,f.length,f.filter(function(x){return x.severity==='High';}).length];}));
+  // Summary cells: label column bold, rest plain; the label rows have two cells.
+  var sheets=[{name:'Summary',rows:summary,header:header,styles:styles}];
+  function each(key,fn){var rows=[];devices.forEach(function(d){(d[key]||[]).forEach(function(x){rows.push(fn(d,x));});});return rows;}
+  if(show('ports'))sheets.push({name:'Ports',rows:[['Device','Port','State','Mode','VLANs','Description','Speed']].concat(each('ports',function(d,p){return [d.name,p.name,STATE_LABELS[p.state]||p.state,p.mode,p.vlans,p.description,p.speed];}))});
+  if(show('logical'))sheets.push({name:'Logical interfaces',rows:[['Device','Interface','Type','Addresses','VLAN','Description']].concat(each('logical',function(d,p){return [d.name,p.name,p.type,p.addresses,num(p.vlan),p.description];}))});
+  if(show('vlans'))sheets.push({name:'VLANs',rows:[['Device','VLAN','Name','Ports','Interface address']].concat(each('vlans',function(d,v){return [d.name,num(v.id),v.name,v.ports,v.address];}))});
+  if(show('addresses'))sheets.push({name:'IP addresses',rows:[['Device','Interface','Address','Network','VLAN / context']].concat(each('addresses',function(d,a){return [d.name,a.interface,a.address,a.network,a.context];}))});
+  if(show('findings')){var rank=function(f){var r={High:0,Warning:1,Info:2}[f.severity];return r===undefined?3:r;},rows=[];devices.forEach(function(d){(d.findings||[]).slice().sort(function(a,b){return rank(a)-rank(b)||text(a.title).localeCompare(text(b.title));}).forEach(function(f){rows.push([d.name,f.severity,f.kind,f.title,f.detail,f.recommendation,(f.evidence||[]).slice(0,5).join('\n')]);});});sheets.push({name:'Findings',rows:[['Device','Severity','Kind','Finding','Details','Recommended','Evidence']].concat(rows)});}
+  return workbook(sheets,{title:options.title,date:date});
+ }
+ return {workbook:workbook,clientWorkbook:clientWorkbook,sheetNames:sheetNames,crc32:crc32,MIME:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'};
+});
+
+</script>
 <script id="app-updates">
 (function(root,factory){'use strict';root.SWUpdates=factory(root);})(typeof window!=='undefined'?window:globalThis,function(root){
   'use strict';
@@ -8981,7 +9144,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     return {compareText:compareText,compareMode:['records','text','fields'].includes(data.compareMode)?data.compareMode:'records',models:models.slice(0,data.count),model:data.selected<0?null:models[data.selected],comparison:data.comparison<0?null:models[data.comparison],view:typeof data.view==='string'?data.view:'overview',scope:typeof data.scope==='string'?data.scope:'',categoryTabs:data.categoryTabs&&typeof data.categoryTabs==='object'&&!Array.isArray(data.categoryTabs)?data.categoryTabs:{},showUnassigned:!!data.showUnassigned,showEmpty:!!data.showEmpty};
   }
   function create(options){
-    options=options||{};var bridge=options.bridge||root.chrome&&root.chrome.webview,native=!!(bridge&&typeof bridge.postMessage==='function'&&typeof bridge.addEventListener==='function'),state={current:'5.76.0',state:'idle',message:'',automatic:true,busy:false,ready:false,available:false},handlers={},restoring=false,installing=false;
+    options=options||{};var bridge=options.bridge||root.chrome&&root.chrome.webview,native=!!(bridge&&typeof bridge.postMessage==='function'&&typeof bridge.addEventListener==='function'),state={current:'5.77.0',state:'idle',message:'',automatic:true,busy:false,ready:false,available:false},handlers={},restoring=false,installing=false;
     var commands=['update-ui-ready','update-status','update-check','update-download','update-later','update-auto-on','update-auto-off','update-restored','update-restore-failed'];
     function request(command){if(!native)throw new Error('Built-in updates are available in the Windows desktop edition.');if(!commands.includes(command))throw new Error('Unknown update action.');bridge.postMessage(command);}
     if(native)bridge.addEventListener('message',async function(event){
@@ -9532,7 +9695,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     return '<section class="recent-files" aria-label="Recent files"><div class="recent-files-head"><h3>Recent files</h3><button class="quiet-button" data-action="recent-clear">Clear list</button></div><ul>'+recentList.map(function(r){return '<li><button class="recent-file-open" data-action="recent-open" data-recent-id="'+h(r.id)+'" title="Open '+h(r.name)+'">'+icon('file')+'<span class="recent-file-text"><strong>'+h(r.device||r.name)+'</strong><small>'+h([r.device?r.name:'',r.vendor,when(r.openedAt)].filter(Boolean).join(' / '))+'</small></span></button><button class="icon-button recent-file-remove" data-action="recent-remove" data-recent-id="'+h(r.id)+'" aria-label="Remove '+h(r.name)+' from recent files" title="Remove from list">'+icon('close')+'</button></li>';}).join('')+'</ul><p class="recent-files-note">Only file names and locations are remembered. Files are read again from their original folder.</p></section>';
   }
   var state={review:null,findingsQuery:'',findingsSeverity:'all',findingsArea:'all',findingsLimit:40,model:null,comparison:null,ipRecords:[],view:'overview',query:'',globalQuery:'',filter:'all',page:1,pageSize:40,sortKey:'',sortDir:1,
-    hideSensitive:true,redactExport:true,overviewTab:'topology',activeRecord:null,drawerQuery:'',drawerLimit:200,compareFilter:'all',compareMode:'records',compareCategory:'all',compareText:null,compareLoadersCollapsed:false,compareLeftCleared:false,compareModeState:{},exportFormat:'json',importTarget:'primary',busy:false,
+    hideSensitive:true,redactExport:true,reportOptions:{title:'',preparedFor:'',sections:{},ports:'all',findings:'all'},reportExcluded:new Set(),overviewTab:'topology',activeRecord:null,drawerQuery:'',drawerLimit:200,compareFilter:'all',compareMode:'records',compareCategory:'all',compareText:null,compareLoadersCollapsed:false,compareLeftCleared:false,compareModeState:{},exportFormat:'json',importTarget:'primary',busy:false,
     nativeSection:'',nativeSourceOpen:false,nativeSections:[],rawQuery:'',rawPage:1,rawWrap:true,rawCache:null,
     collapsedInterfaces:new Set(),searchCollapsedInterfaces:new Set(),interfaceNodes:new Map(),ipVersionFilter:'all',ipMode:'configured',
     ruleFrom:'',ruleTo:'',mapQuery:'',mapZone:'',showUnassigned:false,unusedSections:new Set(),hiddenGlanceSections:new Set(),sourceSections:new Set(),overviewCollapsed:new Set(),mapCollapsed:new Set(),mapSearchCollapsed:new Set(),mapOpen:new Set(),drawerHistory:[],technicalOpen:false,sourceOpen:false,scope:'',showEmpty:false,categoryTabs:{addresses:'objects',services:'objects',identities:'users'}};
@@ -10379,9 +10542,9 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
   function removeEvidence(id){evidenceSets=evidenceSets.filter(function(s){return s.id!==id;});evidenceSeq++;liveCache=new Map();if(!evidenceSets.length&&(state.view==='evidence'||state.view==='sitemap'))state.view='overview';render();}
   // A site can be drawn from configurations alone; links come from imported neighbor data,
   // from what the configurations say about each other, or are added by hand.
-  // The Network diagram is turned off in releases (owner request, 5.76.0: not working as intended yet). Its code stays here
+  // The Network diagram is turned off in releases (owner request, 5.77.0: not working as intended yet). Its code stays here
   // whole and keeps its tests; ?labs=diagram in the page address (or "diagram" in localStorage config-inspector-labs)
-  // turns it on for development and the browser tests. Release 5.76.0 is the last release with it on.
+  // turns it on for development and the browser tests. Release 5.77.0 is the last release with it on.
   var DIAGRAM_ON=(function(){try{return /(?:^|[?&])labs=[^&]*diagram/.test(location.search)||/diagram/.test(localStorage.getItem('config-inspector-labs')||'');}catch(e){return false;}})();
   // Network diagram drawn by NetworkDiagramStudio's engine (webview/nds_engine.js, generated). Off in releases
   // by default until it is proven on the owner's sites: App settings > Preview features turns it on
@@ -12163,17 +12326,20 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     {id:'json',title:'Structured configuration',extension:'JSON',icon:'code',description:'Every parsed field, repeated key, and parsing note. Reopen in this app.'},
     {id:'csv',title:'Configuration inventory',extension:'CSV',icon:'grid',description:'An Excel-friendly field inventory with categories and record names.'},
     {id:'html',title:'Configuration report',extension:'HTML',icon:'file',description:'A standalone, printable report organized by configuration category.'},
-    {id:'client',title:'Client report',extension:'HTML',icon:'file',description:'A printable summary for clients and tickets: devices, port usage, VLANs, IP addresses and review findings for every open configuration. Secrets are never included.'}
+    {id:'client',title:'Client report',extension:'HTML',icon:'file',report:true,description:'A printable summary for clients and tickets: devices, port usage, VLANs, IP addresses and review findings for every open configuration. Secrets are never included.'},
+    {id:'xlsx',title:'Client workbook',extension:'XLSX',icon:'grid',report:true,binary:true,description:'The client report as an Excel workbook: a summary sheet, then ports, VLANs, IP addresses and findings on their own sheets, ready to sort and filter. Secrets are never included.'}
   ];
   function exportContent(format){
     if(format==='json')return C.exportJSON(state.model,state.redactExport);
     if(format==='csv')return C.inventoryCSV(state.model,state.redactExport);
     if(format==='html')return C.report(state.model,state.redactExport);
     if(format==='client')return clientReport();
+    if(format==='xlsx')return clientWorkbook();
     if(format==='payload')return C.payload(state.model,state.redactExport);
     return C.readable(state.model,state.redactExport);
   }
   function previewContent(){
+    var type=exportTypes.find(function(t){return t.id===state.exportFormat;});if(type&&type.binary)state.exportFormat='client';
     var content=exportContent(state.exportFormat),lines=content.split(/\r?\n/),limited=lines.slice(0,60).join('\n');
     if(limited.length>16000)limited=limited.slice(0,16000)+'\n[Preview truncated]';
     else if(lines.length>60)limited+='\n[Preview: first 60 lines]';
@@ -12184,8 +12350,8 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
   }
   function exportsPage(){
     return '<div class="export-options">'+icon('lock')+exportOptions()+'</div><div class="export-grid">'+exportTypes.map(function(t){
-      return '<section class="export-card"><div class="export-icon">'+icon(t.icon)+'</div><div><h3>'+h(t.title)+'</h3><p>'+h(t.description)+'</p><button class="button small" data-export-format="'+t.id+'">'+icon('download')+'Download '+t.extension+'</button></div></section>';
-    }).join('')+'</div><section class="panel"><div class="panel-head"><h2 class="panel-title">Export preview</h2><select class="select" id="export-preview-format" aria-label="Export preview format">'+exportTypes.map(function(t){return '<option value="'+t.id+'"'+(state.exportFormat===t.id?' selected':'')+'>'+h(t.title)+'</option>';}).join('')+'</select></div><pre class="export-preview">'+previewContent()+'</pre></section>'+
+      return '<section class="export-card"><div class="export-icon">'+icon(t.icon)+'</div><div><h3>'+h(t.title)+'</h3><p>'+h(t.description)+'</p><div class="export-actions"><button class="button small" data-export-format="'+t.id+'">'+icon('download')+'Download '+t.extension+'</button>'+(t.report?'<button class="quiet-button" data-action="report-options">'+icon('filter')+'Report options</button>':'')+'</div></div></section>';
+    }).join('')+'</div><section class="panel"><div class="panel-head"><h2 class="panel-title">Export preview</h2><select class="select" id="export-preview-format" aria-label="Export preview format">'+exportTypes.filter(function(t){return !t.binary;}).map(function(t){return '<option value="'+t.id+'"'+(state.exportFormat===t.id?' selected':'')+'>'+h(t.title)+'</option>';}).join('')+'</select></div><pre class="export-preview">'+previewContent()+'</pre></section>'+
       '<p class="section-explainer">'+icon('info')+'Exports provide documentation, original fields and configuration data for inspection and comparison.</p>'+
       '<p class="section-explainer"><button class="quiet-button" data-export-format="payload">'+icon('download')+(vendorMode()?(state.redactExport?'Download redacted original fields':'Download original source / fields'):'Download decoded EXP payload')+'</button></p>';
   }
@@ -12232,7 +12398,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     return '<div class="site-page">'+tabs+summary+panels[current]+'</div>';
   }
   // Kept current by scripts/version.py, which replaces the release string on each bump.
-  var APP_VERSION='5.76.0';
+  var APP_VERSION='5.77.0';
   // Client report: one section per open configuration. Port states use the same
   // classification as Interfaces at a glance, evaluated with each model active.
   function withModel(m,fn){var saved={model:state.model,usage:state.interfaceUsageCache,recordMap:state.recordMap};state.model=m;state.interfaceUsageCache=null;state.recordMap=new Map(m.records.map(function(r){return [r.id,r];}));try{return fn();}finally{state.model=saved.model;state.interfaceUsageCache=saved.usage;state.recordMap=saved.recordMap;}}
@@ -12252,9 +12418,38 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
       return {name:m.meta.name,vendor:m.meta.vendor,model:m.meta.model,firmware:m.meta.firmware,serial:m.meta.serial,filename:m.meta.filename,ports:ports,logical:logical,vlans:vlanRows,addresses:addressRows,findings:findings};
     });
   }
-  function clientReport(){
-    var models=workspace.length?workspace:state.model?[state.model]:[];
-    return window.SWClientReport.build(models.map(clientReportDevice),{title:models.length>1?'Network configuration report':(state.model.meta.name||'Device')+' configuration report',redacted:true,appVersion:APP_VERSION});
+  // Report options apply to the client report and the client workbook alike.
+  function reportModels(){var models=workspace.length?workspace:state.model?[state.model]:[];return models.filter(function(m){return !state.reportExcluded.has(m);});}
+  function reportTitle(models){return state.reportOptions.title.trim()||(models.length>1||!models.length?'Network configuration report':(models[0].meta.name||'Device')+' configuration report');}
+  function reportData(){
+    var R=window.SWClientReport,models=reportModels(),o=state.reportOptions;
+    return {devices:R.prepare(models.map(clientReportDevice),o),options:{title:reportTitle(models),preparedFor:o.preparedFor.trim(),sections:R.normalize(o).sections,ports:o.ports,findings:o.findings,notes:R.notes(o),redacted:true,appVersion:APP_VERSION}};
+  }
+  function clientReport(){var d=reportData();return window.SWClientReport.build(d.devices,d.options);}
+  function clientWorkbook(){var d=reportData();return window.SWXlsxExport.clientWorkbook(d.devices,d.options);}
+  function reportOptionsHTML(){
+    var o=state.reportOptions,R=window.SWClientReport,n=R.normalize(o),models=workspace.length?workspace:state.model?[state.model]:[];
+    function chip(attr,value,label,checked){return '<label class="report-chip"><input type="checkbox" '+attr+'="'+h(value)+'"'+(checked?' checked':'')+'><span>'+h(label)+'</span></label>';}
+    function segment(attr,current,list){return '<div class="segmented" role="group">'+list.map(function(x){return '<button type="button" class="button small'+(current===x[0]?' primary':'')+'" '+attr+'="'+x[0]+'" aria-pressed="'+(current===x[0])+'">'+h(x[1])+'</button>';}).join('')+'</div>';}
+    return modalHeader('Report options','Choose what the client report and the client workbook include. Secrets are never included.')+
+      '<div class="modal-body report-options" data-report-options>'+
+      '<div class="report-fields"><div><label class="report-option-title" for="report-title">Title</label><input class="select report-input" id="report-title" maxlength="120" value="'+h(o.title)+'" placeholder="'+h(reportTitle(models.filter(function(m){return !state.reportExcluded.has(m);})))+'"></div>'+
+      '<div><label class="report-option-title" for="report-prepared-for">Prepared for</label><input class="select report-input" id="report-prepared-for" maxlength="120" value="'+h(o.preparedFor)+'" placeholder="For example, Example Client"></div></div>'+
+      '<h3 class="report-option-title">Devices</h3><div class="report-chips" role="group" aria-label="Devices in the report">'+models.map(function(m,i){return chip('data-report-device',i,m.meta.name||m.meta.filename||'Device '+(i+1),!state.reportExcluded.has(m));}).join('')+'</div>'+
+      '<h3 class="report-option-title">Sections</h3><div class="report-chips" role="group" aria-label="Sections in the report">'+R.SECTIONS.map(function(x){return chip('data-report-section',x[0],x[1],n.sections[x[0]]);}).join('')+'</div>'+
+      '<div class="report-segments"><div><h3 class="report-option-title">Ports</h3>'+segment('data-report-ports',n.ports,[['all','All physical ports'],['used','In use only']])+'</div>'+
+      '<div><h3 class="report-option-title">Findings</h3>'+segment('data-report-findings',n.findings,[['all','All'],['warning','Warning and high'],['high','High only']])+'</div></div>'+
+      '<p class="support-note">These choices are kept until the app closes. The Excel workbook has a summary sheet, then one sheet for each section.</p></div>'+
+      '<div class="modal-foot"><button class="button" data-action="close-modal">Close</button><button class="button" data-export-format="xlsx">'+icon('download')+'Download Excel</button><button class="button primary" data-export-format="client">'+icon('download')+'Download report</button></div>';
+  }
+  function showReportOptions(){if(!state.model)return;openModal(reportOptionsHTML());}
+  // Reads the options dialog when it is open, so typed text counts even before it loses focus.
+  function readReportOptions(){
+    var box=el.modal.open&&el.modal.querySelector('[data-report-options]');if(!box)return;
+    var o=state.reportOptions,models=workspace.length?workspace:state.model?[state.model]:[];
+    o.title=box.querySelector('#report-title').value;o.preparedFor=box.querySelector('#report-prepared-for').value;
+    box.querySelectorAll('[data-report-section]').forEach(function(x){o.sections[x.getAttribute('data-report-section')]=x.checked;});
+    box.querySelectorAll('[data-report-device]').forEach(function(x){var m=models[Number(x.getAttribute('data-report-device'))];if(!m)return;if(x.checked)state.reportExcluded.delete(m);else state.reportExcluded.add(m);});
   }
   // Change summary: plain-language list of object changes, always with sensitive values masked.
   function changeSummary(){
@@ -12270,7 +12465,13 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
   function doExport(format){
     if(!state.model)return;
     var extensions={text:'txt',json:'json',csv:'csv',html:'html',client:'html',payload:'txt'},mime={text:'text/plain',json:'application/json',csv:'text/csv',html:'text/html',client:'text/html',payload:'text/plain'};
-    if(format==='client'){download(exportContent(format),(workspace.length>1?'Config_Inspector':basename())+(state.model.meta.demo?'_EXAMPLE':'')+'_client_report.html','text/html;charset=utf-8');toast(window.SWDesktop?'Choose where to save the report.':'Client report downloaded. Open it and choose Print to save a PDF.');return;}
+    if(format==='client'||format==='xlsx'){
+      readReportOptions();var models=reportModels();if(!models.length){toast('Choose at least one device for the report.');return;}
+      if(el.modal.open&&el.modal.querySelector('[data-report-options]'))el.modal.close();
+      var name=(models.length>1?'Config_Inspector':(models[0].meta.name||'firewall').replace(/[^a-zA-Z0-9_-]/g,'_').slice(0,80)||'firewall')+(models.some(function(m){return m.meta.demo;})?'_EXAMPLE':'')+'_client_report';
+      if(format==='xlsx'){download(clientWorkbook(),name+'.xlsx',window.SWXlsxExport.MIME);toast(window.SWDesktop?'Choose where to save the workbook.':'Client workbook downloaded. Open it in Excel.');return;}
+      download(exportContent(format),name+'.html','text/html;charset=utf-8');toast(window.SWDesktop?'Choose where to save the report.':'Client report downloaded. Open it and choose Print to save a PDF.');return;
+    }
     download(exportContent(format),basename()+(state.model.meta.demo?'_EXAMPLE':'')+(state.redactExport?'_redacted':'')+(format==='payload'?'_payload':'_configuration')+'.'+extensions[format],mime[format]+';charset=utf-8');
     toast(window.SWDesktop?'Choose where to save the export.':'Export downloaded'+(state.redactExport?' with sensitive fields redacted.':'.'));
   }
@@ -12886,7 +13087,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     }
   }
   function showHelp(){
-    openModal(modalHeader('About Config Inspector','Firewall and switch configuration explorer / version 5.76.0')+
+    openModal(modalHeader('About Config Inspector','Firewall and switch configuration explorer / version 5.77.0')+
       '<div class="modal-body"><div class="help-section"><h3>Open and explore</h3><p>Import SonicWall EXP, FortiGate FortiOS text, Palo Alto configuration XML, Sophos Firewall XML or export TAR, Aruba AOS or AOS-CX text, Cisco IOS or NX-OS text, Juniper Junos text or XML, Meraki API JSON, or a JSON snapshot exported by this application. The device type is detected automatically. You can also drop a file anywhere in the window. Select an interface or record for a plain-language explanation and key facts. Related objects show their IP addresses or service ports. Advanced details contains all original fields. Use Copy summary for readable facts and Back to return from a related item.</p></div>'+
       '<div class="help-section"><h3>Configuration sections</h3><p>Choose a root section in the sidebar, then select one of its indented subsections. Each subsection opens its own page. Routes, objects, members and other primary definitions appear before related settings. Security pages are grouped by function, including web, applications, files, intrusion prevention and SSL/TLS inspection. Certificate objects remain under Certificates. Empty subsections are hidden by default. Use View options to show empty sections, or Configuration sections and All original fields to inspect untranslated settings. Configuration context, search and table filters apply to the selected view.</p></div>'+
       '<div class="help-section"><h3>Choose access rule zones</h3><p>In Access Rules, choose From zone and To zone independently. All zones leaves that side unrestricted. Swap reverses the direction. Clear zone filters removes the pair while keeping the table filters. Search, configured state, and IP version filters combine with the pair, and CSV includes all matching rules. A matrix cell selects its zone pair. Interface and zone details offer outgoing and incoming rules.</p></div>'+
@@ -12956,8 +13157,10 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     if(t.hasAttribute('data-raw-page')){state.rawPage=Number(t.getAttribute('data-raw-page'));renderContent();return;}
     if(t.hasAttribute('data-export-format')){doExport(t.getAttribute('data-export-format'));return;}
     if(t.hasAttribute('data-unused-section')){var section=t.getAttribute('data-unused-section'),sections=isGlanceSection(section)?state.hiddenGlanceSections:state.unusedSections;if(sections.has(section))sections.delete(section);else sections.add(section);state.page=1;renderContent();return;}
+    if(t.hasAttribute('data-report-ports')||t.hasAttribute('data-report-findings')){var key=t.hasAttribute('data-report-ports')?'ports':'findings';state.reportOptions[key]=t.getAttribute('data-report-'+key);t.parentNode.querySelectorAll('button').forEach(function(b){var on=b===t;b.classList.toggle('primary',on);b.setAttribute('aria-pressed',String(on));});return;}
     var action=t.getAttribute('data-action');
     if(action==='app-settings')showAppSettings();
+    else if(action==='report-options')showReportOptions();
     else if(action==='update-settings')showUpdateSettings();
     else if(action==='update-details')showUpdateSettings(false);
     else if(['update-check','update-download','update-later'].includes(action))updateAction(action);
@@ -13573,6 +13776,7 @@ function configTree(it){
     else if(id==='map-zone'){state.mapZone=event.target.value;state.mapSearchCollapsed=new Set();preserveInput(renderContent);}
     else if(id==='ip-version-filter'){state.ipVersionFilter=event.target.value;state.page=1;renderContent();}
     else if(id==='page-size'){state.pageSize=Number(event.target.value);state.page=1;renderContent();}
+    else if(event.target.closest&&event.target.closest('[data-report-options]'))readReportOptions();
     else if(id==='redact-export'){state.redactExport=event.target.checked;if(state.view==='exports')renderContent();}
     else if(id==='export-preview-format'){state.exportFormat=event.target.value;renderContent();}
     else if(id==='import-file'||id==='compare-file'||id==='compare-left-file'){var files=Array.from(event.target.files);importMany(files,id==='compare-file'?'comparison':id==='compare-left-file'?'compare-left':'primary');event.target.value='';}

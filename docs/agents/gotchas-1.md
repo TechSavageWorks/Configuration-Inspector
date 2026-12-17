@@ -225,7 +225,7 @@ Moved word for word from `AGENTS.md` on 2026-12-15 so `AGENTS.md` stays short en
   Stencil devices draw the module in each cage too (sized to the port pitch), and NDS pack optics
   (`ndsOptics`, `diagramModuleArt` -> `view.moduleArt`) replace the drawn module with their artwork.
 - Repository move (5.75.1): the updater accepts release downloads under `TechSavage1989` or `TechSavageWorks`
-  (`repositoryURLs` in update_protocol.h, exact match). From 5.76.0 the feed and links use `TechSavageWorks`;
+  (`repositoryURLs` in update_protocol.h, exact match). From 5.77.0 the feed and links use `TechSavageWorks`;
   keep accepting both owners' download URLs, since older copies and old releases still use the old name. Workflows and scripts take the owner from `GITHUB_REPOSITORY`; never hard-code it.
 - The updater UI (`updateCardBody`, `updateWhatsNew`, `updateTransfer` in index.html) renders release
   notes through `updateNotesHTML` (escaped first; bullets, headings, bold, code only).

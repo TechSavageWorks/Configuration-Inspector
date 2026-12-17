@@ -16,7 +16,7 @@ inline constexpr const char* repository="TechSavageWorks/Configuration-Inspector
 inline constexpr const char* repositoryURL="https://github.com/TechSavageWorks/Configuration-Inspector";
 inline constexpr const char* feedURL="https://api.github.com/repos/TechSavageWorks/Configuration-Inspector/releases/latest";
 // The repository moved from the TechSavage1989 account to the TechSavageWorks
-// organization (same name). From 5.76.0 the feed asks the new owner directly instead of
+// organization (same name). From 5.77.0 the feed asks the new owner directly instead of
 // relying on GitHub's redirect. Release URLs under either owner stay official, so a
 // release whose assets GitHub still reports under the old owner installs too; if GitHub
 // answers with a 301 to api.github.com/repositories/<id>/..., safeURL allows it (host check).
