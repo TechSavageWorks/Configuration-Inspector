@@ -129,6 +129,11 @@
    all:Array.from(nodes.values())
   };
  }
- root.SWSiteMap={layout:layout,role:role,infra:infra};
+ // Whether an interface name is a physical port (Gi1/0/1, port3, 1/1/48) rather than a VLAN,
+ // loopback, tunnel, aggregate or other logical interface. Used to pick cabled ports.
+ function shortPortName(p){var s=String(p||'').trim(),m=s.match(/\bport:?\s*(\d+)/i);if(m&&/unit|slot/i.test(s))return 'Port '+m[1];
+  return s.replace(/^TwentyFiveGigE/i,'Twe').replace(/^TenGigabitEthernet/i,'Te').replace(/^GigabitEthernet/i,'Gi').replace(/^FastEthernet/i,'Fa').replace(/^FortyGigabitEthernet/i,'Fo').replace(/^HundredGigE/i,'Hu').replace(/^Port-channel/i,'Po').replace(/^Ethernet/i,'Eth').replace(/\s*\(.*\)$/,'');}
+ function physicalPort(name){var s=shortPortName(name);return /^Port \d+$/.test(s)||/^(?:[A-Za-z][A-Za-z-]*)?\s?\d+(?:\/\d+){0,3}$/.test(s)&&!/^(?:vlan|vl|lo|loopback|tunnel|tu|po|lag|trk|bvi|null|ssl|modem|u|wlan|vap|sw|npu|dialer|di|bdi|irb|ae|reth)\s?\d/i.test(s);}
+ root.SWSiteMap={layout:layout,role:role,infra:infra,physicalPort:physicalPort};
  if(typeof module==='object'&&module.exports)module.exports=root.SWSiteMap;
 })(typeof globalThis!=='undefined'?globalThis:this);

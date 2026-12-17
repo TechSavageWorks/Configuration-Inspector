@@ -1,5 +1,24 @@
 # Configuration Inspector development handoff
 
+## 5.78.0 — Network diagram on NetworkDiagramStudio's engine; the old drawing removed
+
+- `netdiagram` is in the sidebar whenever `siteMapAvailable()` (no preview flag; `NDS_ON`, `DIAGRAM_ON`,
+  `setNdsPreview` and the App settings "Preview features" section are gone). A stored `diagram` view opens it.
+- `nds.others` starts null: every device is drawn while fewer than two configurations are open, until the user
+  changes **Every other device** (`ndsJob` returns the effective choice as `others`).
+- Removed: `webview/diagram.js`, `webview/stencils.js`, `webview/nds_faceplates.js`, `scripts/sync-nds-faceplates.py`,
+  the diagram UI, stencils, hardware packs and diagram edits in index.html (about 3,400 lines), and their tests
+  (`diagram-tests`, `diagram-variety-tests`, `stencil-tests`, six `diagram-*-browser`). Startup no longer reads the
+  stencil store. Old localStorage keys (`config-inspector-diagram-edits`, `-stencil-*`, `-paper`, `-link-styles`,
+  `-hardware-pack`, `-nds-optics`) and the `config-inspector-stencils` IndexedDB are not touched at startup; **Delete stored app
+  data** now clears them (`KEYS` in app_storage.js, `deleteStoredAppData`).
+- Kept and moved: Site map hand edits (Add link, Add device, Links) are now under **Edit links** in the Site map's
+  map toolbar; `SWSiteMap.physicalPort` (site_map.js) replaces `SWDiagram.physicalPort`; `siteTitle()` replaces
+  `diagramTitle()` for site-edit keys and download names. Undo for site edits went with the diagram editor.
+- Owner requests for the removed drawing: `docs/agents/retired-network-diagram.md`. Screenshots recaptured:
+  `site-map.png`, `network-diagram.png`, `network-diagram-pages.png`.
+- Next: owner check of a Visio download from a real site; then split index.html into modules.
+
 - Documentation (Dec 6 2026, docs only, no version change): README.md moved to the shared showcase layout of docs/REPOSITORY_STANDARDS.md (logo in docs/images/logo.png, resized from webview/icon.png; long walkthroughs in collapsible blocks); the standard file was updated to the shared version.
 
 ## 5.77.0 — Update feed on TechSavageWorks, Content-Security-Policy, docs-only builds skip Windows

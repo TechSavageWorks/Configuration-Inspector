@@ -1,6 +1,8 @@
 (function(root,factory){'use strict';root.SWAppStorage=factory(root);})(typeof window!=='undefined'?window:globalThis,function(root){
   'use strict';
-  var KEYS=['config-studio.theme','config-inspector-device-specs-v1','config-inspector-auto-specs','config-inspector-recent-pending','config-inspector-nav-collapsed'];
+  var KEYS=['config-studio.theme','config-inspector-device-specs-v1','config-inspector-auto-specs','config-inspector-recent-pending','config-inspector-nav-collapsed',
+    // Left by the diagram tool removed in 5.78.0; nothing reads them now.
+    'config-inspector-diagram-edits','config-inspector-diagram-meta','config-inspector-stencil-choice','config-inspector-stencil-points','config-inspector-paper','config-inspector-link-styles','config-inspector-hardware-pack','config-inspector-nds-optics','config-inspector-labs'];
   function create(options){
     options=options||{};var bridge=options.bridge||root.chrome&&root.chrome.webview,storage=options.storage,pending=new Map();
     try{if(storage===undefined)storage=root.localStorage;}catch(e){}

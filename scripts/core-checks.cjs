@@ -10,8 +10,8 @@ const fs = require('node:fs'), path = require('node:path'), {spawnSync, execFile
 const ROOT = path.resolve(__dirname, '..');
 process.chdir(ROOT);
 
-// Unit tests (tests/*-tests.cjs) left out of the core set: they take over a minute together.
-const SLOW_UNIT = ['tests/diagram-tests.cjs', 'tests/diagram-variety-tests.cjs'];
+// Unit tests (tests/*-tests.cjs) left out of the core set because they are slow. None at the moment.
+const SLOW_UNIT = [];
 // Browser smoke set: app launch, navigation, updater, main pages. Each takes a few seconds.
 const CORE_BROWSER = [
   'tests/navigation-browser.cjs', 'tests/updates-browser.cjs', 'tests/polish-browser.cjs',
@@ -20,12 +20,9 @@ const CORE_BROWSER = [
   'tests/migration-browser.cjs', 'tests/ui-pickers-browser.cjs', 'tests/csp-browser.cjs',
 ];
 // Slower tests and the files whose changes call for them (prefix match on changed paths).
-const DIAGRAM = ['webview/diagram.js', 'webview/stencils.js', 'webview/hardware.js', 'webview/nds_faceplates.js',
-  'webview/nds_engine.js', 'webview/site_map.js', 'scripts/sync-nds-'];
+const DIAGRAM = ['webview/nds_engine.js', 'webview/site_map.js', 'scripts/sync-nds-'];
 const AREAS = [
-  {files: DIAGRAM, tests: ['tests/diagram-tests.cjs', 'tests/diagram-variety-tests.cjs', 'tests/nds-diagram-browser.cjs',
-    'tests/diagram-config-browser.cjs', 'tests/diagram-defaults-browser.cjs', 'tests/diagram-vendors-browser.cjs',
-    'tests/diagram-lines-browser.cjs', 'tests/diagram-arrange-browser.cjs', 'tests/diagram-hardware-browser.cjs']},
+  {files: DIAGRAM, tests: ['tests/nds-diagram-browser.cjs']},
   {files: ['webview/comparison', 'webview/change_summary.js'], tests: ['tests/comparison-browser.cjs']},
   {files: ['webview/search_', 'webview/global_search.js'], tests: ['tests/search-browser.cjs']},
   {files: ['webview/evidence.js', 'webview/site_overview.js', 'tests/xlsx-writer.cjs'], tests: ['tests/supplementary-browser.cjs']},
