@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <!-- Content-Security-Policy (5.83.0): text from imported configurations can never load or send
+  <!-- Content-Security-Policy (5.84.0): text from imported configurations can never load or send
        anything outside the app. Only the NetBox device-type catalog may be fetched. See docs/agents. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com/repos/netbox-community/devicetype-library/; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -916,6 +916,7 @@ input.pick-combo{padding-right:30px!important;background-image:url("data:image/s
 .line-handles .line-bend{fill:#fff;stroke:#146b80;stroke-width:1.5px;vector-effect:non-scaling-stroke;cursor:move}.line-handles .line-bend.selected{fill:#146b80;stroke:#fff}.line-handles .line-end{fill:#8096a0;stroke:#fff;stroke-width:1.5px;vector-effect:non-scaling-stroke;pointer-events:none}.line-handles .line-add{cursor:pointer}.line-handles .line-add circle{fill:#fff;stroke:#16839a;stroke-width:1px;vector-effect:non-scaling-stroke}.line-handles .line-add path{stroke:#146b80;stroke-width:1.5px;vector-effect:non-scaling-stroke}.line-handles .line-add:hover circle{fill:#d0eff2}.line-handles .line-sel-box{fill:none;stroke:#16839a;stroke-width:1.5px;stroke-dasharray:5 3;vector-effect:non-scaling-stroke;pointer-events:none}.snap-guide{stroke:#be4b89;stroke-width:1px;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;pointer-events:none}.diagram-linebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;padding-top:6px;margin-top:6px;border-top:1px solid var(--line)}.diagram-line-info{font-size:12px;color:var(--ink);min-width:220px}.diagram-place-info{font-size:12px;color:var(--ink)}.diagram-line-note{margin-left:auto;font-size:11px;color:var(--muted)}.diagram-edit-help{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:600;cursor:help}.bend-table{width:100%;border-collapse:collapse;margin-bottom:12px}.bend-table th,.bend-table td{padding:4px 6px;text-align:left;border-bottom:1px solid var(--line)}.bend-table input{width:110px}
 .rules-form{align-items:flex-end}.rules-form .rules-wide{flex:1 1 420px}.rules-choice{min-width:0;flex:0 0 auto}.rules-choice .segmented .button{min-height:34px}.rules-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 20px}.rules-error{display:flex;gap:8px;align-items:center;margin:0 20px 10px;color:#c2413a;font-size:12px}.rules-error .icon{width:15px;height:15px}.rules-empty{margin:4px 20px 6px;font-size:12px;color:var(--muted)}.rules-sub{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:2px}.trouble-panel .site-table code{font-size:11px;overflow-wrap:anywhere}
 .plan-list{display:flex;flex-wrap:wrap;gap:6px;margin:0 20px 8px}.plan-list code{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--theme-surface-ffffff,white);color:var(--ink)}.plan-more{margin:0 20px 8px;font-size:12px;color:var(--muted)}
+.visio-modal .visio-check{max-height:calc(90vh - 190px);overflow:auto}.visio-check .report-option-title{display:flex;align-items:center;gap:8px}.visio-check .report-option-title:first-child{margin-top:0}.visio-rows,.visio-steps{list-style:none;margin:0;padding:0;display:grid;gap:2px}.visio-row{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--theme-edge-eef0f6,#eef0f6);font-size:12px}.visio-row:last-child{border-bottom:0}.visio-row>.icon{width:16px;height:16px;margin-top:1px}.visio-row.ok>.icon{color:var(--green)}.visio-row.bad>.icon{color:var(--red)}.visio-row strong,.visio-step strong{font-weight:500;color:var(--ink);display:block}.visio-row small,.visio-step small{display:block;font-size:11px;color:var(--muted);overflow-wrap:anywhere}.visio-lead{margin:0 0 8px}.visio-row strong{display:inline}.visio-row small{display:inline;margin-left:8px}.visio-step{position:relative;display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:7px;cursor:pointer;font-size:12px}.visio-step:hover{background:var(--theme-surface-faf9ff,#faf9ff)}.visio-step input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.visio-step>span::before{content:'';position:absolute;left:8px;top:9px;width:14px;height:14px;border:1.5px solid var(--line);border-radius:4px;box-sizing:border-box;background:var(--theme-surface-ffffff,white)}.visio-step>span{padding-left:24px}.visio-step input:checked+span::before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--theme-surface-ffffff,white)}.visio-step input:checked+span strong{color:var(--muted);text-decoration:line-through}.visio-step input:focus-visible+span::before{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <style>
 /* Unified Config Inspector visual system: ConfigLens clarity with Studio tools. */
@@ -1017,7 +1018,7 @@ body{font-size:14px}.brand-mark{background:linear-gradient(145deg,#287dc6,#15578
       <div id="page-heading"></div>
       <div id="workspace-tabs"></div><div id="workspace-notice"></div>
       <div id="content"></div>
-      <footer class="page-footer"><span id="version-label">Config Inspector 5.83.0</span></footer>
+      <footer class="page-footer"><span id="version-label">Config Inspector 5.84.0</span></footer>
     </main>
   </div>
   <input type="file" id="import-file" multiple accept=".ciworkspace,.exp,.txt,.json,.conf,.cfg,.xml,.tar,.set,.log,.backup,.rsc,.xlsx,.csv,.vssx,.vstx,.vsdx,.vss" hidden>
@@ -7005,6 +7006,173 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
 });
 
 </script>
+<script id="visio-check">
+(function(root,factory){
+ 'use strict';
+ var api=factory(root);
+ if(typeof module==='object'&&module.exports)module.exports=api;
+ if(root)root.SWVisioCheck=api;
+})(typeof window!=='undefined'?window:globalThis,function(root){
+ 'use strict';
+ // Visio checklist (owner roadmap): checks a Network diagram Visio (.vsdx) file before it is opened in
+ // Visio, and lists what to look at once it is open there. The file checks cover what made Visio refuse
+ // earlier exports (error 271 in 5.47/5.48, empty shapes from non-numeric master IDs in 5.54.1):
+ // missing parts, broken links between parts, damaged XML, master and shape references.
+ // Nothing is sent anywhere; the file is read in memory.
+ var MAX_UNZIPPED=256*1024*1024;
+ var REQUIRED=['[Content_Types].xml','_rels/.rels','visio/document.xml','visio/_rels/document.xml.rels','visio/pages/pages.xml','visio/pages/_rels/pages.xml.rels','visio/windows.xml','docProps/custom.xml'];
+ function u16(b,o){return b[o]|(b[o+1]<<8);}
+ function u32(b,o){return (b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0;}
+ async function inflateRaw(data){
+  if(typeof DecompressionStream!=='undefined'){var stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new Uint8Array(await new Response(stream).arrayBuffer());}
+  if(typeof require==='function')return new Uint8Array(require('zlib').inflateRawSync(data));
+  throw new Error('This browser cannot read compressed files.');
+ }
+ // Reads every entry of a ZIP file into {name: text}. Throws when the file is not a ZIP package.
+ async function unzip(bytes){
+  if(!bytes||bytes.length<22||bytes[0]!==0x50||bytes[1]!==0x4b)throw new Error('The file is not a Visio drawing package.');
+  var end=-1;for(var i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--)if(u32(bytes,i)===0x06054b50){end=i;break;}
+  if(end<0)throw new Error('The Visio file is incomplete.');
+  var count=u16(bytes,end+10),offset=u32(bytes,end+16),files={},total=0,decoder=new TextDecoder('utf-8');
+  for(var n=0;n<count;n++){
+   if(u32(bytes,offset)!==0x02014b50)throw new Error('The Visio file is damaged.');
+   var method=u16(bytes,offset+10),size=u32(bytes,offset+20),usize=u32(bytes,offset+24),nameLen=u16(bytes,offset+28),extra=u16(bytes,offset+30),comment=u16(bytes,offset+32),local=u32(bytes,offset+42);
+   var name=decoder.decode(bytes.subarray(offset+46,offset+46+nameLen));offset+=46+nameLen+extra+comment;
+   total+=usize;if(total>MAX_UNZIPPED)throw new Error('The Visio file is too large to check.');
+   if(u32(bytes,local)!==0x04034b50)throw new Error('The Visio file is damaged.');
+   var start=local+30+u16(bytes,local+26)+u16(bytes,local+28),data=bytes.subarray(start,start+size);
+   var out=method===0?data:method===8?await inflateRaw(data):null;if(!out)throw new Error('The Visio file uses a compression this check cannot read.');
+   files[name]=/\.(xml|rels)$/i.test(name)?decoder.decode(out):out;
+  }
+  return files;
+ }
+ // Well-formed XML: every tag closed in order, quoted attributes, one root element. Returns '' or the problem.
+ function xmlProblem(text){
+  var stack=[],i=0,roots=0,n=text.length;
+  while(i<n){
+   var lt=text.indexOf('<',i);if(lt<0)break;
+   if(text.startsWith('<?',lt)){var e1=text.indexOf('?>',lt+2);if(e1<0)return 'an unfinished declaration';i=e1+2;continue;}
+   if(text.startsWith('<!--',lt)){var e2=text.indexOf('-->',lt+4);if(e2<0)return 'an unfinished comment';i=e2+3;continue;}
+   if(text.startsWith('<![CDATA[',lt)){var e3=text.indexOf(']]>',lt+9);if(e3<0)return 'an unfinished text block';i=e3+3;continue;}
+   if(text.startsWith('<!',lt)){var e4=text.indexOf('>',lt);if(e4<0)return 'an unfinished declaration';i=e4+1;continue;}
+   var j=lt+1,quote='';
+   while(j<n){var c=text[j];if(quote){if(c===quote)quote='';}else if(c==='"'||c==="'")quote=c;else if(c==='>')break;else if(c==='<')return 'a "<" inside a tag';j++;}
+   if(j>=n)return 'an unfinished tag';
+   var body=text.slice(lt+1,j);i=j+1;
+   if(body[0]==='/'){var close=body.slice(1).trim();if(!stack.length||stack[stack.length-1]!==close)return 'a closing </'+close+'> that does not match';stack.pop();continue;}
+   var self=body[body.length-1]==='/',m=/^([A-Za-z_][\w.:-]*)/.exec(body);if(!m)return 'a tag without a name';
+   var attrs=body.slice(m[1].length,self?-1:undefined);if(!/^(\s+[A-Za-z_][\w.:-]*\s*=\s*("[^"<]*"|'[^'<]*'))*\s*$/.test(attrs))return 'a badly written attribute on <'+m[1]+'>';
+   if(!stack.length){roots++;if(roots>1)return 'more than one top element';}
+   if(!self)stack.push(m[1]);
+  }
+  if(stack.length)return 'an unclosed <'+stack[stack.length-1]+'>';
+  if(!roots)return 'no content';
+  return '';
+ }
+ function attr(tag,name){var m=new RegExp('\\s'+name.replace(/[.:]/g,'\\$&')+'="([^"]*)"').exec(tag);return m?m[1]:null;}
+ function tags(text,name){return String(text||'').match(new RegExp('<'+name+'\\b[^>]*>','g'))||[];}
+ function unescape(s){return String(s||'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');}
+ function relsPath(part){var k=part.lastIndexOf('/');return part.slice(0,k+1)+'_rels/'+part.slice(k+1)+'.rels';}
+ function resolve(fromPart,target){
+  if(target[0]==='/')return target.slice(1);
+  var parts=fromPart.split('/');parts.pop();
+  target.split('/').forEach(function(p){if(p==='..')parts.pop();else if(p&&p!=='.')parts.push(p);});
+  return parts.join('/');
+ }
+ // {rId: part} for a part's relationships, and the targets that are missing.
+ function rels(files,part){
+  var text=files[relsPath(part)],map={},missing=[];if(typeof text!=='string')return {map:map,missing:missing,present:false};
+  tags(text,'Relationship').forEach(function(t){if(attr(t,'TargetMode')==='External')return;var id=attr(t,'Id'),target=resolve(part,unescape(attr(t,'Target')||''));map[id]=target;if(!(target in files))missing.push(target);});
+  return {map:map,missing:missing,present:true};
+ }
+ function plural(n,one,many){return n+' '+(n===1?one:(many||one+'s'));}
+ function list(items,max){max=max||4;return items.slice(0,max).join(', ')+(items.length>max?' and '+(items.length-max)+' more':'');}
+ // Checks an unpacked package ({path: text or bytes}). expected (optional): {pages: [names]} drawn in the app.
+ function checkParts(files,expected){
+  var checks=[];function add(id,label,problems,okDetail){checks.push({id:id,label:label,ok:!problems.length,detail:problems.length?list(problems):(okDetail||'')});}
+  var names=Object.keys(files);
+  // 1. Every part Visio needs.
+  add('parts','Has every part Visio needs',REQUIRED.filter(function(p){return !(p in files);}).map(function(p){return p+' is missing';}),names.length+' parts');
+  // 2. XML is well formed.
+  var bad=[];names.forEach(function(p){if(typeof files[p]==='string'){var why=xmlProblem(files[p]);if(why)bad.push(p+' has '+why);}});
+  add('xml','Every XML part is well formed',bad);
+  // 3. Content types: each XML part is typed, and each typed part exists.
+  var types=files['[Content_Types].xml']||'',defaults={},overrides={},typeProblems=[];
+  tags(types,'Default').forEach(function(t){defaults[String(attr(t,'Extension')||'').toLowerCase()]=attr(t,'ContentType');});
+  tags(types,'Override').forEach(function(t){var p=unescape(attr(t,'PartName')||'').replace(/^\//,'');overrides[p]=attr(t,'ContentType');if(!(p in files))typeProblems.push(p+' is listed but missing');});
+  names.forEach(function(p){if(p==='[Content_Types].xml'||overrides[p])return;var ext=(/\.([^./]+)$/.exec(p)||[])[1];if(!ext||!defaults[ext.toLowerCase()])typeProblems.push(p+' has no content type');});
+  [['visio/document.xml','application/vnd.ms-visio.drawing.main+xml'],['visio/pages/pages.xml','application/vnd.ms-visio.pages+xml'],['visio/masters/masters.xml','application/vnd.ms-visio.masters+xml']].forEach(function(x){if(x[0] in files&&overrides[x[0]]!==x[1])typeProblems.push(x[0]+' is not typed as '+x[1]);});
+  add('types','Every part has the right content type',typeProblems);
+  // 4. Every relationship points at a part in the file.
+  var relProblems=[];names.forEach(function(p){if(!/_rels\/[^/]+\.rels$/.test(p))return;var src=p.replace(/_rels\/([^/]+)\.rels$/,'$1');if(src!==''&&!(src in files))relProblems.push(p+' belongs to a missing part');rels(files,src).missing.forEach(function(m){relProblems.push(p+' points at missing '+m);});});
+  var root=rels(files,'');if(!Object.keys(root.map).some(function(k){return root.map[k]==='visio/document.xml';}))relProblems.push('the package does not point at visio/document.xml');
+  add('links','Every link between parts leads somewhere',relProblems);
+  // 5. Settings Visio uses to rebuild the drawing on open (the error 271 repair).
+  var recalc=/name="RecalcDocument"[\s\S]*?<vt:bool>(true|1)<\/vt:bool>/.test(files['docProps/custom.xml']||''),docRels=rels(files,'visio/document.xml'),hasWindows=Object.keys(docRels.map).some(function(k){return docRels.map[k]==='visio/windows.xml';})&&'visio/windows.xml' in files;
+  add('recalc','Visio is told to rebuild the drawing when it opens',[recalc?'':'docProps/custom.xml does not ask Visio to recalculate',hasWindows?'':'visio/document.xml does not link visio/windows.xml, the window settings'].filter(Boolean));
+  // Masters: numeric IDs, each with its own master part.
+  var mastersText=files['visio/masters/masters.xml']||'',masterRels=rels(files,'visio/masters/masters.xml'),masterPart={},masterProblems=[],masterIds=[];
+  (mastersText.match(/<Master\b[^>]*>[\s\S]*?<\/Master>/g)||[]).forEach(function(block){
+   var open=/^<Master\b[^>]*>/.exec(block)[0],id=attr(open,'ID'),name=unescape(attr(open,'Name')||attr(open,'NameU')||id),rel=/<Rel\b[^>]*r:id="([^"]+)"/.exec(block);
+   if(!/^\d+$/.test(String(id)))masterProblems.push('"'+name+'" has the ID "'+id+'", not a number');
+   else if(masterIds.indexOf(id)>=0)masterProblems.push('two masters share the ID '+id);
+   masterIds.push(id);
+   var part=rel&&masterRels.map[rel[1]];if(!part||!(part in files))masterProblems.push('"'+name+'" has no master part');else{masterPart[id]=part;if(!tags(files[part],'Shape').length)masterProblems.push('"'+name+'" is empty');}
+  });
+  // Pages.
+  var pagesText=files['visio/pages/pages.xml']||'',pageRels=rels(files,'visio/pages/pages.xml'),pages=[],pageProblems=[];
+  (pagesText.match(/<Page\b[^>]*>[\s\S]*?<\/Page>/g)||[]).forEach(function(block,i){
+   var open=/^<Page\b[^>]*>/.exec(block)[0],name=unescape(attr(open,'Name')||attr(open,'NameU')||''),rel=/<Rel\b[^>]*r:id="([^"]+)"/.exec(block),part=rel&&pageRels.map[rel[1]];
+   var w=Number((/<Cell N="PageWidth" V="([^"]+)"/.exec(block)||[])[1]),h=Number((/<Cell N="PageHeight" V="([^"]+)"/.exec(block)||[])[1]);
+   pages.push({name:name,part:part&&part in files?part:'',background:attr(open,'Background')==='1',width:w,height:h});
+   if(!name)pageProblems.push('page '+(i+1)+' has no name');
+   if(!part||!(part in files))pageProblems.push('"'+(name||'page '+(i+1))+'" has no page part');
+   if(!(w>0&&h>0))pageProblems.push('"'+(name||'page '+(i+1))+'" has no page size');
+  });
+  var seen={};pages.forEach(function(p){if(p.name&&seen[p.name])pageProblems.push('two pages are named "'+p.name+'"');seen[p.name]=1;});
+  if(!pages.length)pageProblems.push('the file has no pages');
+  var expectedPages=expected&&Array.isArray(expected.pages)?expected.pages:null;
+  if(expectedPages&&expectedPages.length!==pages.filter(function(p){return !p.background;}).length)pageProblems.push('the app drew '+plural(expectedPages.length,'page')+' but the file has '+plural(pages.length,'page'));
+  add('pages','Every page is there, named and sized',pageProblems,plural(pages.length,'page'));
+  // Shapes on each page: unique IDs, masters that exist and are linked from the page, cables glued to shapes.
+  var shapeProblems=[],refProblems=[],glueProblems=[],empty=[],totals={shapes:0,devices:0,cables:0};
+  pages.forEach(function(p){
+   var text=p.part?files[p.part]:'';if(!text)return;var ids={},dup=[],shapes=tags(text,'Shape'),own=rels(files,p.part),linked={};
+   Object.keys(own.map).forEach(function(k){linked[own.map[k]]=1;});
+   shapes.forEach(function(t){var id=attr(t,'ID');if(ids[id])dup.push(id);ids[id]=1;var m=attr(t,'Master');
+    if(m!==null){if(!masterPart[m])refProblems.push('"'+p.name+'" uses master '+m+', which is not in the file');else if(!linked[masterPart[m]])refProblems.push('"'+p.name+'" uses master '+m+' without linking it');else totals.devices++;}});
+   if(dup.length)shapeProblems.push('"'+p.name+'" has shapes sharing the ID '+list(dup.filter(function(x,i,a){return a.indexOf(x)===i;}),3));
+   if(!shapes.length)empty.push('"'+p.name+'" is empty');
+   totals.shapes+=shapes.length;
+   var cables={};tags(text,'Connect').forEach(function(t){var from=attr(t,'FromSheet'),to=attr(t,'ToSheet');cables[from]=1;if(!ids[from]||!ids[to])glueProblems.push('"'+p.name+'" glues shape '+from+' to '+to+', which is not on the page');});
+   totals.cables+=Object.keys(cables).length;
+  });
+  add('shapes','Every page has shapes, each with its own ID',shapeProblems.concat(empty),plural(totals.shapes,'shape'));
+  add('masters','Device shapes use masters that are in the file',masterProblems.concat(refProblems),plural(masterIds.length,'master')+', '+plural(totals.devices,'device shape'));
+  add('glue','Cables are glued to shapes on the same page',glueProblems,plural(totals.cables,'glued cable'));
+  return {ok:checks.every(function(c){return c.ok;}),checks:checks,pages:pages.map(function(p){return p.name;}),counts:{pages:pages.length,masters:masterIds.length,shapes:totals.shapes,devices:totals.devices,cables:totals.cables}};
+ }
+ async function check(bytes,expected){
+  var u8=bytes instanceof Uint8Array?bytes:bytes&&typeof bytes.arrayBuffer==='function'?new Uint8Array(await bytes.arrayBuffer()):new Uint8Array(bytes||[]);
+  var files;try{files=await unzip(u8);}catch(e){return {ok:false,checks:[{id:'open',label:'The file is a Visio drawing package',ok:false,detail:String(e&&e.message||e)}],pages:[],counts:{pages:0,masters:0,shapes:0,devices:0,cables:0}};}
+  var r=checkParts(files,expected);r.checks.unshift({id:'open',label:'The file is a Visio drawing package',ok:true,detail:Math.round(u8.length/1024)+' KB'});return r;
+ }
+ // What to look at in Visio itself, which no file check can see. Page names are filled in.
+ function visioSteps(pages){
+  var p=(pages||[]).filter(Boolean);
+  return [
+   {id:'opens',label:'The file opens in Visio without a repair or error message',hint:'Error 271 or "Visio found a problem" means the file was not accepted.'},
+   {id:'tabs',label:p.length?'The page tabs at the bottom show '+plural(p.length,'page')+': '+list(p,6):'Every page tab is at the bottom of the window'},
+   {id:'devices',label:'Devices show their front panels and port numbers, not empty boxes'},
+   {id:'cables',label:'Dragging a device keeps its cables attached'},
+   {id:'labels',label:'Port and cable labels can be read at 100% zoom'},
+   {id:'print',label:'Print preview fits each page on one sheet'}
+  ];
+ }
+ return {check:check,checkParts:checkParts,unzip:unzip,xmlProblem:xmlProblem,visioSteps:visioSteps,REQUIRED:REQUIRED};
+});
+
+</script>
 <script id="app-updates">
 (function(root,factory){'use strict';root.SWUpdates=factory(root);})(typeof window!=='undefined'?window:globalThis,function(root){
   'use strict';
@@ -7036,7 +7204,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     return {compareText:compareText,compareMode:['records','text','fields'].includes(data.compareMode)?data.compareMode:'records',models:models.slice(0,data.count),model:data.selected<0?null:models[data.selected],comparison:data.comparison<0?null:models[data.comparison],view:typeof data.view==='string'?data.view:'overview',scope:typeof data.scope==='string'?data.scope:'',categoryTabs:data.categoryTabs&&typeof data.categoryTabs==='object'&&!Array.isArray(data.categoryTabs)?data.categoryTabs:{},showUnassigned:!!data.showUnassigned,showEmpty:!!data.showEmpty};
   }
   function create(options){
-    options=options||{};var bridge=options.bridge||root.chrome&&root.chrome.webview,native=!!(bridge&&typeof bridge.postMessage==='function'&&typeof bridge.addEventListener==='function'),state={current:'5.83.0',state:'idle',message:'',automatic:true,busy:false,ready:false,available:false},handlers={},restoring=false,installing=false;
+    options=options||{};var bridge=options.bridge||root.chrome&&root.chrome.webview,native=!!(bridge&&typeof bridge.postMessage==='function'&&typeof bridge.addEventListener==='function'),state={current:'5.84.0',state:'idle',message:'',automatic:true,busy:false,ready:false,available:false},handlers={},restoring=false,installing=false;
     var commands=['update-ui-ready','update-status','update-check','update-download','update-later','update-auto-on','update-auto-off','update-restored','update-restore-failed'];
     function request(command){if(!native)throw new Error('Built-in updates are available in the Windows desktop edition.');if(!commands.includes(command))throw new Error('Unknown update action.');bridge.postMessage(command);}
     if(native)bridge.addEventListener('message',async function(event){
@@ -8481,7 +8649,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
   function ndsSvg(g){return String(g.svg||'').replace(/<svg\b([^>]*)>/,function(m,a){var vb=/viewBox="([^"]+)"/.exec(a),box=vb?vb[1].split(/[\s,]+/).map(Number):[0,0,g.width||1200,g.height||800],z=state.ndsZoom||1;a=a.replace(/\s(?:width|height)="[^"]*"/g,'');return '<svg'+a+' class="nds-svg" data-w="'+box[2]+'" data-h="'+box[3]+'" width="'+Math.round(box[2]*z)+'" height="'+Math.round(box[3]*z)+'">';});}
   function ndsPage(){ndsRefresh();
     var head='<section class="panel nds-panel"><div class="panel-head"><h2 class="panel-title">Pages'+(nds.counts?' <span class="panel-count">'+nds.counts.shown+' of '+nds.counts.devices+' devices · '+nds.counts.links+' links'+(nds.pages?' · '+nds.pages.length+' pages':'')+'</span>':'')+'</h2><div class="site-map-tools"><label class="check-row inline"><input type="checkbox" id="nds-aps"'+(nds.aps?' checked':'')+'><span>Access points</span></label><label class="check-row inline"><input type="checkbox" id="nds-others"'+((nds.others==null?nds.othersShown:nds.others)?' checked':'')+'><span>Every other device</span></label>'+
-      '<button class="button small" data-nds-save="visio"'+(nds.pages?'':' disabled')+'>'+icon('download')+'Visio</button><button class="button small" data-nds-save="svg"'+(nds.pages?'':' disabled')+'>This page (SVG)</button><button class="button small" data-nds-save="print"'+(nds.pages?'':' disabled')+'>Printable pages</button><button class="button small" data-nds-save="project"'+(nds.pages?'':' disabled')+' title="Open this file in NetworkDiagramStudio to move devices and cables">Edit in NetworkDiagramStudio</button></div></div>';
+      '<button class="button small" data-nds-save="visio"'+(nds.pages?'':' disabled')+'>'+icon('download')+'Visio</button><button class="button small" data-nds-save="checklist"'+(nds.pages?'':' disabled')+' title="Check the Visio file, then what to look at in Visio">'+icon('check')+'Visio checklist</button><button class="button small" data-nds-save="svg"'+(nds.pages?'':' disabled')+'>This page (SVG)</button><button class="button small" data-nds-save="print"'+(nds.pages?'':' disabled')+'>Printable pages</button><button class="button small" data-nds-save="project"'+(nds.pages?'':' disabled')+' title="Open this file in NetworkDiagramStudio to move devices and cables">Edit in NetworkDiagramStudio</button></div></div>';
     if(nds.busy)return head+'<div class="nds-status"><span class="spinner"></span>Drawing the network pages… Large sites can take a little while; you can keep using the app.</div></section>';
     if(nds.error||!nds.pages)return head+'<div class="nds-status">'+h(nds.error||'Nothing to draw yet.')+'</div></section>';
     var g=nds.pages[nds.page]||nds.pages[0],tabs=nds.pages.map(function(x,i){return '<button class="nds-tab'+(i===nds.page?' active':'')+'" data-nds-page="'+i+'" role="tab" aria-selected="'+(i===nds.page)+'">'+h(x.name)+'</button>';}).join('');
@@ -8489,8 +8657,37 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     var notes=nds.notes&&nds.notes.length?'<details class="nds-notes"><summary>'+nds.notes.length+' import note'+(nds.notes.length>1?'s':'')+'</summary><ul>'+nds.notes.map(function(n){return '<li>'+h(n)+'</li>';}).join('')+'</ul></details>':'';
     return head+'<div class="nds-tabs" role="tablist" aria-label="Pages">'+tabs+'</div>'+note+'<div class="site-map-viewport nds-viewport"><div class="site-map-zoom" role="group" aria-label="Zoom"><button class="icon-button" data-sitemap-zoom="out" aria-label="Zoom out" title="Zoom out">−</button><span class="zoom-level" aria-live="polite">'+Math.round((state.ndsZoom||1)*100)+'%</span><button class="icon-button" data-sitemap-zoom="in" aria-label="Zoom in" title="Zoom in">+</button><button class="button small" data-sitemap-zoom="fit" title="Fit the whole page">Fit</button><button class="button small" data-sitemap-zoom="reset" title="Actual size">100%</button></div><div class="site-map-scroll nds-scroll" title="Scroll to zoom, drag to move">'+ndsSvg(g)+'</div></div>'+notes+'</section>';}
   function ndsSave(kind){if(!nds.pages)return;var base=String(siteTitle()).replace(/[^\w.-]+/g,'-').replace(/^-+|-+$/g,'')||'network';
+    if(kind==='checklist'){showVisioChecklist(base);return;}
     if(kind==='svg'){var g=nds.pages[nds.page];download(g.svg,base+'-'+String(g.name).replace(/[^\w.-]+/g,'-')+'.svg','image/svg+xml');return;}
     ndsCall({cmd:kind}).then(function(r){if(kind==='visio')download(r,base+'.vsdx','application/vnd.ms-visio.drawing');else if(kind==='print')download(r,base+'-pages.html','text/html;charset=utf-8');else download(r,base+'.nds.json','application/json');},function(e){toast('That file could not be made: '+(e&&e.message||e));});}
+  // Visio checklist (owner roadmap): makes the Visio file, checks it (webview/visio_check.js), and lists what to look at
+  // once it is open in Visio. The ticks are kept for the open site until the app is closed.
+  function visioChecklistHtml(base,v){
+    var head=modalHeader('Visio checklist','Checks the Visio file before you open it, then what to look at in Visio.');
+    if(!v||v.busy)return head+'<div class="modal-body visio-check"><div class="nds-status"><span class="spinner"></span>Making and checking the Visio file…</div></div><div class="modal-foot"><button class="button" data-action="close-modal">Close</button></div>';
+    if(v.error)return head+'<div class="modal-body visio-check"><div class="error-box">'+h(v.error)+'</div></div><div class="modal-foot"><button class="button" data-action="close-modal">Close</button></div>';
+    var r=v.result,bad=r.checks.filter(function(c){return !c.ok;}).length,ticks=state.visioTicks&&state.visioTicks.key===nds.key?state.visioTicks.done:{};
+    var rows=r.checks.map(function(c){return '<li class="visio-row '+(c.ok?'ok':'bad')+'">'+icon(c.ok?'check':'alert')+'<span><strong>'+h(c.label)+'</strong>'+(c.detail?'<small>'+h(c.detail)+'</small>':'')+'</span></li>';}).join('');
+    var steps=window.SWVisioCheck.visioSteps(r.pages).map(function(st){return '<li><label class="visio-step"><input type="checkbox" data-visio-step="'+h(st.id)+'"'+(ticks[st.id]?' checked':'')+'><span><strong>'+h(st.label)+'</strong>'+(st.hint?'<small>'+h(st.hint)+'</small>':'')+'</span></label></li>';}).join('');
+    var done=Object.keys(ticks).filter(function(k){return ticks[k];}).length;
+    return head+'<div class="modal-body visio-check" data-visio-check>'+
+      '<h3 class="report-option-title">File checks <span class="chip '+(bad?'red':'green')+'">'+(bad?bad+' problem'+(bad>1?'s':''):'All '+r.checks.length+' passed')+'</span></h3>'+
+      '<ul class="visio-rows">'+rows+'</ul>'+
+      (bad?'<p class="support-note">Visio may refuse this file or show parts of it empty. Download it anyway to look, and send the file with this list when you report it.</p>':'')+
+      '<h3 class="report-option-title">In Visio <span class="chip" data-visio-done>'+done+' of 6 checked</span></h3>'+
+      '<p class="support-note visio-lead">Download the file, open it in Microsoft Visio and tick each step as you check it.</p><ul class="visio-steps">'+steps+'</ul></div>'+
+      '<div class="modal-foot"><button class="button" data-action="close-modal">Close</button><button class="button primary" data-action="visio-check-download">'+icon('download')+'Download Visio file</button></div>';
+  }
+  function showVisioChecklist(base){
+    var V=window.SWVisioCheck;if(!V||!nds.pages)return;var key=nds.key;state.visioCheck={busy:true,base:base,key:key};openModal(visioChecklistHtml(base,state.visioCheck));el.modal.classList.add('visio-modal');
+    ndsCall({cmd:'visio'}).then(function(blob){return V.check(blob,{pages:nds.pages.map(function(g){return g.name;})}).then(function(result){return {blob:blob,result:result};});}).then(function(x){
+      if(!state.visioCheck||state.visioCheck.key!==key)return;state.visioCheck={base:base,key:key,blob:x.blob,result:x.result};
+      if(el.modal.open&&el.modal.classList.contains('visio-modal')){el.modal.innerHTML=visioChecklistHtml(base,state.visioCheck);}},
+      function(e){if(!state.visioCheck||state.visioCheck.key!==key)return;state.visioCheck={base:base,key:key,error:'The Visio file could not be made: '+(e&&e.message||e)};if(el.modal.open&&el.modal.classList.contains('visio-modal'))el.modal.innerHTML=visioChecklistHtml(base,state.visioCheck);});
+  }
+  function visioCheckDownload(){var v=state.visioCheck;if(!v||!v.blob)return;download(v.blob,v.base+'.vsdx','application/vnd.ms-visio.drawing');}
+  function visioStepTick(input){if(!state.visioTicks||state.visioTicks.key!==nds.key)state.visioTicks={key:nds.key,done:{}};state.visioTicks.done[input.getAttribute('data-visio-step')]=input.checked;
+    var done=Object.keys(state.visioTicks.done).filter(function(k){return state.visioTicks.done[k];}).length,label=el.modal.querySelector('[data-visio-done]');if(label)label.textContent=done+' of 6 checked';}
   function siteMapAvailable(){return evidenceSets.some(function(s){return s.ev.links.length;})||workspace.length>0||siteEdits().devices.length>0;}
   function siteEditKey(){return siteTitle();}
   function siteEdits(){if(!state.siteEditsAll){try{state.siteEditsAll=JSON.parse(localStorage.getItem('config-inspector-site-edits')||'{}');}catch(e){state.siteEditsAll={};}}var e=state.siteEditsAll[siteEditKey()]||{};return {devices:e.devices||[],links:e.links||[],removed:e.removed||[]};}
@@ -9972,7 +10169,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
   }
   function openModal(html){
     if(el.modal.open)el.modal.close();
-    el.modal.classList.remove('wide-modal');el.modal.innerHTML=html;el.modal.showModal();
+    el.modal.classList.remove('wide-modal','visio-modal');el.modal.innerHTML=html;el.modal.showModal();
   }
   function modalHeader(title,subtitle){
     return '<div class="modal-head"><div><h2 id="modal-title">'+h(title)+'</h2>'+(subtitle?'<p>'+h(subtitle)+'</p>':'')+'</div><button class="icon-button" data-action="close-modal" aria-label="Close dialog">'+icon('close')+'</button></div>';
@@ -10749,6 +10946,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     else if(action==='clear')clearWorkspace();
     else if(action==='workspace-save')showSaveWorkspace();
     else if(action==='workspace-save-confirm')saveWorkspaceFile();
+    else if(action==='visio-check-download')visioCheckDownload();
     else if(action==='menu')el.sidebar.classList.toggle('open');
     else if(action==='clear-matrix'){state.ruleFrom='';state.ruleTo='';state.page=1;renderContent();}
     else if(action==='swap-rule-zones'){var from=state.ruleFrom;state.ruleFrom=state.ruleTo;state.ruleTo=from;state.page=1;renderContent();}
@@ -10881,6 +11079,7 @@ function configTree(it){
   document.addEventListener('keydown',function(event){if(event.key==='Enter'&&event.target.closest&&event.target.closest('[data-trouble-form]')){event.preventDefault();troubleRun();}});
   document.addEventListener('keydown',function(event){if(event.key==='Enter'&&event.target.closest&&event.target.closest('[data-plan-form]')){event.preventDefault();planRun();}});
   document.addEventListener('keydown',function(event){var form=event.key==='Enter'&&event.target.closest&&event.target.closest('[data-rules-form]');if(form){event.preventDefault();ownRuleAdd(form.getAttribute('data-rules-form'));}});
+  document.addEventListener('change',function(event){if(event.target.matches&&event.target.matches('[data-visio-step]'))visioStepTick(event.target);});
   document.addEventListener('change',function(event){if(event.target.id==='rules-import-file'&&event.target.files&&event.target.files[0])ownRulesImport(event.target.files[0]);});
   document.addEventListener('keydown',function(event){if(event.key!=='Escape'||state.view!=='sitemap'||!state.siteMapFull||el.modal&&el.modal.open)return;var pop=el.content.querySelector('.site-map-export[open]');if(pop){pop.open=false;event.preventDefault();return;}state.siteMapFull=false;renderContent();event.preventDefault();});
   function siteCardAt(card,view,x,y){var r=view.getBoundingClientRect(),w=card.offsetWidth,hh=card.offsetHeight,left=x-r.left+16,top=y-r.top+16;if(left+w>r.width-8)left=Math.max(8,x-r.left-w-16);if(top+hh>r.height-8)top=Math.max(8,y-r.top-hh-16);card.style.left=left+'px';card.style.top=top+'px';}

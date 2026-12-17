@@ -21,6 +21,7 @@ Give a new rule the next free number (rule 1 if `rules/` does not exist yet), pu
 - [Rule 5](rules/001-010.md#rule-5): make every review with `reviewFor()` so your own rules and lifecycle notes are included; evidence never shows the raw matched line.
 - [Rule 6](rules/001-010.md#rule-6): the Plan page reuses the Troubleshoot device descriptions; planning.js loads after troubleshoot.js.
 - [Rule 7](rules/001-010.md#rule-7): workspace files reuse the update snapshot; never store secrets when they are to be left out.
+- [Rule 8](rules/001-010.md#rule-8): when a Visio problem is fixed, add a check for it to visio_check.js with a test that breaks the file that way.
 
 ## Moved sections
 

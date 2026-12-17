@@ -29,6 +29,25 @@ site is drawn. They are drawn again when you open or close a file.
 - **Edit in NetworkDiagramStudio:** a project file to open in NetworkDiagramStudio when you want to move devices and
   cables by hand.
 
+## Visio checklist
+
+**Visio checklist** (next to **Visio**) makes the Visio file and checks it in the app before you open it in Visio. The
+checks cover what made Visio refuse earlier exports:
+
+- every part Visio needs is in the file (document, pages, window settings, custom properties);
+- every XML part is well formed, and every part has the right content type;
+- every link between parts leads to a part in the file;
+- Visio is told to rebuild the drawing when it opens (the fix for error 271);
+- every page is there, named once and sized, and the file has as many pages as the app drew;
+- every page has shapes, each with its own ID;
+- device shapes use masters with numeric IDs that are in the file and linked from their page (empty shapes in 5.54);
+- cables are glued to shapes on the same page.
+
+A failed check names the part at fault. Below the checks are six things to look at in Visio itself, which no file check
+can see: the file opens without a repair or error message, the page tabs (named), front panels instead of empty boxes,
+cables staying attached when a device is dragged, labels readable at 100%, and print preview. Tick them as you go; the
+ticks are kept for the open site until the app is closed. **Download Visio file** saves the file that was checked.
+
 ## Limits
 
 - The pages cannot be edited inside Config Inspector; use **Edit in NetworkDiagramStudio** for that.

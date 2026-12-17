@@ -1004,7 +1004,7 @@
   function ndsSvg(g){return String(g.svg||'').replace(/<svg\b([^>]*)>/,function(m,a){var vb=/viewBox="([^"]+)"/.exec(a),box=vb?vb[1].split(/[\s,]+/).map(Number):[0,0,g.width||1200,g.height||800],z=state.ndsZoom||1;a=a.replace(/\s(?:width|height)="[^"]*"/g,'');return '<svg'+a+' class="nds-svg" data-w="'+box[2]+'" data-h="'+box[3]+'" width="'+Math.round(box[2]*z)+'" height="'+Math.round(box[3]*z)+'">';});}
   function ndsPage(){ndsRefresh();
     var head='<section class="panel nds-panel"><div class="panel-head"><h2 class="panel-title">Pages'+(nds.counts?' <span class="panel-count">'+nds.counts.shown+' of '+nds.counts.devices+' devices · '+nds.counts.links+' links'+(nds.pages?' · '+nds.pages.length+' pages':'')+'</span>':'')+'</h2><div class="site-map-tools"><label class="check-row inline"><input type="checkbox" id="nds-aps"'+(nds.aps?' checked':'')+'><span>Access points</span></label><label class="check-row inline"><input type="checkbox" id="nds-others"'+((nds.others==null?nds.othersShown:nds.others)?' checked':'')+'><span>Every other device</span></label>'+
-      '<button class="button small" data-nds-save="visio"'+(nds.pages?'':' disabled')+'>'+icon('download')+'Visio</button><button class="button small" data-nds-save="svg"'+(nds.pages?'':' disabled')+'>This page (SVG)</button><button class="button small" data-nds-save="print"'+(nds.pages?'':' disabled')+'>Printable pages</button><button class="button small" data-nds-save="project"'+(nds.pages?'':' disabled')+' title="Open this file in NetworkDiagramStudio to move devices and cables">Edit in NetworkDiagramStudio</button></div></div>';
+      '<button class="button small" data-nds-save="visio"'+(nds.pages?'':' disabled')+'>'+icon('download')+'Visio</button><button class="button small" data-nds-save="checklist"'+(nds.pages?'':' disabled')+' title="Check the Visio file, then what to look at in Visio">'+icon('check')+'Visio checklist</button><button class="button small" data-nds-save="svg"'+(nds.pages?'':' disabled')+'>This page (SVG)</button><button class="button small" data-nds-save="print"'+(nds.pages?'':' disabled')+'>Printable pages</button><button class="button small" data-nds-save="project"'+(nds.pages?'':' disabled')+' title="Open this file in NetworkDiagramStudio to move devices and cables">Edit in NetworkDiagramStudio</button></div></div>';
     if(nds.busy)return head+'<div class="nds-status"><span class="spinner"></span>Drawing the network pages… Large sites can take a little while; you can keep using the app.</div></section>';
     if(nds.error||!nds.pages)return head+'<div class="nds-status">'+h(nds.error||'Nothing to draw yet.')+'</div></section>';
     var g=nds.pages[nds.page]||nds.pages[0],tabs=nds.pages.map(function(x,i){return '<button class="nds-tab'+(i===nds.page?' active':'')+'" data-nds-page="'+i+'" role="tab" aria-selected="'+(i===nds.page)+'">'+h(x.name)+'</button>';}).join('');
@@ -1012,8 +1012,37 @@
     var notes=nds.notes&&nds.notes.length?'<details class="nds-notes"><summary>'+nds.notes.length+' import note'+(nds.notes.length>1?'s':'')+'</summary><ul>'+nds.notes.map(function(n){return '<li>'+h(n)+'</li>';}).join('')+'</ul></details>':'';
     return head+'<div class="nds-tabs" role="tablist" aria-label="Pages">'+tabs+'</div>'+note+'<div class="site-map-viewport nds-viewport"><div class="site-map-zoom" role="group" aria-label="Zoom"><button class="icon-button" data-sitemap-zoom="out" aria-label="Zoom out" title="Zoom out">−</button><span class="zoom-level" aria-live="polite">'+Math.round((state.ndsZoom||1)*100)+'%</span><button class="icon-button" data-sitemap-zoom="in" aria-label="Zoom in" title="Zoom in">+</button><button class="button small" data-sitemap-zoom="fit" title="Fit the whole page">Fit</button><button class="button small" data-sitemap-zoom="reset" title="Actual size">100%</button></div><div class="site-map-scroll nds-scroll" title="Scroll to zoom, drag to move">'+ndsSvg(g)+'</div></div>'+notes+'</section>';}
   function ndsSave(kind){if(!nds.pages)return;var base=String(siteTitle()).replace(/[^\w.-]+/g,'-').replace(/^-+|-+$/g,'')||'network';
+    if(kind==='checklist'){showVisioChecklist(base);return;}
     if(kind==='svg'){var g=nds.pages[nds.page];download(g.svg,base+'-'+String(g.name).replace(/[^\w.-]+/g,'-')+'.svg','image/svg+xml');return;}
     ndsCall({cmd:kind}).then(function(r){if(kind==='visio')download(r,base+'.vsdx','application/vnd.ms-visio.drawing');else if(kind==='print')download(r,base+'-pages.html','text/html;charset=utf-8');else download(r,base+'.nds.json','application/json');},function(e){toast('That file could not be made: '+(e&&e.message||e));});}
+  // Visio checklist (owner roadmap): makes the Visio file, checks it (webview/visio_check.js), and lists what to look at
+  // once it is open in Visio. The ticks are kept for the open site until the app is closed.
+  function visioChecklistHtml(base,v){
+    var head=modalHeader('Visio checklist','Checks the Visio file before you open it, then what to look at in Visio.');
+    if(!v||v.busy)return head+'<div class="modal-body visio-check"><div class="nds-status"><span class="spinner"></span>Making and checking the Visio file…</div></div><div class="modal-foot"><button class="button" data-action="close-modal">Close</button></div>';
+    if(v.error)return head+'<div class="modal-body visio-check"><div class="error-box">'+h(v.error)+'</div></div><div class="modal-foot"><button class="button" data-action="close-modal">Close</button></div>';
+    var r=v.result,bad=r.checks.filter(function(c){return !c.ok;}).length,ticks=state.visioTicks&&state.visioTicks.key===nds.key?state.visioTicks.done:{};
+    var rows=r.checks.map(function(c){return '<li class="visio-row '+(c.ok?'ok':'bad')+'">'+icon(c.ok?'check':'alert')+'<span><strong>'+h(c.label)+'</strong>'+(c.detail?'<small>'+h(c.detail)+'</small>':'')+'</span></li>';}).join('');
+    var steps=window.SWVisioCheck.visioSteps(r.pages).map(function(st){return '<li><label class="visio-step"><input type="checkbox" data-visio-step="'+h(st.id)+'"'+(ticks[st.id]?' checked':'')+'><span><strong>'+h(st.label)+'</strong>'+(st.hint?'<small>'+h(st.hint)+'</small>':'')+'</span></label></li>';}).join('');
+    var done=Object.keys(ticks).filter(function(k){return ticks[k];}).length;
+    return head+'<div class="modal-body visio-check" data-visio-check>'+
+      '<h3 class="report-option-title">File checks <span class="chip '+(bad?'red':'green')+'">'+(bad?bad+' problem'+(bad>1?'s':''):'All '+r.checks.length+' passed')+'</span></h3>'+
+      '<ul class="visio-rows">'+rows+'</ul>'+
+      (bad?'<p class="support-note">Visio may refuse this file or show parts of it empty. Download it anyway to look, and send the file with this list when you report it.</p>':'')+
+      '<h3 class="report-option-title">In Visio <span class="chip" data-visio-done>'+done+' of 6 checked</span></h3>'+
+      '<p class="support-note visio-lead">Download the file, open it in Microsoft Visio and tick each step as you check it.</p><ul class="visio-steps">'+steps+'</ul></div>'+
+      '<div class="modal-foot"><button class="button" data-action="close-modal">Close</button><button class="button primary" data-action="visio-check-download">'+icon('download')+'Download Visio file</button></div>';
+  }
+  function showVisioChecklist(base){
+    var V=window.SWVisioCheck;if(!V||!nds.pages)return;var key=nds.key;state.visioCheck={busy:true,base:base,key:key};openModal(visioChecklistHtml(base,state.visioCheck));el.modal.classList.add('visio-modal');
+    ndsCall({cmd:'visio'}).then(function(blob){return V.check(blob,{pages:nds.pages.map(function(g){return g.name;})}).then(function(result){return {blob:blob,result:result};});}).then(function(x){
+      if(!state.visioCheck||state.visioCheck.key!==key)return;state.visioCheck={base:base,key:key,blob:x.blob,result:x.result};
+      if(el.modal.open&&el.modal.classList.contains('visio-modal')){el.modal.innerHTML=visioChecklistHtml(base,state.visioCheck);}},
+      function(e){if(!state.visioCheck||state.visioCheck.key!==key)return;state.visioCheck={base:base,key:key,error:'The Visio file could not be made: '+(e&&e.message||e)};if(el.modal.open&&el.modal.classList.contains('visio-modal'))el.modal.innerHTML=visioChecklistHtml(base,state.visioCheck);});
+  }
+  function visioCheckDownload(){var v=state.visioCheck;if(!v||!v.blob)return;download(v.blob,v.base+'.vsdx','application/vnd.ms-visio.drawing');}
+  function visioStepTick(input){if(!state.visioTicks||state.visioTicks.key!==nds.key)state.visioTicks={key:nds.key,done:{}};state.visioTicks.done[input.getAttribute('data-visio-step')]=input.checked;
+    var done=Object.keys(state.visioTicks.done).filter(function(k){return state.visioTicks.done[k];}).length,label=el.modal.querySelector('[data-visio-done]');if(label)label.textContent=done+' of 6 checked';}
   function siteMapAvailable(){return evidenceSets.some(function(s){return s.ev.links.length;})||workspace.length>0||siteEdits().devices.length>0;}
   function siteEditKey(){return siteTitle();}
   function siteEdits(){if(!state.siteEditsAll){try{state.siteEditsAll=JSON.parse(localStorage.getItem('config-inspector-site-edits')||'{}');}catch(e){state.siteEditsAll={};}}var e=state.siteEditsAll[siteEditKey()]||{};return {devices:e.devices||[],links:e.links||[],removed:e.removed||[]};}
@@ -2495,7 +2524,7 @@
   }
   function openModal(html){
     if(el.modal.open)el.modal.close();
-    el.modal.classList.remove('wide-modal');el.modal.innerHTML=html;el.modal.showModal();
+    el.modal.classList.remove('wide-modal','visio-modal');el.modal.innerHTML=html;el.modal.showModal();
   }
   function modalHeader(title,subtitle){
     return '<div class="modal-head"><div><h2 id="modal-title">'+h(title)+'</h2>'+(subtitle?'<p>'+h(subtitle)+'</p>':'')+'</div><button class="icon-button" data-action="close-modal" aria-label="Close dialog">'+icon('close')+'</button></div>';
@@ -3272,6 +3301,7 @@
     else if(action==='clear')clearWorkspace();
     else if(action==='workspace-save')showSaveWorkspace();
     else if(action==='workspace-save-confirm')saveWorkspaceFile();
+    else if(action==='visio-check-download')visioCheckDownload();
     else if(action==='menu')el.sidebar.classList.toggle('open');
     else if(action==='clear-matrix'){state.ruleFrom='';state.ruleTo='';state.page=1;renderContent();}
     else if(action==='swap-rule-zones'){var from=state.ruleFrom;state.ruleFrom=state.ruleTo;state.ruleTo=from;state.page=1;renderContent();}
@@ -3404,6 +3434,7 @@ function configTree(it){
   document.addEventListener('keydown',function(event){if(event.key==='Enter'&&event.target.closest&&event.target.closest('[data-trouble-form]')){event.preventDefault();troubleRun();}});
   document.addEventListener('keydown',function(event){if(event.key==='Enter'&&event.target.closest&&event.target.closest('[data-plan-form]')){event.preventDefault();planRun();}});
   document.addEventListener('keydown',function(event){var form=event.key==='Enter'&&event.target.closest&&event.target.closest('[data-rules-form]');if(form){event.preventDefault();ownRuleAdd(form.getAttribute('data-rules-form'));}});
+  document.addEventListener('change',function(event){if(event.target.matches&&event.target.matches('[data-visio-step]'))visioStepTick(event.target);});
   document.addEventListener('change',function(event){if(event.target.id==='rules-import-file'&&event.target.files&&event.target.files[0])ownRulesImport(event.target.files[0]);});
   document.addEventListener('keydown',function(event){if(event.key!=='Escape'||state.view!=='sitemap'||!state.siteMapFull||el.modal&&el.modal.open)return;var pop=el.content.querySelector('.site-map-export[open]');if(pop){pop.open=false;event.preventDefault();return;}state.siteMapFull=false;renderContent();event.preventDefault();});
   function siteCardAt(card,view,x,y){var r=view.getBoundingClientRect(),w=card.offsetWidth,hh=card.offsetHeight,left=x-r.left+16,top=y-r.top+16;if(left+w>r.width-8)left=Math.max(8,x-r.left-w-16);if(top+hh>r.height-8)top=Math.max(8,y-r.top-hh-16);card.style.left=left+'px';card.style.top=top+'px';}

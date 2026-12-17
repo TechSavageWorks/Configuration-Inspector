@@ -50,6 +50,7 @@ Configuration Inspector is for network engineers who need to understand, review 
 - **Site overview:** open several configurations and compare their NTP, DNS, syslog, SNMP, local users and spanning-tree settings, VLAN names, shared subnets and duplicate IP addresses on one page, and check both ends of each link for mismatched native VLANs, trunk VLANs and link aggregation.
 - **Add live network data:** open Auvik site or device reports (.xlsx or .csv) and show command output (routes, interface status, LLDP / CDP neighbors, MAC and ARP tables). The app draws a **site map** of firewalls and switches with the ports that connect them (device icons, link types, VLANs on each end of a link, attached-device counts, map views, export), and adds link state, neighbors and the devices seen on each port to the matching configuration.
 - **Network diagram:** network, site map, port map, wireless and VLAN pages drawn from the open files by the same engine as NetworkDiagramStudio, downloaded as an editable Visio file, SVG or printable pages.
+- **Visio checklist:** checks the Visio file before you open it (every part present, well-formed XML, links between parts, masters, page names and sizes, shape IDs, cables glued to shapes) and lists the six things to look at once it is open in Visio, with tick boxes.
 
 ### Troubleshoot
 
@@ -98,6 +99,13 @@ Imported configurations are analyzed **locally**. Optional device-specification 
 <summary>Port map sheet of the Network diagram</summary>
 
 <img src="docs/images/network-diagram-pages.png" alt="Port map sheet of the core switch with its front panel, VLAN key and port inventory table">
+
+</details>
+
+<details>
+<summary>Visio checklist</summary>
+
+<img src="docs/images/visio-checklist.png" alt="Visio checklist window: ten file checks passed, then six steps to check in Visio">
 
 </details>
 
@@ -510,6 +518,7 @@ comparison tools, not an editor, merge tool or full Notepad++ plugin replacement
 
 - **Access points** draws the access points cabled to the drawn devices. **Every other device** draws every device the monitoring exports list; it starts ticked when fewer than two configurations are open.
 - **Visio** downloads every page as one editable Visio file, **This page (SVG)** the page shown, and **Printable pages** one HTML file to print or save as PDF.
+- **Visio checklist** makes the Visio file and checks it before you open it: every part Visio needs, well-formed XML, content types, links between parts, the settings that make Visio rebuild the drawing, page names and sizes, shape IDs, the device masters and the cables glued to shapes. Below the checks are six steps to look at in Visio (it opens without an error, every page tab, front panels, cables stay attached, readable labels, print preview), with tick boxes; **Download Visio file** saves the file that was checked.
 - **Edit in NetworkDiagramStudio** downloads a project file to move devices and cables by hand there; pages cannot be edited inside Config Inspector.
 
 More detail is in [docs/network-diagram.md](docs/network-diagram.md).
@@ -571,6 +580,7 @@ The **Dark** / **Light** button at the top of the window switches between the da
 - **"GitHub has temporarily limited update requests":** Several copies on the same network share GitHub's request allowance. Automatic checks pause for the delay GitHub reports and then resume; **Help → Check for updates** can be retried later.
 - **The updated version does not start:** The previous executable is restored automatically if the new one does not finish opening within 90 seconds. For manual recovery, see [Installation and recovery](docs/UPDATING.md#installation-and-recovery).
 - **Supplementary data does not appear on a configuration:** The hostname in the export or prompt must match the configuration's hostname (the domain is ignored), or one of its interface addresses must match. Otherwise choose the configuration under **Applies to** on the **Supplementary data** page.
+- **Visio shows an error or empty shapes when opening the diagram:** open **Network diagram > Visio checklist**. A failed file check names the part at fault; send the Visio file with that list when you report it.
 - **The Network diagram leaves out a configuration:** a configuration restored from an earlier session without its original text can't be drawn; open the file again. Links added under **Site map > Edit links** are not on the diagram pages yet.
 - **Hardware details are missing or out of date:** Specification downloads use exact model matches and can be disabled in **Device information**; cached definitions work offline. Refresh them there, or see [device specifications](webview/DEVICE_SPECIFICATIONS.txt).
 
