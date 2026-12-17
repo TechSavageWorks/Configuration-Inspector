@@ -34,7 +34,7 @@ Configuration Inspector is for network engineers who need to understand, review 
   </tr>
   <tr>
     <td valign="top"><h3>⚖️ Compare</h3>Compare snapshots object by object or line by line, then copy a plain-language change summary.</td>
-    <td valign="top"><h3>📋 Review and report</h3>Configuration review findings, exports with redaction and a printable client report.</td>
+    <td valign="top"><h3>📋 Review and report</h3>Configuration review findings, exports with redaction, a printable client report and an Excel workbook.</td>
     <td valign="top"><h3>🔒 Local and safe</h3>Configurations are analyzed on your computer, sensitive values are masked, and updates are signed and verified.</td>
   </tr>
 </table>
@@ -55,6 +55,8 @@ Configuration Inspector is for network engineers who need to understand, review 
 - **Compare snapshots:** inspect matched objects and their properties side by side, or compare configuration text/files with aligned lines and synchronized scrolling. Copy a plain-language **change summary** for a ticket or change record.
 - **Review findings and export:** inspect configuration review results, including unused objects, undefined or unused VLANs, access ports in VLAN 1 and trunks that carry every VLAN, and create reports for further analysis.
 - **Client report:** a printable report that summarizes every open configuration: devices, port usage, VLANs, IP addresses and findings.
+- **Client workbook (Excel):** the same report as an .xlsx workbook, with a summary sheet and one sheet each for ports, logical interfaces, VLANs, IP addresses and findings, with frozen, filterable headings.
+- **Report options:** choose the title, who it is prepared for, which devices and sections to include, all ports or only those in use, and which finding levels to show. Both the report and the workbook follow them.
 
 Imported configurations are analyzed **locally**. Optional device-specification downloads request public hardware definitions without sending configuration contents.
 
@@ -174,6 +176,13 @@ Imported configurations are analyzed **locally**. Optional device-specification 
 
 </details>
 
+<details>
+<summary>Report options for the client report and Excel workbook</summary>
+
+<img src="docs/images/report-options.png" alt="Report options dialog with title, devices, sections, port and finding choices">
+
+</details>
+
 </details>
 
 ## Download
@@ -223,7 +232,7 @@ Prefer a browser-based edition? The same release includes **`Config_Inspector.ht
 - **Search:** the top search box, **/** or **Ctrl/Cmd+K** searches the active configuration.
 - **Site:** **Add files** to open more configurations or monitoring data, then **Site overview** and **Site map**.
 - **Compare:** **Compare configs** in the sidebar, then **Config objects**, **Config text / files** or **Migration validation**.
-- **Report:** **Convert & export → Client report**, then **Print or save as PDF**.
+- **Report:** **Convert & export → Client report**, then **Print or save as PDF**; **Client workbook → Download XLSX** gives the same content in Excel. **Report options** chooses the title, devices, sections, ports and finding levels for both.
 - **Recent files:** reopen a recent configuration from the start screen.
 
 | Keys | What they do |
@@ -240,7 +249,7 @@ The **Overview** opens with a **Device summary**: hostname, vendor and OS, model
 
 Interfaces at a glance shows all interfaces by default, including unused ports and logical interfaces. Use **Hide unused** within a group to condense it, and **Show unused** to restore the full view. Loading a configuration starts with all interfaces visible.
 
-Reopen a recent configuration from **Recent files** on the start screen (desktop app, Microsoft Edge and Google Chrome). In **Convert & export**, **Client report** creates one printable HTML document for every open configuration; open it and choose **Print or save as PDF**. The sidebar groups pages into **Workspace** (overview, device information, review, site overview and comparison), the configuration areas found in the export, and **Source & export**. Click a section heading to collapse it; the choice is remembered, and the section holding the current page always stays open. Hover over an item for a short description.
+Reopen a recent configuration from **Recent files** on the start screen (desktop app, Microsoft Edge and Google Chrome). In **Convert & export**, **Client report** creates one printable HTML document for every open configuration; open it and choose **Print or save as PDF**. **Client workbook** saves the same content as an Excel workbook, and **Report options** chooses what both include. The sidebar groups pages into **Workspace** (overview, device information, review, site overview and comparison), the configuration areas found in the export, and **Source & export**. Click a section heading to collapse it; the choice is remembered, and the section holding the current page always stays open. Hover over an item for a short description.
 
 In the **Interface map**, every group (port types, VLAN interfaces, zones, connected devices) and every interface with subinterfaces starts collapsed, so the map opens as a short overview. Click a group heading to expand or collapse it, or use **Expand all** and **Collapse all**, in both the detailed and compact maps. Searching or filtering by zone opens the groups that contain matches.
 
