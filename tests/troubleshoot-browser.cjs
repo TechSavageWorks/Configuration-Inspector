@@ -45,6 +45,16 @@ const live='EXAMPLE-CORE#show ip arp\nProtocol  Address          Age (min)  Hard
   await page.waitForFunction(()=>/shut down/.test(document.querySelector('.trouble-notes')?.textContent||''));ok(true,'shut-down gateway interface is noted');
   await page.locator('#trouble-address').fill('10.0.10');await page.locator('#trouble-address').press('Enter');
   await page.waitForFunction(()=>/Enter an IPv4 address/.test(document.querySelector('.trouble-panel').textContent));ok(true,'invalid address message');
+  // The SonicWall example keeps its routes as route policies that name address objects.
+  const page2=await browser.newPage({viewport:{width:1440,height:900}});page2.on('pageerror',e=>errors.push(e.message));
+  await page2.goto('file://'+path.resolve('webview/index.html'));await page2.locator('[data-action="demo"]').first().click();
+  await page2.locator('[data-view="trouble"]').first().waitFor();await page2.locator('[data-view="trouble"]').first().click();
+  await page2.locator('#trouble-source').fill('10.20.10.50');await page2.locator('#trouble-destination').fill('10.10.5.5');await page2.locator('#trouble-destination').press('Enter');
+  await page2.locator('[data-trouble-trace="leaves"]').waitFor();
+  ok(/Route to 10\.10\.0\.0\/16 via 10\.20\.10\.254 \(HQ route to HQ Network\)/.test(await page2.locator('.trouble-hop').first().innerText()),'route policy to a named address object: '+await page2.locator('.trouble-hop').first().innerText());
+  await page2.locator('#trouble-address').fill('10.20.10.10');await page2.locator('#trouble-address').press('Enter');
+  const demo=await page2.locator('.trouble-panel').first().innerText();
+  ok(/Default route via 203\.0\.113\.9|Connected 10\.20\.10\.0\/24 on X0/.test(demo)&&/DC01/.test(demo)&&/Domain Controllers/.test(demo),'demo lookup: connected subnet, host object and its group');
   ok(errors.length===0,errors.join('\n'));
   console.log(checks+' troubleshoot browser checks passed');
  }finally{await browser.close();}

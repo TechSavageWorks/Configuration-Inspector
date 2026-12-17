@@ -54,7 +54,7 @@ Configuration Inspector is for network engineers who need to understand, review 
 ### Troubleshoot
 
 - **Find an address:** enter an IPv4 address to see which interface it is configured on, which connected subnets and VLANs contain it (with their gateway address), the route each open device would use to reach it, the firewall address objects that include it, and, from imported ARP and MAC tables, its MAC address and the switch port it was seen on.
-- **Trace a path:** enter a source and a destination to follow the traffic hop by hop through the open configurations: the source's gateway, each device's connected subnet or route (longest match, VRF aware), and where it ends: delivered, dropped for lack of a route, handed to a next hop outside the open devices, or caught in a routing loop. Shut-down interfaces, matching policy routes and an unclear gateway are pointed out. Firewall rules and NAT are not checked.
+- **Trace a path:** enter a source and a destination to follow the traffic hop by hop through the open configurations: the source's gateway, each device's connected subnet or route (longest match, VRF aware; routes and route policies that name address objects or groups are resolved), and where it ends: delivered, dropped for lack of a route, handed to a next hop outside the open devices, or caught in a routing loop. Shut-down interfaces, matching policy routes and an unclear gateway are pointed out. Firewall rules and NAT are not checked.
 
 ### Compare and report
 

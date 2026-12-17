@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <!-- Content-Security-Policy (5.79.0): text from imported configurations can never load or send
+  <!-- Content-Security-Policy (5.80.0): text from imported configurations can never load or send
        anything outside the app. Only the NetBox device-type catalog may be fetched. See docs/agents. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com/repos/netbox-community/devicetype-library/; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1015,7 +1015,7 @@ body{font-size:14px}.brand-mark{background:linear-gradient(145deg,#287dc6,#15578
       <div id="page-heading"></div>
       <div id="workspace-tabs"></div><div id="workspace-notice"></div>
       <div id="content"></div>
-      <footer class="page-footer"><span id="version-label">Config Inspector 5.79.0</span></footer>
+      <footer class="page-footer"><span id="version-label">Config Inspector 5.80.0</span></footer>
     </main>
   </div>
   <input type="file" id="import-file" multiple accept=".exp,.txt,.json,.conf,.cfg,.xml,.tar,.set,.log,.backup,.rsc,.xlsx,.csv,.vssx,.vstx,.vsdx,.vss" hidden>
@@ -6635,7 +6635,21 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
  function prefixText(p){return ipText(p.n)+'/'+p.bits;}
  function contains(p,n){return p&&((n&maskOf(p.bits))>>>0)===p.n;}
  // Address objects: hosts, networks and ranges. Groups are matched through their members.
- function objectMatch(o,n){
+ function index(objects){var m=new Map();(objects||[]).forEach(function(o){var k=text(o.name).toLowerCase();if(k&&!m.has(k))m.set(k,o);});return m;}
+ function members(o){return text(o.members).split(/\s*,\s*/).filter(Boolean);}
+ function isGroup(o){return /group/i.test(text(o.kind))||!!text(o.members)&&!text(o.network);}
+ // Prefixes an address object stands for: its network, or every member of a group. Ranges are left out.
+ function objectPrefixes(o,idx,depth){
+  depth=depth||0;if(!o||depth>8)return [];
+  if(isGroup(o))return members(o).reduce(function(out,name){return out.concat(objectPrefixes(idx.get(name.toLowerCase()),idx,depth+1));},[]);
+  if(/range/i.test(text(o.kind)))return [];
+  var p=prefix(o.network)||prefix(o.value,o.secondary);return p?[p]:[];
+ }
+ // A route or policy destination: a prefix, or the name of an address object or group.
+ function resolve(value,mask,idx){var p=prefix(value,mask);if(p)return [p];var o=idx&&idx.get(text(value).toLowerCase());return o?objectPrefixes(o,idx):[];}
+ function objectMatch(o,n,idx,depth){
+  depth=depth||0;if(!o||depth>8)return false;
+  if(isGroup(o))return members(o).some(function(name){return objectMatch(idx&&idx.get(name.toLowerCase()),n,idx,depth+1);});
   var kind=text(o.kind).toLowerCase(),v=text(o.value),s=text(o.secondary);
   if(/range/.test(kind)){var a=ip(v),b=ip(s);return a!==null&&b!==null&&n>=Math.min(a,b)&&n<=Math.max(a,b);}
   var p=prefix(o.network)||prefix(v,s);if(p&&p.bits===0&&!/any|all/i.test(text(o.name)))return false;
@@ -6646,8 +6660,10 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
    var addrs=(x.addresses||[]).map(function(a){var n=ip(a.ip),p=prefix(a.network)||(n!==null?prefix(a.ip,a.mask||'32'):null);return n===null||!p?null:{ip:n,net:p,text:a.ip};}).filter(Boolean);
    return {name:text(x.name),vlan:text(x.vlan),vrf:text(x.vrf),disabled:!!x.disabled,description:text(x.description),addresses:addrs};
   });
-  var routes=(d.routes||[]).map(function(r){var p=prefix(r.destination,r.mask);if(!p)return null;var gw=ip(r.gateway);return {dest:p,gateway:gw,gatewayText:gw===null?'':text(r.gateway),interface:text(r.interface),vrf:text(r.vrf),distance:Number(r.distance)>=0&&text(r.distance)!==''?Number(r.distance):1,name:text(r.name),disabled:!!r.disabled,source:text(r.source)||'configuration'};}).filter(Boolean);
-  return {index:i,name:text(d.name)||'Device '+(i+1),interfaces:interfaces,routes:routes,policyRoutes:d.policyRoutes||[],objects:d.objects||[]};
+  var idx=index(d.objects),routes=[];
+  (d.routes||[]).forEach(function(r){var named=!prefix(r.destination,r.mask),gw=ip(r.gateway);resolve(r.destination,r.mask,idx).forEach(function(p){routes.push({dest:p,gateway:gw,gatewayText:gw===null?'':text(r.gateway),interface:text(r.interface),vrf:text(r.vrf),distance:Number(r.distance)>=0&&text(r.distance)!==''?Number(r.distance):1,name:text(r.name)+(named&&text(r.name)!==text(r.destination)?' to '+text(r.destination):''),disabled:!!r.disabled});});});
+  var policyRoutes=(d.policyRoutes||[]).map(function(p){var any=function(v){return !text(v)||/^(any|all)$/i.test(text(v));};return {name:text(p.name),gateway:text(p.gateway),interface:text(p.interface),source:any(p.source)?null:resolve(p.source,'',idx),destination:any(p.destination)?null:resolve(p.destination,'',idx)};});
+  return {index:i,name:text(d.name)||'Device '+(i+1),interfaces:interfaces,routes:routes,policyRoutes:policyRoutes,objects:d.objects||[],idx:idx};
  }
  // Best route on one device: connected subnets and configured routes, longest prefix first,
  // then connected before static, then the lowest administrative distance.
@@ -6676,7 +6692,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     else if(contains(a.net,n)&&a.net.bits<32)subnets.push({device:d.name,interface:x.name,vlan:x.vlan,network:prefixText(a.net),gateway:a.text,vrf:x.vrf,disabled:x.disabled,boundary:a.net.bits<31&&(n===a.net.n||n===(a.net.n|(~maskOf(a.net.bits)>>>0))>>>0)});
    });});
    var b=bestRoute(d,n,'');routes.push({device:d.name,kind:b?b.kind:'none',route:b?describeRoute(b):'No route: traffic to this address is dropped',prefix:b?prefixText(b.dest):''});
-   d.objects.forEach(function(o){if(objectMatch(o,n))objects.push({device:d.name,name:text(o.name),kind:text(o.kind),value:[text(o.value),text(o.secondary)].filter(Boolean).join(' ')});});
+   d.objects.forEach(function(o){if(objectMatch(o,n,d.idx))objects.push({device:d.name,name:text(o.name),kind:text(o.kind),value:[text(o.value),text(o.secondary)].filter(Boolean).join(' ')});});
   });
   var arp=(live.arp||[]).filter(function(a){return ip(a.ip)===n;}).map(function(a){return {device:text(a.device),mac:text(a.mac),interface:text(a.iface)};});
   var macs=new Set(arp.map(function(a){return a.mac.toLowerCase();}).filter(Boolean));
@@ -6711,7 +6727,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
    var self=owners([dev],t);
    if(self.length){hops.push({device:dev.name,via:via,decision:'Destination is this device ('+self[0].interface.name+')',kind:'local'});status='reached';outcome=ipText(t)+' is an address of '+dev.name+'.';break;}
    var b=bestRoute(dev,t,vrf);
-   (dev.policyRoutes||[]).forEach(function(p){var src=prefix(p.source),dst=prefix(p.destination);if((!src||contains(src,s))&&(!dst||contains(dst,t))&&(src||dst))notes.push('Policy route "'+text(p.name)+'" on '+dev.name+' may send this traffic'+(p.gateway?' to '+text(p.gateway):'')+(p.interface?' out '+text(p.interface):'')+' instead of the routing table.');});
+   (dev.policyRoutes||[]).forEach(function(p){var inList=function(list,n){return !list||list.some(function(x){return contains(x,n);});};if((p.source||p.destination)&&inList(p.source,s)&&inList(p.destination,t))notes.push('Policy route "'+text(p.name)+'" on '+dev.name+' may send this traffic'+(p.gateway?' to '+text(p.gateway):'')+(p.interface?' out '+text(p.interface):'')+' instead of the routing table.');});
    if(!b){hops.push({device:dev.name,via:via,decision:'No route to '+ipText(t)+(vrf?' in VRF '+vrf:''),kind:'drop'});status='dropped';outcome='Dropped on '+dev.name+': no route to '+ipText(t)+(vrf?' in VRF '+vrf:'')+' and no default route.';break;}
    if(b.kind==='connected'){hops.push({device:dev.name,via:via,decision:describeRoute(b)+(b.interface.vlan?' (VLAN '+b.interface.vlan+')':''),kind:'deliver'});if(b.interface.disabled)notes.push(b.interface.name+' on '+dev.name+' is shut down.');status='reached';outcome=ipText(t)+' is on a subnet connected to '+dev.name+' ('+b.interface.name+(b.interface.vlan?', VLAN '+b.interface.vlan:'')+').';
     var owner=owners(devices,t).filter(function(o){return o.device!==dev;})[0];
@@ -6763,7 +6779,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     return {compareText:compareText,compareMode:['records','text','fields'].includes(data.compareMode)?data.compareMode:'records',models:models.slice(0,data.count),model:data.selected<0?null:models[data.selected],comparison:data.comparison<0?null:models[data.comparison],view:typeof data.view==='string'?data.view:'overview',scope:typeof data.scope==='string'?data.scope:'',categoryTabs:data.categoryTabs&&typeof data.categoryTabs==='object'&&!Array.isArray(data.categoryTabs)?data.categoryTabs:{},showUnassigned:!!data.showUnassigned,showEmpty:!!data.showEmpty};
   }
   function create(options){
-    options=options||{};var bridge=options.bridge||root.chrome&&root.chrome.webview,native=!!(bridge&&typeof bridge.postMessage==='function'&&typeof bridge.addEventListener==='function'),state={current:'5.79.0',state:'idle',message:'',automatic:true,busy:false,ready:false,available:false},handlers={},restoring=false,installing=false;
+    options=options||{};var bridge=options.bridge||root.chrome&&root.chrome.webview,native=!!(bridge&&typeof bridge.postMessage==='function'&&typeof bridge.addEventListener==='function'),state={current:'5.80.0',state:'idle',message:'',automatic:true,busy:false,ready:false,available:false},handlers={},restoring=false,installing=false;
     var commands=['update-ui-ready','update-status','update-check','update-download','update-later','update-auto-on','update-auto-off','update-restored','update-restore-failed'];
     function request(command){if(!native)throw new Error('Built-in updates are available in the Windows desktop edition.');if(!commands.includes(command))throw new Error('Unknown update action.');bridge.postMessage(command);}
     if(native)bridge.addEventListener('message',async function(event){
@@ -9448,9 +9464,14 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
       var interfaces=(m.categories.interfaces||[]).filter(function(r){return !r.summary.featureRoot;}).map(function(r){var s=r.summary,list=r.addresses&&r.addresses.length?r.addresses:s.ip?[{ip:s.ip,mask:s.mask,network:s.network}]:[];return {name:r.name,vlan:s.vlan||'',vrf:s.vrf||'',disabled:interfaceIsInactive(r),addresses:list.filter(function(a){return a&&a.ip&&/^\d+\.\d+\.\d+\.\d+$/.test(String(a.ip).trim());})};}).filter(function(x){return x.addresses.length;});
       var routeRecords=(m.categories.routes||[]).filter(function(r){return !r.summary.featureRoot&&r.summary.destination&&r.summary.destination!=='Not specified';});
       function nz(v){return v&&v!=='Not specified'?v:'';}
-      var routes=routeRecords.filter(function(r){return !/policy/i.test(r.family);}).map(function(r){var s=r.summary;return {destination:s.destination,gateway:nz(s.gateway),interface:nz(s.interface),vrf:s.vrf||'',distance:nz(s.administrativeDistance),name:r.name,disabled:/^disabled$/i.test(s.status||'')};});
-      var policyRoutes=routeRecords.filter(function(r){return /policy/i.test(r.family)&&!/^disabled$/i.test(r.summary.status||'');}).map(function(r){var s=r.summary;return {name:r.name,source:nz(s.source),destination:nz(s.destination),gateway:nz(s.gateway),interface:nz(s.interface)};});
-      var objects=(m.categories.addresses||[]).filter(function(r){return !r.summary.featureRoot&&r.summary.value;}).map(function(r){var s=r.summary;return {name:r.name,kind:s.kind,value:s.value,secondary:s.secondary,network:s.network};});
+      // Some firewalls (SonicWall route policies) keep their whole routing table as policies. A policy
+      // that matches any source and no inbound interface or service is an ordinary route.
+      function anySource(s){return !nz(s.source)||/^(?:any|all|0\.0\.0\.0\/0)$/i.test(s.source);}
+      function plain(r){var s=r.summary;return !/policy/i.test(r.family)||anySource(s)&&!nz(s.inbound)&&!nz(s.service);}
+      function iface(v){v=nz(v);return /^\d+$/.test(v)?'':v;}
+      var routes=routeRecords.filter(plain).map(function(r){var s=r.summary;return {destination:s.destination,mask:s.mask||'',gateway:nz(s.gateway),interface:iface(s.interface),vrf:s.vrf||'',distance:nz(s.administrativeDistance),name:r.name,disabled:/^disabled$/i.test(s.status||'')};});
+      var policyRoutes=routeRecords.filter(function(r){return !plain(r)&&!/^disabled$/i.test(r.summary.status||'');}).map(function(r){var s=r.summary;return {name:r.name,source:nz(s.source),destination:nz(s.destination),gateway:nz(s.gateway),interface:iface(s.interface)};});
+      var objects=(m.categories.addresses||[]).filter(function(r){return !r.summary.featureRoot&&(r.summary.value||r.summary.members);}).map(function(r){var s=r.summary;return {name:r.name,kind:s.kind,value:s.value,secondary:s.secondary,network:s.network,members:s.members||''};});
       return {name:m.meta.name||m.meta.filename,interfaces:interfaces,routes:routes,policyRoutes:policyRoutes,objects:objects};
     });});
   }
