@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <!-- Content-Security-Policy (5.77.0): text from imported configurations can never load or send
+  <!-- Content-Security-Policy (5.79.0): text from imported configurations can never load or send
        anything outside the app. Only the NetBox device-type catalog may be fetched. See docs/agents. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com/repos/netbox-community/devicetype-library/; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -789,7 +789,7 @@ table.data th,table.data td{vertical-align:top}
 .stencil-bulk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.stencil-choose{max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stencil-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:4px 0 10px}.stencil-pane>input[type=search]{width:100%;max-width:420px;margin:0 0 8px;font-size:12px}.stencil-actions{margin:8px 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .diagram-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}.diagram-bar-gap{flex:1 1 0;min-width:0}.diagram-bar .diagram-field .select{max-width:190px}.diagram-bar{column-gap:6px}
-.export-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.report-options{display:grid;gap:4px}.report-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.report-fields .report-input{display:block;width:100%;max-width:none;font-size:12px;color:var(--ink);min-height:34px}.report-fields .report-option-title{display:block;margin-top:0}.report-option-title{font-size:12px;font-weight:600;margin:14px 0 8px;color:var(--ink)}.report-segments{display:flex;flex-wrap:wrap;gap:0 28px}.report-chips{display:flex;flex-wrap:wrap;gap:8px}.report-chip{position:relative;display:inline-flex}.report-chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.report-chip span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;color:var(--muted);background:var(--theme-surface-ffffff,white);cursor:pointer;user-select:none}.report-chip span::before{content:'';width:12px;height:12px;border:1.5px solid currentColor;border-radius:4px;box-sizing:border-box}.report-chip input:checked+span{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}.report-chip input:checked+span::before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--theme-surface-ffffff,white)}.report-chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}@media(max-width:640px){.report-fields{grid-template-columns:1fr}}.segmented{display:inline-flex}.segmented .button{border-radius:0;margin-left:-1px}.segmented .button:first-child{border-radius:8px 0 0 8px;margin-left:0}.segmented .button:last-child{border-radius:0 8px 8px 0}
+.trouble-page{display:grid;gap:18px}.trouble-panel{padding-bottom:18px}.trouble-form{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;padding:4px 20px 12px}.trouble-field{display:grid;gap:5px;font-size:11px;font-weight:600;color:var(--ink);min-width:220px;flex:0 1 280px}.trouble-field .select{max-width:none;width:100%;font-size:13px;color:var(--ink);min-height:34px}.trouble-summary{padding:2px 20px 6px}.trouble-sub{font-size:12px;font-weight:600;color:var(--ink);margin:16px 20px 8px}.trouble-panel .site-wrap{margin:0 20px}.trouble-outcome{margin:6px 20px 12px;font-size:13px;color:var(--ink)}.trouble-hops{list-style:none;margin:0 20px;padding:0;display:grid;gap:8px;counter-reset:hop}.trouble-hop{counter-increment:hop;display:grid;grid-template-columns:28px minmax(140px,220px) 1fr;grid-template-areas:'n d v' 'n d r';gap:2px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:9px 12px;font-size:12px;background:var(--theme-surface-ffffff,white)}.trouble-hop::before{content:counter(hop);grid-area:n;font-weight:700;color:var(--accent)}.trouble-hop strong{grid-area:d;overflow-wrap:anywhere}.trouble-hop span{grid-area:v;color:var(--muted)}.trouble-hop .trouble-decision{grid-area:r;color:var(--ink)}.trouble-hop.hop-drop,.trouble-hop.hop-loop{border-left-color:#c2413a}.trouble-hop.hop-deliver,.trouble-hop.hop-local{border-left-color:#2f9e6b}.trouble-notes{list-style:none;margin:12px 20px 0;padding:0;display:grid;gap:6px;font-size:12px;color:var(--ink)}.trouble-notes li{display:flex;gap:8px;align-items:flex-start}.trouble-notes .icon{flex:none;color:#d48a1c;width:15px;height:15px}@media(max-width:740px){.trouble-hop{grid-template-columns:24px 1fr;grid-template-areas:'n d' 'n v' 'n r'}}.export-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.report-options{display:grid;gap:4px}.report-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.report-fields .report-input{display:block;width:100%;max-width:none;font-size:12px;color:var(--ink);min-height:34px}.report-fields .report-option-title{display:block;margin-top:0}.report-option-title{font-size:12px;font-weight:600;margin:14px 0 8px;color:var(--ink)}.report-segments{display:flex;flex-wrap:wrap;gap:0 28px}.report-chips{display:flex;flex-wrap:wrap;gap:8px}.report-chip{position:relative;display:inline-flex}.report-chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.report-chip span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;color:var(--muted);background:var(--theme-surface-ffffff,white);cursor:pointer;user-select:none}.report-chip span::before{content:'';width:12px;height:12px;border:1.5px solid currentColor;border-radius:4px;box-sizing:border-box}.report-chip input:checked+span{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}.report-chip input:checked+span::before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--theme-surface-ffffff,white)}.report-chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}@media(max-width:640px){.report-fields{grid-template-columns:1fr}}.segmented{display:inline-flex}.segmented .button{border-radius:0;margin-left:-1px}.segmented .button:first-child{border-radius:8px 0 0 8px;margin-left:0}.segmented .button:last-child{border-radius:0 8px 8px 0}
 .diagram-pop{position:relative}.diagram-pop>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;user-select:none}.diagram-pop>summary::-webkit-details-marker{display:none}.diagram-pop[open]>summary{border-color:var(--accent);color:var(--accent)}.pop-caret{font-size:10px;opacity:.7}
 .pop-body{position:absolute;top:calc(100% + 6px);left:0;z-index:30;min-width:240px;max-height:min(70vh,560px);overflow:auto;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--theme-surface-ffffff,var(--paper));box-shadow:0 12px 32px #18243a29;display:flex;flex-direction:column;gap:10px;cursor:default}
 .diagram-pop.wide .pop-body{width:min(620px,calc(100vw - 48px))}.diagram-pop.right .pop-body{left:auto;right:0}
@@ -1015,7 +1015,7 @@ body{font-size:14px}.brand-mark{background:linear-gradient(145deg,#287dc6,#15578
       <div id="page-heading"></div>
       <div id="workspace-tabs"></div><div id="workspace-notice"></div>
       <div id="content"></div>
-      <footer class="page-footer"><span id="version-label">Config Inspector 5.78.0</span></footer>
+      <footer class="page-footer"><span id="version-label">Config Inspector 5.79.0</span></footer>
     </main>
   </div>
   <input type="file" id="import-file" multiple accept=".exp,.txt,.json,.conf,.cfg,.xml,.tar,.set,.log,.backup,.rsc,.xlsx,.csv,.vssx,.vstx,.vsdx,.vss" hidden>
@@ -6600,6 +6600,139 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
 });
 
 </script>
+<script id="troubleshoot">
+(function(root,factory){
+ 'use strict';
+ var api=factory();
+ if(typeof module==='object'&&module.exports)module.exports=api;
+ if(root)root.SWTroubleshoot=api;
+})(typeof globalThis!=='undefined'?globalThis:this,function(){
+ 'use strict';
+ // Troubleshooting tools (owner roadmap): answer "where is this address?" and "which way
+ // does traffic from A to B go?" from saved configurations and imported live data.
+ // Works on plain device descriptions built by the caller, so it never reads secrets.
+ // IPv4 only. Firewall rules and NAT are not evaluated; the results say so.
+ function text(v){return v===undefined||v===null?'':String(v).trim();}
+ function ip(s){var m=text(s).match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);if(!m)return null;var n=0;for(var i=1;i<5;i++){var b=Number(m[i]);if(b>255)return null;n=n*256+b;}return n;}
+ function ipText(n){return [n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join('.');}
+ function maskOf(bits){return bits===0?0:(0xffffffff<<(32-bits))>>>0;}
+ function bitsOf(mask){
+  var s=text(mask).replace(/^\//,'');if(/^\d{1,2}$/.test(s)){var b=Number(s);return b<=32?b:null;}
+  var n=ip(s);if(n===null)return null;
+  // Wildcard masks (0.0.0.255) are inverted subnet masks.
+  if(n!==0&&(n&1)===1&&((~n>>>0)&0x80000000))n=(~n)>>>0;
+  var bits=0;while(bits<32&&(n&(0x80000000>>>bits)))bits++;return maskOf(bits)===n?bits:null;
+ }
+ // "192.0.2.0/24", "192.0.2.0 255.255.255.0", "192.0.2.0/255.255.255.0", "192.0.2.7" (host),
+ // "default" or "0.0.0.0/0". Returns {n, bits} with the host bits cleared, or null.
+ function prefix(s,maskText){
+  var t=text(s).toLowerCase();if(!t)return null;
+  if(t==='default'||t==='any'||t==='all'||t==='0/0')return {n:0,bits:0};
+  var m=t.match(/^(\d{1,3}(?:\.\d{1,3}){3})(?:\s*\/\s*(\S+)|\s+(\d{1,3}(?:\.\d{1,3}){3}))?$/);if(!m)return null;
+  var n=ip(m[1]);if(n===null)return null;var mask=m[2]||m[3]||text(maskText),bits=mask?bitsOf(mask):32;if(bits===null)return null;
+  return {n:(n&maskOf(bits))>>>0,bits:bits};
+ }
+ function prefixText(p){return ipText(p.n)+'/'+p.bits;}
+ function contains(p,n){return p&&((n&maskOf(p.bits))>>>0)===p.n;}
+ // Address objects: hosts, networks and ranges. Groups are matched through their members.
+ function objectMatch(o,n){
+  var kind=text(o.kind).toLowerCase(),v=text(o.value),s=text(o.secondary);
+  if(/range/.test(kind)){var a=ip(v),b=ip(s);return a!==null&&b!==null&&n>=Math.min(a,b)&&n<=Math.max(a,b);}
+  var p=prefix(o.network)||prefix(v,s);if(p&&p.bits===0&&!/any|all/i.test(text(o.name)))return false;
+  return !!p&&contains(p,n);
+ }
+ function normalizeDevice(d,i){
+  var interfaces=(d.interfaces||[]).map(function(x){
+   var addrs=(x.addresses||[]).map(function(a){var n=ip(a.ip),p=prefix(a.network)||(n!==null?prefix(a.ip,a.mask||'32'):null);return n===null||!p?null:{ip:n,net:p,text:a.ip};}).filter(Boolean);
+   return {name:text(x.name),vlan:text(x.vlan),vrf:text(x.vrf),disabled:!!x.disabled,description:text(x.description),addresses:addrs};
+  });
+  var routes=(d.routes||[]).map(function(r){var p=prefix(r.destination,r.mask);if(!p)return null;var gw=ip(r.gateway);return {dest:p,gateway:gw,gatewayText:gw===null?'':text(r.gateway),interface:text(r.interface),vrf:text(r.vrf),distance:Number(r.distance)>=0&&text(r.distance)!==''?Number(r.distance):1,name:text(r.name),disabled:!!r.disabled,source:text(r.source)||'configuration'};}).filter(Boolean);
+  return {index:i,name:text(d.name)||'Device '+(i+1),interfaces:interfaces,routes:routes,policyRoutes:d.policyRoutes||[],objects:d.objects||[]};
+ }
+ // Best route on one device: connected subnets and configured routes, longest prefix first,
+ // then connected before static, then the lowest administrative distance.
+ function bestRoute(dev,n,vrf){
+  var best=null;vrf=text(vrf);
+  dev.interfaces.forEach(function(x){if((x.vrf||'')!==vrf)return;x.addresses.forEach(function(a){if(contains(a.net,n)&&(!best||a.net.bits>best.dest.bits||a.net.bits===best.dest.bits&&best.kind!=='connected'))best={kind:'connected',dest:a.net,interface:x,address:a};});});
+  dev.routes.forEach(function(r){if(r.disabled||(r.vrf||'')!==vrf||!contains(r.dest,n))return;if(!best||r.dest.bits>best.dest.bits||r.dest.bits===best.dest.bits&&best.kind!=='connected'&&r.distance<best.route.distance)best={kind:'route',dest:r.dest,route:r};});
+  return best;
+ }
+ function describeRoute(b){
+  if(!b)return '';
+  if(b.kind==='connected')return 'Connected '+prefixText(b.dest)+' on '+b.interface.name;
+  var r=b.route;return (b.dest.bits===0?'Default route':'Route to '+prefixText(b.dest))+(r.gatewayText?' via '+r.gatewayText:'')+(r.interface?' out '+r.interface:'')+(r.name&&!/^Route to /.test(r.name)?' ('+r.name+')':'');
+ }
+ function owners(devices,n){var out=[];devices.forEach(function(d){d.interfaces.forEach(function(x){x.addresses.forEach(function(a){if(a.ip===n)out.push({device:d,interface:x});});});});return out;}
+ // Where an address lives: interfaces it is configured on, subnets that contain it, each
+ // device's route to it, address objects that include it, and ARP / MAC entries from
+ // imported live data. live: {arp:[{device, ip, mac, iface}], mac:[{device, mac, iface, vlan}]}
+ function lookup(address,devices,live){
+  var n=ip(address);if(n===null)return {ok:false,error:'Enter an IPv4 address, for example 10.0.10.25.'};
+  devices=(devices||[]).map(normalizeDevice);live=live||{};
+  var configured=[],subnets=[],routes=[],objects=[];
+  devices.forEach(function(d){
+   d.interfaces.forEach(function(x){x.addresses.forEach(function(a){
+    if(a.ip===n)configured.push({device:d.name,interface:x.name,vlan:x.vlan,network:prefixText(a.net),disabled:x.disabled});
+    else if(contains(a.net,n)&&a.net.bits<32)subnets.push({device:d.name,interface:x.name,vlan:x.vlan,network:prefixText(a.net),gateway:a.text,vrf:x.vrf,disabled:x.disabled,boundary:a.net.bits<31&&(n===a.net.n||n===(a.net.n|(~maskOf(a.net.bits)>>>0))>>>0)});
+   });});
+   var b=bestRoute(d,n,'');routes.push({device:d.name,kind:b?b.kind:'none',route:b?describeRoute(b):'No route: traffic to this address is dropped',prefix:b?prefixText(b.dest):''});
+   d.objects.forEach(function(o){if(objectMatch(o,n))objects.push({device:d.name,name:text(o.name),kind:text(o.kind),value:[text(o.value),text(o.secondary)].filter(Boolean).join(' ')});});
+  });
+  var arp=(live.arp||[]).filter(function(a){return ip(a.ip)===n;}).map(function(a){return {device:text(a.device),mac:text(a.mac),interface:text(a.iface)};});
+  var macs=new Set(arp.map(function(a){return a.mac.toLowerCase();}).filter(Boolean));
+  var ports=(live.mac||[]).filter(function(m){return macs.has(text(m.mac).toLowerCase());}).map(function(m){return {device:text(m.device),mac:text(m.mac),port:text(m.iface),vlan:text(m.vlan)};});
+  return {ok:true,address:ipText(n),configured:configured,subnets:subnets,routes:routes,objects:objects,arp:arp,ports:ports};
+ }
+ // Hop by hop from a source address to a destination through the open devices, using
+ // connected subnets and configured routes. Stops when the destination is on a connected
+ // subnet, when a next hop is not an open device, when there is no route, or on a loop.
+ function trace(source,destination,devices){
+  var s=ip(source),t=ip(destination);
+  if(s===null||t===null)return {ok:false,error:'Enter IPv4 addresses for both the source and the destination.'};
+  devices=(devices||[]).map(normalizeDevice);
+  var hops=[],notes=[],outcome='',status='',seen=new Set();
+  // First hop: the device the source is configured on, else the one with its subnet (its gateway).
+  var start=null,own=owners(devices,s);
+  if(own.length)start={device:own[0].device,vrf:own[0].interface.vrf,via:'Source address is configured on '+own[0].interface.name};
+  else{
+   // Several devices can have an address in the source subnet (a switch's management
+   // interface, say). Assume the one routing the most subnets is the gateway, and say so.
+   var cands=[];devices.forEach(function(d){d.interfaces.forEach(function(x){x.addresses.forEach(function(a){if(contains(a.net,s)&&a.net.bits<32)cands.push({d:d,x:x,a:a,weight:d.interfaces.reduce(function(n,y){return n+y.addresses.length;},0)*4+d.routes.length});});});});
+   cands.sort(function(a,b){return b.weight-a.weight;});
+   if(cands.length){var c=cands[0];start={device:c.d,vrf:c.x.vrf,via:'Source is in '+prefixText(c.a.net)+' on '+c.x.name+(c.x.vlan?' (VLAN '+c.x.vlan+')':'')+'; its gateway is '+c.a.text,ingress:c.x};
+    var others=cands.slice(1).filter(function(o){return o.d!==c.d;}).map(function(o){return o.d.name+' ('+o.a.text+')';});
+    if(others.length)notes.push('The source subnet is also on '+others.join(', ')+'. The trace assumes '+c.d.name+' ('+c.a.text+') is the gateway.');}
+  }
+  if(!start)return {ok:true,source:ipText(s),destination:ipText(t),hops:[],status:'unknown',outcome:'No open configuration has '+ipText(s)+' or a subnet that contains it. Open the configuration of the source\'s gateway.',notes:[]};
+  if(start.ingress&&start.ingress.disabled)notes.push(start.ingress.name+' on '+start.device.name+' is shut down, so the source cannot reach its gateway.');
+  var dev=start.device,vrf=start.vrf||'',via=start.via;
+  for(var step=0;step<16;step++){
+   var key=dev.index+'|'+vrf;if(seen.has(key)){status='loop';outcome='Routing loop: traffic comes back to '+dev.name+'.';hops.push({device:dev.name,via:via,decision:'Already visited',kind:'loop'});break;}seen.add(key);
+   var self=owners([dev],t);
+   if(self.length){hops.push({device:dev.name,via:via,decision:'Destination is this device ('+self[0].interface.name+')',kind:'local'});status='reached';outcome=ipText(t)+' is an address of '+dev.name+'.';break;}
+   var b=bestRoute(dev,t,vrf);
+   (dev.policyRoutes||[]).forEach(function(p){var src=prefix(p.source),dst=prefix(p.destination);if((!src||contains(src,s))&&(!dst||contains(dst,t))&&(src||dst))notes.push('Policy route "'+text(p.name)+'" on '+dev.name+' may send this traffic'+(p.gateway?' to '+text(p.gateway):'')+(p.interface?' out '+text(p.interface):'')+' instead of the routing table.');});
+   if(!b){hops.push({device:dev.name,via:via,decision:'No route to '+ipText(t)+(vrf?' in VRF '+vrf:''),kind:'drop'});status='dropped';outcome='Dropped on '+dev.name+': no route to '+ipText(t)+(vrf?' in VRF '+vrf:'')+' and no default route.';break;}
+   if(b.kind==='connected'){hops.push({device:dev.name,via:via,decision:describeRoute(b)+(b.interface.vlan?' (VLAN '+b.interface.vlan+')':''),kind:'deliver'});if(b.interface.disabled)notes.push(b.interface.name+' on '+dev.name+' is shut down.');status='reached';outcome=ipText(t)+' is on a subnet connected to '+dev.name+' ('+b.interface.name+(b.interface.vlan?', VLAN '+b.interface.vlan:'')+').';
+    var owner=owners(devices,t).filter(function(o){return o.device!==dev;})[0];
+    if(owner){hops.push({device:owner.device.name,via:'From '+dev.name+' to '+owner.interface.name+' ('+ipText(t)+')',decision:'Destination is this device ('+owner.interface.name+')',kind:'local'});outcome=ipText(t)+' is an address of '+owner.device.name+', on a subnet connected to '+dev.name+'.';}
+    break;}
+   var r=b.route;hops.push({device:dev.name,via:via,decision:describeRoute(b),kind:'route'});
+   if(r.gateway===null){status='leaves';outcome='Leaves '+dev.name+(r.interface?' out '+r.interface:'')+'. The next device is not known from the open configurations.';break;}
+   var onLink=dev.interfaces.some(function(x){return (x.vrf||'')===vrf&&x.addresses.some(function(a){return contains(a.net,r.gateway);});});
+   if(!onLink)notes.push('Next hop '+r.gatewayText+' on '+dev.name+' is not on a connected subnet (a recursive route, or a missing interface address).');
+   var next=owners(devices,r.gateway).filter(function(o){return o.device!==dev;})[0];
+   if(!next){status='leaves';outcome='Leaves the open devices: '+dev.name+' sends it to '+r.gatewayText+', which is not an address in any open configuration.';break;}
+   if(next.interface.disabled)notes.push(next.interface.name+' on '+next.device.name+' (next hop '+r.gatewayText+') is shut down.');
+   via='From '+dev.name+' to '+next.interface.name+' ('+r.gatewayText+')';dev=next.device;vrf=next.interface.vrf||'';
+   if(step===15){status='unknown';outcome='Stopped after 16 hops.';}
+  }
+  return {ok:true,source:ipText(s),destination:ipText(t),hops:hops,status:status,outcome:outcome,notes:Array.from(new Set(notes))};
+ }
+ return {lookup:lookup,trace:trace,prefix:prefix,ip:ip,ipText:ipText,bitsOf:bitsOf};
+});
+
+</script>
 <script id="app-updates">
 (function(root,factory){'use strict';root.SWUpdates=factory(root);})(typeof window!=='undefined'?window:globalThis,function(root){
   'use strict';
@@ -6630,7 +6763,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     return {compareText:compareText,compareMode:['records','text','fields'].includes(data.compareMode)?data.compareMode:'records',models:models.slice(0,data.count),model:data.selected<0?null:models[data.selected],comparison:data.comparison<0?null:models[data.comparison],view:typeof data.view==='string'?data.view:'overview',scope:typeof data.scope==='string'?data.scope:'',categoryTabs:data.categoryTabs&&typeof data.categoryTabs==='object'&&!Array.isArray(data.categoryTabs)?data.categoryTabs:{},showUnassigned:!!data.showUnassigned,showEmpty:!!data.showEmpty};
   }
   function create(options){
-    options=options||{};var bridge=options.bridge||root.chrome&&root.chrome.webview,native=!!(bridge&&typeof bridge.postMessage==='function'&&typeof bridge.addEventListener==='function'),state={current:'5.78.0',state:'idle',message:'',automatic:true,busy:false,ready:false,available:false},handlers={},restoring=false,installing=false;
+    options=options||{};var bridge=options.bridge||root.chrome&&root.chrome.webview,native=!!(bridge&&typeof bridge.postMessage==='function'&&typeof bridge.addEventListener==='function'),state={current:'5.79.0',state:'idle',message:'',automatic:true,busy:false,ready:false,available:false},handlers={},restoring=false,installing=false;
     var commands=['update-ui-ready','update-status','update-check','update-download','update-later','update-auto-on','update-auto-off','update-restored','update-restore-failed'];
     function request(command){if(!native)throw new Error('Built-in updates are available in the Windows desktop edition.');if(!commands.includes(command))throw new Error('Unknown update action.');bridge.postMessage(command);}
     if(native)bridge.addEventListener('message',async function(event){
@@ -7181,7 +7314,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     return '<section class="recent-files" aria-label="Recent files"><div class="recent-files-head"><h3>Recent files</h3><button class="quiet-button" data-action="recent-clear">Clear list</button></div><ul>'+recentList.map(function(r){return '<li><button class="recent-file-open" data-action="recent-open" data-recent-id="'+h(r.id)+'" title="Open '+h(r.name)+'">'+icon('file')+'<span class="recent-file-text"><strong>'+h(r.device||r.name)+'</strong><small>'+h([r.device?r.name:'',r.vendor,when(r.openedAt)].filter(Boolean).join(' / '))+'</small></span></button><button class="icon-button recent-file-remove" data-action="recent-remove" data-recent-id="'+h(r.id)+'" aria-label="Remove '+h(r.name)+' from recent files" title="Remove from list">'+icon('close')+'</button></li>';}).join('')+'</ul><p class="recent-files-note">Only file names and locations are remembered. Files are read again from their original folder.</p></section>';
   }
   var state={review:null,findingsQuery:'',findingsSeverity:'all',findingsArea:'all',findingsLimit:40,model:null,comparison:null,ipRecords:[],view:'overview',query:'',globalQuery:'',filter:'all',page:1,pageSize:40,sortKey:'',sortDir:1,
-    hideSensitive:true,redactExport:true,reportOptions:{title:'',preparedFor:'',sections:{},ports:'all',findings:'all'},reportExcluded:new Set(),overviewTab:'topology',activeRecord:null,drawerQuery:'',drawerLimit:200,compareFilter:'all',compareMode:'records',compareCategory:'all',compareText:null,compareLoadersCollapsed:false,compareLeftCleared:false,compareModeState:{},exportFormat:'json',importTarget:'primary',busy:false,
+    hideSensitive:true,redactExport:true,trouble:{address:'',source:'',destination:''},reportOptions:{title:'',preparedFor:'',sections:{},ports:'all',findings:'all'},reportExcluded:new Set(),overviewTab:'topology',activeRecord:null,drawerQuery:'',drawerLimit:200,compareFilter:'all',compareMode:'records',compareCategory:'all',compareText:null,compareLoadersCollapsed:false,compareLeftCleared:false,compareModeState:{},exportFormat:'json',importTarget:'primary',busy:false,
     nativeSection:'',nativeSourceOpen:false,nativeSections:[],rawQuery:'',rawPage:1,rawWrap:true,rawCache:null,
     collapsedInterfaces:new Set(),searchCollapsedInterfaces:new Set(),interfaceNodes:new Map(),ipVersionFilter:'all',ipMode:'configured',
     ruleFrom:'',ruleTo:'',mapQuery:'',mapZone:'',showUnassigned:false,unusedSections:new Set(),hiddenGlanceSections:new Set(),sourceSections:new Set(),overviewCollapsed:new Set(),mapCollapsed:new Set(),mapSearchCollapsed:new Set(),mapOpen:new Set(),drawerHistory:[],technicalOpen:false,sourceOpen:false,scope:'',showEmpty:false,categoryTabs:{addresses:'objects',services:'objects',identities:'users'}};
@@ -7217,7 +7350,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
   var titles={netdiagram:['Network diagram','Network pages drawn from the open configurations and monitoring exports, for Visio, SVG or print.'],sitemap:['Site map','Devices and connections from imported monitoring and neighbor data.'],evidence:['Supplementary data','Monitoring exports and command output matched to your configurations.'],deviceinfo:['Device information','Device identity and configuration details.'],findings:['Configuration review','Evidence, recommended resolutions and documented guidance for this configuration.'],sections:['Configuration sections','Every section retained from the imported configuration.'],overview:['Configuration overview','A clear view of your network device configuration.'],topology:['Interface map','Each interface of this configuration grouped by zone, network and connected device.'],
     matrix:['Zone policy matrix','Inspect configured access rules between zones.'],ips:['Device IP addresses','Addresses assigned to device interfaces, VLAN interfaces and management interfaces.'],
     raw:['All original fields','Every parsed setting, including unfamiliar and repeated keys.'],plaintext:['Raw configuration','View, search, copy, or download the configuration as readable text.'],compare:['Compare configurations','Review item and field changes between two configuration snapshots.'],
-    exports:['Convert & export','Turn the configuration into readable, reusable files.'],site:['Site overview','Every open configuration side by side: common settings, VLANs, shared subnets and duplicate addresses.'],search:['Search results','Find configuration fields across every category.']};
+    exports:['Convert & export','Turn the configuration into readable, reusable files.'],site:['Site overview','Every open configuration side by side: common settings, VLANs, shared subnets and duplicate addresses.'],trouble:['Troubleshoot','Find where an address lives and trace the path between two addresses through the open configurations.'],search:['Search results','Find configuration fields across every category.']};
   var familyNames={gav:'Gateway antivirus',ips:'Intrusion prevention',cfs:'Content filtering',appcontrol:'Application control',capture:'Capture ATP',geoip:'Geo-IP filtering',botnet:'Botnet filtering',dpi:'Deep packet inspection',sslvpn:'SSL VPN',netextender:'NetExtender',ldap:'LDAP',radius:'RADIUS',dns:'DNS',dhcp:'DHCP',snmp:'SNMP'};
   var networkCategories=[{id:'authentication',label:'Authentication',icon:'lock',description:'LDAP, RADIUS, TACACS+, SSO and other authentication settings.'},{id:'deviceusers',label:'Device users',icon:'users',description:'Device login accounts, administrators and operators.'},{id:'dns',label:'DNS',icon:'globe',description:'Configured DNS servers, name resolution and domain settings.'},{id:'dhcp',label:'DHCP & relay',icon:'network',description:'Address pools, reservations, relay destinations and client settings.'}];
   networkCategories.push({id:'acls',label:'Switch ACLs',icon:'shield',description:'Ordered switch access control lists and their interface or VLAN attachments.'},{id:'monitoring',label:'Monitoring & logging',icon:'search',description:'Syslog, SNMP, flow collectors and notification destinations.'},{id:'availability',label:'High availability',icon:'link',description:'Cluster peers, synchronization and gateway redundancy.'},{id:'voice',label:'Voice & VoIP',icon:'network',description:'Voice networks, phone provisioning and SIP/H.323 handling.'});
@@ -7469,7 +7602,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     var visibleCategories=new Set(configurationCategories().map(function(c){return c.id;}));
     function group(label,ids){var items=ids.filter(function(id){return categoryInfo(id)?visibleCategories.has(id):state.showEmpty||hasView(id);}).map(function(id){var c=categoryInfo(id);return c?configurationNavItem(c):id==='topology'?navItem(id,'Interface map','interfacemap'):id==='matrix'?navItem(id,'Policy matrix','grid'):id==='ips'?navItem(id,'Device IP addresses','globe',configuredIPRows().length):'';}).join('');return navSection(label,items);}
     el.sidebar.innerHTML='<div class="brand"><span class="brand-mark"><img class="brand-app-icon" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczppPSJodHRwOi8vbnMuYWRvYmUuY29tL0Fkb2JlSWxsdXN0cmF0b3IvMTAuMC8iIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CiAgPHRpdGxlPkNvbmZpZyBJbnNwZWN0b3IgSWNvbi5zdmc8L3RpdGxlPgogIDxnIGlkPSJMYXllcl8xIj4KICAgIDxnIGk6ZXh0cmFuZW91cz0ic2VsZiI+CiAgICAgIDxnIGlkPSJhcHAtdGlsZSI+CiAgICAgICAgPHBhdGggaWQ9IlJvdW5kZWRfQmFja2dyb3VuZF9UaWxlIiBkYXRhLW5hbWU9IlJvdW5kZWQgQmFja2dyb3VuZCBUaWxlIiBkPSJNMTI0IDE2IEwzODggMTYgQzQ0Ny42NSAxNiA0OTYgNjQuMzUgNDk2IDEyNCBMNDk2IDM4OCBDNDk2IDQ0Ny42NSA0NDcuNjUgNDk2IDM4OCA0OTYgTDEyNCA0OTYgQzY0LjM1IDQ5NiAxNiA0NDcuNjUgMTYgMzg4IEwxNiAxMjQgQzE2IDY0LjM1IDY0LjM1IDE2IDEyNCAxNiBaIiBmaWxsPSIjMjQzNDRiIi8+CiAgICAgIDwvZz4KICAgICAgPGcgaWQ9IkNvbmZpZ3VyYXRpb25fRG9jdW1lbnQiIGRhdGEtbmFtZT0iQ29uZmlndXJhdGlvbiBEb2N1bWVudCI+CiAgICAgICAgPHBhdGggaWQ9IkRvY3VtZW50IiBkPSJNMTMyIDg4IEwyOTIgODggTDM1MiAxNDggTDM1MiAzNjggQzM1MiAzODUuNjcgMzM3LjY3IDQwMCAzMjAgNDAwIEwxMzIgNDAwIEMxMTQuMzMgNDAwIDEwMCAzODUuNjcgMTAwIDM2OCBMMTAwIDEyMCBDMTAwIDEwMi4zMyAxMTQuMzMgODggMTMyIDg4IFoiIGZpbGw9IiNmN2Y5ZmMiLz4KICAgICAgICA8cGF0aCBpZD0iQ29ybmVyIiBkPSJNMjkyIDg4IEwyOTIgMTI4IEMyOTIgMTM5LjA1IDMwMC45NSAxNDggMzEyIDE0OCBMMzUyIDE0OCBaIiBmaWxsPSIjYmRjYWU4Ii8+CiAgICAgICAgPHBhdGggaWQ9IlNlY29uZF9Db25maWd1cmF0aW9uX0xpbmUiIGRhdGEtbmFtZT0iU2Vjb25kIENvbmZpZ3VyYXRpb24gTGluZSIgZD0iTTE0NCAxNjQgTDI2MCAxNjQgQzI2NC40MiAxNjQgMjY4IDE2Ny41OCAyNjggMTcyIEwyNjggMTcyIEMyNjggMTc2LjQyIDI2NC40MiAxODAgMjYwIDE4MCBMMTQ0IDE4MCBDMTM5LjU4IDE4MCAxMzYgMTc2LjQyIDEzNiAxNzIgTDEzNiAxNzIgQzEzNiAxNjcuNTggMTM5LjU4IDE2NCAxNDQgMTY0IFoiIGZpbGw9IiNiZGNhZTgiLz4KICAgICAgICA8cGF0aCBpZD0iRmlyc3RfQ29uZmlndXJhdGlvbl9MaW5lIiBkYXRhLW5hbWU9IkZpcnN0IENvbmZpZ3VyYXRpb24gTGluZSIgZD0iTTE0NCAxMjggTDIyOCAxMjggQzIzMi40MiAxMjggMjM2IDEzMS41OCAyMzYgMTM2IEwyMzYgMTM2IEMyMzYgMTQwLjQyIDIzMi40MiAxNDQgMjI4IDE0NCBMMTQ0IDE0NCBDMTM5LjU4IDE0NCAxMzYgMTQwLjQyIDEzNiAxMzYgTDEzNiAxMzYgQzEzNiAxMzEuNTggMTM5LjU4IDEyOCAxNDQgMTI4IFoiIGZpbGw9IiM1Mzc1ZDgiLz4KICAgICAgPC9nPgogICAgICA8ZyBpZD0iTmV0d29ya19EaWFncmFtIiBkYXRhLW5hbWU9Ik5ldHdvcmsgRGlhZ3JhbSI+CiAgICAgICAgPHBhdGggaWQ9Ik5ldHdvcmtfQ29ubmVjdGlvbl9MaW5lcyIgZGF0YS1uYW1lPSJOZXR3b3JrIENvbm5lY3Rpb24gTGluZXMiIGQ9Ik0yMjQgMjM1IEwyMjQgMjc2IE0xNjAgMzEwIEwxNjAgMjc2IEwyODggMjc2IEwyODggMzEwIiBmaWxsPSJub25lIiBzdHJva2U9IiMyNDM0NGIiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgICAgIDxwYXRoIGlkPSJUb3BfTmV0d29ya19EZXZpY2UiIGRhdGEtbmFtZT0iVG9wIE5ldHdvcmsgRGV2aWNlIiBkPSJNMjE0IDIxMCBMMjM0IDIxMCBDMjM5LjUyIDIxMCAyNDQgMjE0LjQ4IDI0NCAyMjAgTDI0NCAyNDAgQzI0NCAyNDUuNTIgMjM5LjUyIDI1MCAyMzQgMjUwIEwyMTQgMjUwIEMyMDguNDggMjUwIDIwNCAyNDUuNTIgMjA0IDI0MCBMMjA0IDIyMCBDMjA0IDIxNC40OCAyMDguNDggMjEwIDIxNCAyMTAgWiIgZmlsbD0iIzUzNzVkOCIvPgogICAgICAgIDxwYXRoIGlkPSJMZWZ0X05ldHdvcmtfRGV2aWNlIiBkYXRhLW5hbWU9IkxlZnQgTmV0d29yayBEZXZpY2UiIGQ9Ik0xNTAgMzA0IEwxNzAgMzA0IEMxNzUuNTIgMzA0IDE4MCAzMDguNDggMTgwIDMxNCBMMTgwIDMzNCBDMTgwIDMzOS41MiAxNzUuNTIgMzQ0IDE3MCAzNDQgTDE1MCAzNDQgQzE0NC40OCAzNDQgMTQwIDMzOS41MiAxNDAgMzM0IEwxNDAgMzE0IEMxNDAgMzA4LjQ4IDE0NC40OCAzMDQgMTUwIDMwNCBaIiBmaWxsPSIjNTM3NWQ4Ii8+CiAgICAgICAgPHBhdGggaWQ9IlJpZ2h0X05ldHdvcmtfRGV2aWNlIiBkYXRhLW5hbWU9IlJpZ2h0IE5ldHdvcmsgRGV2aWNlIiBkPSJNMjc4IDMwNCBMMjk4IDMwNCBDMzAzLjUyIDMwNCAzMDggMzA4LjQ4IDMwOCAzMTQgTDMwOCAzMzQgQzMwOCAzMzkuNTIgMzAzLjUyIDM0NCAyOTggMzQ0IEwyNzggMzQ0IEMyNzIuNDggMzQ0IDI2OCAzMzkuNTIgMjY4IDMzNCBMMjY4IDMxNCBDMjY4IDMwOC40OCAyNzIuNDggMzA0IDI3OCAzMDQgWiIgZmlsbD0iIzUzNzVkOCIvPgogICAgICA8L2c+CiAgICAgIDxnIGlkPSJNYWduaWZ5aW5nX0dsYXNzIiBkYXRhLW5hbWU9Ik1hZ25pZnlpbmcgR2xhc3MiPgogICAgICAgIDxwYXRoIGlkPSJIYW5kbGVfT3V0bGluZSIgZGF0YS1uYW1lPSJIYW5kbGUgT3V0bGluZSIgZD0iTTM2NyAzNjYgTDQyMiA0MjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI0MzQ0YiIgc3Ryb2tlLXdpZHRoPSI0OCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgICAgPHBhdGggaWQ9IkJsdWVfSGFuZGxlIiBkYXRhLW5hbWU9IkJsdWUgSGFuZGxlIiBkPSJNMzY3IDM2NiBMNDIyIDQyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTM3NWQ4IiBzdHJva2Utd2lkdGg9IjI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgICAgICA8cGF0aCBpZD0iT3V0ZXJfTGVuc19SaW5nIiBkYXRhLW5hbWU9Ik91dGVyIExlbnMgUmluZyIgZD0iTTM5OCAzMjUgQzM5OCAzNjQuNzY0IDM2NS43NjQgMzk3IDMyNiAzOTcgQzI4Ni4yMzYgMzk3IDI1NCAzNjQuNzY0IDI1NCAzMjUgQzI1NCAyODUuMjM2IDI4Ni4yMzYgMjUzIDMyNiAyNTMgQzM2NS43NjQgMjUzIDM5OCAyODUuMjM2IDM5OCAzMjUgWiIgZmlsbD0iIzI0MzQ0YiIvPgogICAgICAgIDxwYXRoIGlkPSJCbHVlX0xlbnNfUmluZyIgZGF0YS1uYW1lPSJCbHVlIExlbnMgUmluZyIgZD0iTTM4OCAzMjUgQzM4OCAzNTkuMjQyIDM2MC4yNDIgMzg3IDMyNiAzODcgQzI5MS43NTggMzg3IDI2NCAzNTkuMjQyIDI2NCAzMjUgQzI2NCAyOTAuNzU4IDI5MS43NTggMjYzIDMyNiAyNjMgQzM2MC4yNDIgMjYzIDM4OCAyOTAuNzU4IDM4OCAzMjUgWiIgZmlsbD0iIzUzNzVkOCIvPgogICAgICAgIDxwYXRoIGlkPSJMZW5zX0NlbnRlciIgZGF0YS1uYW1lPSJMZW5zIENlbnRlciIgZD0iTTM2NiAzMjUgQzM2NiAzNDcuMDkxIDM0OC4wOTEgMzY1IDMyNiAzNjUgQzMwMy45MDkgMzY1IDI4NiAzNDcuMDkxIDI4NiAzMjUgQzI4NiAzMDIuOTA5IDMwMy45MDkgMjg1IDMyNiAyODUgQzM0OC4wOTEgMjg1IDM2NiAzMDIuOTA5IDM2NiAzMjUgWiIgZmlsbD0iI2Y3ZjlmYyIvPgogICAgICAgIDxwYXRoIGlkPSJDb25uZWN0aW9uX0luc2lkZV9MZW5zIiBkYXRhLW5hbWU9IkNvbm5lY3Rpb24gSW5zaWRlIExlbnMiIGQ9Ik0zMDYgMzI1IEwzNDYgMzI1IE0zMjYgMzA1IEwzMjYgMzQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZGNhZTgiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICAgIDxwYXRoIGlkPSJEZXZpY2VfSW5zaWRlX0xlbnMiIGRhdGEtbmFtZT0iRGV2aWNlIEluc2lkZSBMZW5zIiBkPSJNMzIwIDMxMyBMMzMyIDMxMyBDMzM1LjMxIDMxMyAzMzggMzE1LjY5IDMzOCAzMTkgTDMzOCAzMzEgQzMzOCAzMzQuMzEgMzM1LjMxIDMzNyAzMzIgMzM3IEwzMjAgMzM3IEMzMTYuNjkgMzM3IDMxNCAzMzQuMzEgMzE0IDMzMSBMMzE0IDMxOSBDMzE0IDMxNS42OSAzMTYuNjkgMzEzIDMyMCAzMTMgWiIgZmlsbD0iIzI0MzQ0YiIvPgogICAgICA8L2c+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K" alt="" aria-hidden="true"></span><div class="brand-name">Config Inspector</div></div>'+
-      '<div class="nav-scroll">'+navSection('WORKSPACE',navItem('overview','Overview','overview')+(state.model?navItem('deviceinfo','Device information','ports')+navItem('findings','Config review','alert',configurationFindings().filter(function(f){return f.kind!=='Retained setting';}).length)+(workspace.length>1?navItem('site','Site overview','network',workspace.length):''):'')+(siteMapAvailable()?navItem('sitemap','Site map','network')+navItem('netdiagram','Network diagram','layers'):'')+(evidenceSets.length?navItem('evidence','Supplementary data','layers',evidenceSets.length):'')+navItem('compare','Compare configs','compare'),true)+(state.model?
+      '<div class="nav-scroll">'+navSection('WORKSPACE',navItem('overview','Overview','overview')+(state.model?navItem('deviceinfo','Device information','ports')+navItem('findings','Config review','alert',configurationFindings().filter(function(f){return f.kind!=='Retained setting';}).length)+navItem('trouble','Troubleshoot','radar')+(workspace.length>1?navItem('site','Site overview','network',workspace.length):''):'')+(siteMapAvailable()?navItem('sitemap','Site map','network')+navItem('netdiagram','Network diagram','layers'):'')+(evidenceSets.length?navItem('evidence','Supplementary data','layers',evidenceSets.length):'')+navItem('compare','Compare configs','compare'),true)+(state.model?
       group('NETWORK',['topology','interfaces','vlans','zones','links','sdwan','routes','dns','dhcp','voice','network','ips'])+
       group('SWITCHING',['switching','acls'])+group('POLICIES & SECURITY',['policies','matrix','nat','vpn','security'])+
       group('OBJECTS',['addresses','services'])+group('USERS & AUTHENTICATION',['identities','authentication','deviceusers'])+group('DEVICE & MANAGEMENT',['system','monitoring','availability','certificates'])+
@@ -7593,7 +7726,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     if(state.view==='compare'){el.content.classList.add('comparison-view');if(state.compareLoadersCollapsed)el.content.classList.add('compare-loaders-collapsed');}
     el.content.classList.remove('list-view','with-related-settings','related-subsection-view');el.content.classList.remove('matrix-view');
     // Each comparison mode owns a bounded results viewport; the outer workspace never scrolls.
-    if(state.model&&!['overview','deviceinfo','topology','matrix','exports','findings','compare','site','sitemap','evidence','netdiagram'].includes(state.view))el.content.classList.add('list-view');
+    if(state.model&&!['overview','deviceinfo','topology','matrix','exports','findings','compare','site','trouble','sitemap','evidence','netdiagram'].includes(state.view))el.content.classList.add('list-view');
     if(state.view==='matrix')el.content.classList.add('matrix-view');
     if(state.view==='compare'){el.content.innerHTML=comparePage();if(state.compareMode==='text'&&window.SWTextComparison)window.SWTextComparison.mount(el.content,state.compareText,renderContent);else {mountObjectComparisonScroll(el.content);if(typeof window!=='undefined'&&window.SWComparisonNavigation)state.comparisonNavigationCleanup=window.SWComparisonNavigation.mount(el.content,{collapsedSections:state.compareCollapsedSections||(state.compareCollapsedSections=new Set())});}return;}
     if(state.view==='sitemap'){el.content.innerHTML=siteMapPage();return;}
@@ -7612,6 +7745,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     if(state.view==='matrix'){el.content.innerHTML=sectionSourcePanel(contextSourceSpec())+matrixPanel();return;}
     if(state.view==='exports'){el.content.innerHTML=exportsPage();return;}
     if(state.view==='site'){el.content.innerHTML=sitePage();return;}
+    if(state.view==='trouble'){el.content.innerHTML=troublePage();return;}
     if(state.view==='sections'){el.content.innerHTML=nativeSectionsPage();return;}
     if(state.view==='plaintext'){el.content.innerHTML=rawConfigurationPage();return;}
     el.content.innerHTML=tablePage();
@@ -9306,8 +9440,66 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     var tabs='<div class="compare-mode-toolbar evidence-tabs site-tabs" role="group" aria-label="Site overview sections">'+sections.map(function(x,i){return '<button class="button'+(i===current?' primary':'')+'" data-site-tab="'+x[0]+'" aria-pressed="'+(i===current)+'">'+h(x[1])+' <span class="tab-count">'+x[2].toLocaleString()+'</span></button>';}).join('')+'</div>';
     return '<div class="site-page">'+tabs+summary+panels[current]+'</div>';
   }
+  // Troubleshoot (owner roadmap): address lookup and path trace across every open
+  // configuration (SWTroubleshoot), plus ARP / MAC entries from supplementary data.
+  function troubleDevices(){
+    var models=workspace.length?workspace:state.model?[state.model]:[];
+    return models.map(function(m){return withModel(m,function(){
+      var interfaces=(m.categories.interfaces||[]).filter(function(r){return !r.summary.featureRoot;}).map(function(r){var s=r.summary,list=r.addresses&&r.addresses.length?r.addresses:s.ip?[{ip:s.ip,mask:s.mask,network:s.network}]:[];return {name:r.name,vlan:s.vlan||'',vrf:s.vrf||'',disabled:interfaceIsInactive(r),addresses:list.filter(function(a){return a&&a.ip&&/^\d+\.\d+\.\d+\.\d+$/.test(String(a.ip).trim());})};}).filter(function(x){return x.addresses.length;});
+      var routeRecords=(m.categories.routes||[]).filter(function(r){return !r.summary.featureRoot&&r.summary.destination&&r.summary.destination!=='Not specified';});
+      function nz(v){return v&&v!=='Not specified'?v:'';}
+      var routes=routeRecords.filter(function(r){return !/policy/i.test(r.family);}).map(function(r){var s=r.summary;return {destination:s.destination,gateway:nz(s.gateway),interface:nz(s.interface),vrf:s.vrf||'',distance:nz(s.administrativeDistance),name:r.name,disabled:/^disabled$/i.test(s.status||'')};});
+      var policyRoutes=routeRecords.filter(function(r){return /policy/i.test(r.family)&&!/^disabled$/i.test(r.summary.status||'');}).map(function(r){var s=r.summary;return {name:r.name,source:nz(s.source),destination:nz(s.destination),gateway:nz(s.gateway),interface:nz(s.interface)};});
+      var objects=(m.categories.addresses||[]).filter(function(r){return !r.summary.featureRoot&&r.summary.value;}).map(function(r){var s=r.summary;return {name:r.name,kind:s.kind,value:s.value,secondary:s.secondary,network:s.network};});
+      return {name:m.meta.name||m.meta.filename,interfaces:interfaces,routes:routes,policyRoutes:policyRoutes,objects:objects};
+    });});
+  }
+  function troubleLive(){var live={arp:[],mac:[]};evidenceSets.forEach(function(set){var ev=set.ev;(ev.arp||[]).forEach(function(a){live.arp.push(Object.assign({},a,{device:a.device||ev.device}));});(ev.mac||[]).forEach(function(x){live.mac.push(Object.assign({},x,{device:x.device||ev.device}));});});return live;}
+  function troubleRun(){
+    var box=el.content.querySelector('[data-trouble]');if(!box)return;
+    ['address','source','destination'].forEach(function(k){var i=box.querySelector('#trouble-'+k);if(i)state.trouble[k]=i.value.trim();});
+    renderContent();
+  }
+  function troublePage(){
+    var T=window.SWTroubleshoot,t=state.trouble,devices=troubleDevices(),models=workspace.length||1;
+    function chip(kind,label){return '<span class="chip '+kind+'">'+h(label)+'</span>';}
+    function tableWrap(cols,rows,label){return '<div class="evidence-wrap site-wrap" role="region" aria-label="'+h(label)+'"><table class="data site-table"><thead><tr>'+cols.map(function(c){return '<th scope="col">'+h(c)+'</th>';}).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';}
+    function row(cells){return '<tr>'+cells.map(function(c,i){return i?'<td>'+c+'</td>':'<th scope="row">'+c+'</th>';}).join('')+'</tr>';}
+    function input(id,label,value,placeholder){return '<label class="trouble-field"><span>'+h(label)+'</span><input class="select" id="trouble-'+id+'" value="'+h(value)+'" placeholder="'+h(placeholder)+'" inputmode="decimal" autocomplete="off" spellcheck="false"></label>';}
+    var scope='<p class="section-explainer">'+icon('info')+'Uses the interface addresses, routes and address objects of '+(models===1?'the open configuration':'all '+models+' open configurations')+(evidenceSets.length?', plus ARP and MAC tables from supplementary data':'')+'. Firewall rules and NAT are not checked. Saved configurations, not live device state.</p>';
+    var find='<section class="panel trouble-panel"><div class="panel-head"><h2 class="panel-title">Find an address</h2></div><div class="trouble-form" data-trouble-form>'+input('address','IPv4 address',t.address,'For example, 10.0.10.25')+'<button class="button primary small" data-action="trouble-run">'+icon('radar')+'Find</button></div>';
+    if(t.address){
+      var r=T.lookup(t.address,devices,troubleLive());
+      if(!r.ok)find+='<p class="empty-mini">'+h(r.error)+'</p>';
+      else{
+        var summary=r.configured.length?chip('green','Configured on '+r.configured.map(function(c){return c.device+' '+c.interface;}).join(', ')):r.subnets.length?chip('blue','In '+sitePlural(r.subnets.length,'connected subnet')):chip('amber','Not on any connected subnet');
+        if(r.subnets.some(function(x){return x.boundary;}))summary+=chip('red','Network or broadcast address');
+        if(r.arp.length)summary+=chip('purple','Seen in ARP: '+r.arp[0].mac);
+        find+='<div class="badge-row trouble-summary" data-trouble-lookup="'+h(r.address)+'">'+summary+'</div>';
+        if(r.configured.length)find+='<h3 class="trouble-sub">Configured on</h3>'+tableWrap(['Device','Interface','VLAN','Subnet'],r.configured.map(function(c){return row([h(c.device),h(c.interface)+(c.disabled?' '+chip('amber','Shut down'):''),h(c.vlan),h(c.network)]);}),'Configured on');
+        if(r.subnets.length)find+='<h3 class="trouble-sub">Connected subnets that contain it</h3>'+tableWrap(['Device','Interface','VLAN','Subnet','Gateway address'],r.subnets.map(function(c){return row([h(c.device),h(c.interface)+(c.disabled?' '+chip('amber','Shut down'):''),h(c.vlan),h(c.network)+(c.vrf?' <small>VRF '+h(c.vrf)+'</small>':''),h(c.gateway)]);}),'Connected subnets');
+        find+='<h3 class="trouble-sub">Route to it on each device</h3>'+tableWrap(['Device','Route used'],r.routes.map(function(x){return row([h(x.device),(x.kind==='none'?chip('red','No route')+' ':'')+h(x.kind==='none'?'Dropped: no matching route and no default route':x.route)]);}),'Routes');
+        if(r.objects.length)find+='<h3 class="trouble-sub">Address objects that include it</h3>'+tableWrap(['Device','Object','Type','Value'],r.objects.map(function(o){return row([h(o.device),h(o.name),h(o.kind),h(o.value)]);}),'Address objects');
+        if(r.arp.length||r.ports.length)find+='<h3 class="trouble-sub">Seen in live data</h3>'+tableWrap(['Device','Table','MAC address','Interface / port','VLAN'],r.arp.map(function(a){return row([h(a.device),'ARP',h(a.mac),h(a.interface),'']);}).concat(r.ports.map(function(p){return row([h(p.device),'MAC',h(p.mac),h(p.port),h(p.vlan)]);})),'Live data');
+      }
+    }
+    find+='</section>';
+    var path='<section class="panel trouble-panel"><div class="panel-head"><h2 class="panel-title">Trace a path</h2></div><div class="trouble-form" data-trouble-form>'+input('source','From',t.source,'Source, for example 10.0.10.25')+input('destination','To',t.destination,'Destination, for example 10.20.1.5')+'<button class="button primary small" data-action="trouble-run">'+icon('radar')+'Trace</button></div>';
+    if(t.source||t.destination){
+      var p=T.trace(t.source,t.destination,devices);
+      if(!p.ok)path+='<p class="empty-mini">'+h(p.error)+'</p>';
+      else{
+        var st={reached:['green','Reaches the destination'],dropped:['red','Dropped'],leaves:['blue','Leaves the open devices'],loop:['red','Routing loop'],unknown:['amber','Start not found']}[p.status]||['blue',p.status];
+        path+='<div class="badge-row trouble-summary" data-trouble-trace="'+h(p.status)+'">'+chip(st[0],st[1])+chip('purple',sitePlural(p.hops.length,'device'))+'</div><p class="trouble-outcome">'+h(p.outcome)+'</p>';
+        if(p.hops.length)path+='<ol class="trouble-hops">'+p.hops.map(function(x){return '<li class="trouble-hop hop-'+h(x.kind)+'"><strong>'+h(x.device)+'</strong><span>'+h(x.via)+'</span><span class="trouble-decision">'+h(x.decision)+'</span></li>';}).join('')+'</ol>';
+        if(p.notes.length)path+='<ul class="trouble-notes">'+p.notes.map(function(n){return '<li>'+icon('alert')+h(n)+'</li>';}).join('')+'</ul>';
+      }
+    }
+    path+='</section>';
+    return '<div class="trouble-page" data-trouble>'+scope+find+path+'</div>';
+  }
   // Kept current by scripts/version.py, which replaces the release string on each bump.
-  var APP_VERSION='5.78.0';
+  var APP_VERSION='5.79.0';
   // Client report: one section per open configuration. Port states use the same
   // classification as Interfaces at a glance, evaluated with each model active.
   function withModel(m,fn){var saved={model:state.model,usage:state.interfaceUsageCache,recordMap:state.recordMap};state.model=m;state.interfaceUsageCache=null;state.recordMap=new Map(m.records.map(function(r){return [r.id,r];}));try{return fn();}finally{state.model=saved.model;state.interfaceUsageCache=saved.usage;state.recordMap=saved.recordMap;}}
@@ -9995,7 +10187,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     }
   }
   function showHelp(){
-    openModal(modalHeader('About Config Inspector','Firewall and switch configuration explorer / version 5.78.0')+
+    openModal(modalHeader('About Config Inspector','Firewall and switch configuration explorer / version 5.79.0')+
       '<div class="modal-body"><div class="help-section"><h3>Open and explore</h3><p>Import SonicWall EXP, FortiGate FortiOS text, Palo Alto configuration XML, Sophos Firewall XML or export TAR, Aruba AOS or AOS-CX text, Cisco IOS or NX-OS text, Juniper Junos text or XML, Meraki API JSON, or a JSON snapshot exported by this application. The device type is detected automatically. You can also drop a file anywhere in the window. Select an interface or record for a plain-language explanation and key facts. Related objects show their IP addresses or service ports. Advanced details contains all original fields. Use Copy summary for readable facts and Back to return from a related item.</p></div>'+
       '<div class="help-section"><h3>Configuration sections</h3><p>Choose a root section in the sidebar, then select one of its indented subsections. Each subsection opens its own page. Routes, objects, members and other primary definitions appear before related settings. Security pages are grouped by function, including web, applications, files, intrusion prevention and SSL/TLS inspection. Certificate objects remain under Certificates. Empty subsections are hidden by default. Use View options to show empty sections, or Configuration sections and All original fields to inspect untranslated settings. Configuration context, search and table filters apply to the selected view.</p></div>'+
       '<div class="help-section"><h3>Choose access rule zones</h3><p>In Access Rules, choose From zone and To zone independently. All zones leaves that side unrestricted. Swap reverses the direction. Clear zone filters removes the pair while keeping the table filters. Search, configured state, and IP version filters combine with the pair, and CSV includes all matching rules. A matrix cell selects its zone pair. Interface and zone details offer outgoing and incoming rules.</p></div>'+
@@ -10069,6 +10261,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     var action=t.getAttribute('data-action');
     if(action==='app-settings')showAppSettings();
     else if(action==='report-options')showReportOptions();
+    else if(action==='trouble-run')troubleRun();
     else if(action==='update-settings')showUpdateSettings();
     else if(action==='update-details')showUpdateSettings(false);
     else if(['update-check','update-download','update-later'].includes(action))updateAction(action);
@@ -10261,6 +10454,7 @@ function configTree(it){
     else if(t.hasAttribute('data-sitemap-ports-all'))state.siteMapPortsAll=true;
     else if(t.hasAttribute('data-sitemap-full')){state.siteMapFull=!state.siteMapFull;renderContent();var b=el.content.querySelector('[data-sitemap-full]');if(b)b.focus();return;}
     siteMapRerender();var again=el.content.querySelector(t.hasAttribute('data-sitemap-hide-role')?'[data-sitemap-hide-role="'+t.getAttribute('data-sitemap-hide-role')+'"]':t.hasAttribute('data-sitemap-hide-kind')?'[data-sitemap-hide-kind="'+t.getAttribute('data-sitemap-hide-kind')+'"]':t.hasAttribute('data-sitemap-tab')?'[data-sitemap-tab="'+t.getAttribute('data-sitemap-tab')+'"]':'');if(again)again.focus();});
+  document.addEventListener('keydown',function(event){if(event.key==='Enter'&&event.target.closest&&event.target.closest('[data-trouble-form]')){event.preventDefault();troubleRun();}});
   document.addEventListener('keydown',function(event){if(event.key!=='Escape'||state.view!=='sitemap'||!state.siteMapFull||el.modal&&el.modal.open)return;var pop=el.content.querySelector('.site-map-export[open]');if(pop){pop.open=false;event.preventDefault();return;}state.siteMapFull=false;renderContent();event.preventDefault();});
   function siteCardAt(card,view,x,y){var r=view.getBoundingClientRect(),w=card.offsetWidth,hh=card.offsetHeight,left=x-r.left+16,top=y-r.top+16;if(left+w>r.width-8)left=Math.max(8,x-r.left-w-16);if(top+hh>r.height-8)top=Math.max(8,y-r.top-hh-16);card.style.left=left+'px';card.style.top=top+'px';}
   document.addEventListener('pointerover',function(event){if(state.view!=='sitemap'||!event.target.closest)return;var e=event.target.closest('.site-map .site-edge[data-sitemap-edge]'),view=e&&e.closest('.site-map-viewport'),card=view&&view.querySelector('.site-hover-card');if(!card)return;if(view.querySelector('.site-map-scroll.dragging')){card.hidden=true;return;}var key=e.getAttribute('data-sitemap-edge');if(card.getAttribute('data-for')!==key){var html=siteHoverCard(key);if(!html){card.hidden=true;return;}card.innerHTML=html;card.setAttribute('data-for',key);}card.hidden=false;siteCardAt(card,view,event.clientX,event.clientY);});
