@@ -19,5 +19,8 @@ Moved word for word from `AGENTS.md` on 2026-12-15 so `AGENTS.md` stays short en
 - Release executables are signed in CI (Azure Artifact Signing, OIDC, `docs/CODE_SIGNING.md`). Signing changes
   the EXE bytes, so the portable ZIP and SHA256SUMS are rebuilt after signing; keep that order if the packaging
   steps move. Never add a client secret or certificate file to the repository or its secrets.
-- `index.html` embeds the `webview/*.js` modules; run
-  `python3 webview/embed_features.py` after editing them (CI fails on drift).
+- `index.html` is the single-file build: never edit code or styles in it. The app's own code lives in
+  `webview/app.js` (UI controller), `app.css` (styles), `core.js` (SWCore parser), `importers.js`, `demo.js` and
+  `ui_pickers.js`, plus the feature modules (`webview/*.js`); run `python3 webview/embed_features.py` after editing
+  any of them (CI fails on drift). Only the page markup and the small theme/matrix scripts and styles stay in
+  index.html itself.
