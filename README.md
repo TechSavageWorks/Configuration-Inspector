@@ -30,7 +30,7 @@ Configuration Inspector is for network engineers who need to understand, review 
   <tr>
     <td width="33%" valign="top"><h3>🔎 Find settings</h3>Browse recognized sections, follow related objects and search everything, with the original source one click away.</td>
     <td width="33%" valign="top"><h3>🔌 Interfaces</h3>Physical port layouts, VLANs, interface groups and device information where the export has the detail.</td>
-    <td width="33%" valign="top"><h3>🗺️ Site map</h3>Open several configurations and monitoring exports to see a whole site, its links and their mismatches.</td>
+    <td width="33%" valign="top"><h3>🗺️ Site map and diagrams</h3>Open several configurations and monitoring exports to see a whole site and its links, and download it as Visio pages.</td>
   </tr>
   <tr>
     <td valign="top"><h3>⚖️ Compare</h3>Compare snapshots object by object or line by line, then copy a plain-language change summary.</td>
@@ -49,6 +49,7 @@ Configuration Inspector is for network engineers who need to understand, review 
 
 - **Site overview:** open several configurations and compare their NTP, DNS, syslog, SNMP, local users and spanning-tree settings, VLAN names, shared subnets and duplicate IP addresses on one page, and check both ends of each link for mismatched native VLANs, trunk VLANs and link aggregation.
 - **Add live network data:** open Auvik site or device reports (.xlsx or .csv) and show command output (routes, interface status, LLDP / CDP neighbors, MAC and ARP tables). The app draws a **site map** of firewalls and switches with the ports that connect them (device icons, link types, VLANs on each end of a link, attached-device counts, map views, export), and adds link state, neighbors and the devices seen on each port to the matching configuration.
+- **Network diagram:** network, site map, port map, wireless and VLAN pages drawn from the open files by the same engine as NetworkDiagramStudio, downloaded as an editable Visio file, SVG or printable pages.
 
 ### Compare and report
 
@@ -64,6 +65,20 @@ Imported configurations are analyzed **locally**. Optional device-specification 
 <summary>Site map built from an Auvik site export</summary>
 
 <img src="docs/images/site-map.png" alt="Site map with a firewall, core switch and access switches">
+
+</details>
+
+<details>
+<summary>Network diagram drawn from a configuration and a site export</summary>
+
+<img src="docs/images/network-diagram.png" alt="Network diagram page: a firewall, core switch, three access switches and a printer, with the port at each end of every cable">
+
+</details>
+
+<details>
+<summary>Port map sheet of the Network diagram</summary>
+
+<img src="docs/images/network-diagram-pages.png" alt="Port map sheet of the core switch with its front panel, VLAN key and port inventory table">
 
 </details>
 
@@ -221,7 +236,7 @@ Prefer a browser-based edition? The same release includes **`Config_Inspector.ht
 - **Sidebar:** **Workspace** (overview, device information, review, site overview and comparison), the configuration areas found in the export, and **Source & export**.
 - **View source:** on any section page, shows the original configuration lines for that section.
 - **Search:** the top search box, **/** or **Ctrl/Cmd+K** searches the active configuration.
-- **Site:** **Add files** to open more configurations or monitoring data, then **Site overview** and **Site map**.
+- **Site:** **Add files** to open more configurations or monitoring data, then **Site overview**, **Site map** and **Network diagram**.
 - **Compare:** **Compare configs** in the sidebar, then **Config objects**, **Config text / files** or **Migration validation**.
 - **Report:** **Convert & export → Client report**, then **Print or save as PDF**.
 - **Recent files:** reopen a recent configuration from the start screen.
@@ -316,7 +331,7 @@ Configurations say how a device is set up; monitoring exports and command output
 
 Data is matched to an open configuration by hostname, or by an interface address. Output without a hostname applies to the configuration that is open; you can change the match under **Applies to** on the **Supplementary data** page.
 
-- **Site map** (sidebar, once any file contains links): firewalls at the top, then switches by how far they are from the edge, each with an icon for its kind (firewall, router, switch, access point, printer, camera, phone, server and more). Every link is a right-angled line that ends in a tag on each device showing the port (or ports) it uses there, so the ports never sit on top of the lines; cables between two devices are separate links, each with its own ports, unless an open configuration puts them in the same LAG; a LAG is one thicker link that lists its member ports. Lines are styled by how the link was found, as listed in the legend: **cabled** (reported by LLDP / CDP or a monitoring export, solid), **wireless** (a Wi-Fi port or radio on one end, dotted), **inferred from configurations** (port descriptions, aggregates and default gateways, dashed), **WAN circuits** (dark) and links **added by hand**. Point at a link for a card with every cable between the two devices, with the port, VLANs (native and tagged, from the open configuration or the export), link state and speed at each end; click it for the full connection details. Neighbors that monitoring tools report on a VLAN interface, or on an interface that is down beside the real one, are not drawn as extra cables. Access points and other endpoints are grouped on the switch they connect to as count badges by kind (for example 3 access points, 2 cameras, 1 printer); tick **Show access points** to draw them. Choose **Hybrid view** (every link), **Physical view** (only what the imported data reports) or **Configuration view** (only what the configurations imply), and click any device kind or link kind in the legend to hide or show it. The map fills the window, and the full screen button gives it the whole window (**Esc** to leave). Click a device for its details in a side panel with **Overview** (status, type, model, addresses, MAC addresses, networks, serial number, software, firmware, description, attached devices and connections), **VLANs** and **Ports** (each port's link state, VLANs, description and far end) tabs; double-click a device marked **Config** to open its configuration, and use **Find a device** on large sites. Scroll the mouse wheel over the map to zoom around the pointer, use the **−**, **+**, **Fit** and **100%** buttons, drag the map to move it, and use the download button to export the map as an SVG or PNG picture.
+- **Site map** (sidebar, once any file contains links): firewalls at the top, then switches by how far they are from the edge, each with an icon for its kind (firewall, router, switch, access point, printer, camera, phone, server and more). Every link is a right-angled line that ends in a tag on each device showing the port (or ports) it uses there, so the ports never sit on top of the lines; cables between two devices are separate links, each with its own ports, unless an open configuration puts them in the same LAG; a LAG is one thicker link that lists its member ports. Lines are styled by how the link was found, as listed in the legend: **cabled** (reported by LLDP / CDP or a monitoring export, solid), **wireless** (a Wi-Fi port or radio on one end, dotted), **inferred from configurations** (port descriptions, aggregates and default gateways, dashed), **WAN circuits** (dark) and links **added by hand**. Point at a link for a card with every cable between the two devices, with the port, VLANs (native and tagged, from the open configuration or the export), link state and speed at each end; click it for the full connection details. Neighbors that monitoring tools report on a VLAN interface, or on an interface that is down beside the real one, are not drawn as extra cables. Access points and other endpoints are grouped on the switch they connect to as count badges by kind (for example 3 access points, 2 cameras, 1 printer); tick **Show access points** to draw them. Choose **Hybrid view** (every link), **Physical view** (only what the imported data reports) or **Configuration view** (only what the configurations imply), and click any device kind or link kind in the legend to hide or show it. The map fills the window, and the full screen button gives it the whole window (**Esc** to leave). Click a device for its details in a side panel with **Overview** (status, type, model, addresses, MAC addresses, networks, serial number, software, firmware, description, attached devices and connections), **VLANs** and **Ports** (each port's link state, VLANs, description and far end) tabs; double-click a device marked **Config** to open its configuration, and use **Find a device** on large sites. Scroll the mouse wheel over the map to zoom around the pointer, use the **−**, **+**, **Fit** and **100%** buttons, drag the map to move it, and use the download button to export the map as an SVG or PNG picture. **Edit links** fixes what the files don't show: **Add link** draws a cable, **Add device** adds a device without a configuration (a provider router, an unmanaged switch), and **Links** lists every link with where it comes from, to remove the wrong ones. These changes are kept on this computer for the site.
 - **Live data on configuration pages:** the **Overview** device summary shows links up, neighbors and CPU / memory; ports at a glance get a green dot for links that are up and an outline for links that are down; the **Interfaces** table adds **Link**, **Connected to**, **Speed**, **Devices seen** and **Errors** columns; and the interface details show everything collected for that port, including MAC addresses with the IP addresses found in any imported ARP table.
 - **In the matching sections:** **Routing** adds **Routing table (live)** and **ARP table (live)** tabs, **Switching** adds **Neighbors (live)** and **MAC address table (live)**, and **System & management** adds **Monitoring data (live)**. The **Interface map** shows a live link dot and the neighbor on each interface, plus a **Connected devices (live)** group; map search also finds neighbor names.
 - **Linked names and addresses:** device names and addresses in tables, side panels and details (Site overview, duplicate addresses, supplementary data and more) open that device's configuration (at the named interface) when it is open, or its imported details otherwise.
@@ -403,9 +418,15 @@ comparison tools, not an editor, merge tool or full Notepad++ plugin replacement
 </details>
 
 <details>
-<summary><b>Network diagram (preview)</b></summary>
+<summary><b>Network diagram</b></summary>
 
-**Preview features.** **App settings > Preview features > Network diagram (preview)** adds a **Network diagram** page to the sidebar. It draws a network page with real faceplates, a site map, port maps, port inventory, wireless and VLAN pages from the open configurations and monitoring exports, using the same engine as NetworkDiagramStudio, in the background. Download the pages as an editable Visio file, SVG or printable HTML, or as a project file to edit in NetworkDiagramStudio. By default it draws the devices you opened configurations for and their access points; **Every other device** adds the rest. It is a preview: pages cannot be edited inside Config Inspector yet. Details are in [docs/network-diagram.md](docs/network-diagram.md).
+**Network diagram** (sidebar, once configurations or monitoring exports are open) draws the site's documentation pages with the same engine as NetworkDiagramStudio, in the background: a network page with front panels and the port at each end of every cable, a site map, a port map sheet per switch, wireless connections, and VLANs and routing. Pick a page from the tabs; scroll to zoom, drag to move, or use **Fit** and **100%**.
+
+- **Access points** draws the access points cabled to the drawn devices. **Every other device** draws every device the monitoring exports list; it starts ticked when fewer than two configurations are open.
+- **Visio** downloads every page as one editable Visio file, **This page (SVG)** the page shown, and **Printable pages** one HTML file to print or save as PDF.
+- **Edit in NetworkDiagramStudio** downloads a project file to move devices and cables by hand there; pages cannot be edited inside Config Inspector.
+
+More detail is in [docs/network-diagram.md](docs/network-diagram.md).
 
 </details>
 
@@ -462,6 +483,7 @@ The **Dark** / **Light** button at the top of the window switches between the da
 - **"GitHub has temporarily limited update requests":** Several copies on the same network share GitHub's request allowance. Automatic checks pause for the delay GitHub reports and then resume; **Help → Check for updates** can be retried later.
 - **The updated version does not start:** The previous executable is restored automatically if the new one does not finish opening within 90 seconds. For manual recovery, see [Installation and recovery](docs/UPDATING.md#installation-and-recovery).
 - **Supplementary data does not appear on a configuration:** The hostname in the export or prompt must match the configuration's hostname (the domain is ignored), or one of its interface addresses must match. Otherwise choose the configuration under **Applies to** on the **Supplementary data** page.
+- **The Network diagram leaves out a configuration:** a configuration restored from an earlier session without its original text can't be drawn; open the file again. Links added under **Site map > Edit links** are not on the diagram pages yet.
 - **Hardware details are missing or out of date:** Specification downloads use exact model matches and can be disabled in **Device information**; cached definitions work offline. Refresh them there, or see [device specifications](webview/DEVICE_SPECIFICATIONS.txt).
 
 ## Development
@@ -474,7 +496,7 @@ npm run test:core
 python3 -m unittest discover -s scripts -p "test_*.py" -v
 ```
 
-The **Network diagram** tool is turned off for now while it is reworked; its code, tests and documentation are kept in the repository, see [docs/network-diagram.md](docs/network-diagram.md). Release 5.68.0 is the last release with it.
+The **Network diagram** is drawn by NetworkDiagramStudio's engine (`webview/nds_engine.js`, generated by `scripts/sync-nds-engine.py`); see [docs/network-diagram.md](docs/network-diagram.md).
 
 <details>
 <summary><b>Build, checks and release safeguards</b></summary>
