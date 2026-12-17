@@ -32,7 +32,21 @@
  function prefixText(p){return ipText(p.n)+'/'+p.bits;}
  function contains(p,n){return p&&((n&maskOf(p.bits))>>>0)===p.n;}
  // Address objects: hosts, networks and ranges. Groups are matched through their members.
- function objectMatch(o,n){
+ function index(objects){var m=new Map();(objects||[]).forEach(function(o){var k=text(o.name).toLowerCase();if(k&&!m.has(k))m.set(k,o);});return m;}
+ function members(o){return text(o.members).split(/\s*,\s*/).filter(Boolean);}
+ function isGroup(o){return /group/i.test(text(o.kind))||!!text(o.members)&&!text(o.network);}
+ // Prefixes an address object stands for: its network, or every member of a group. Ranges are left out.
+ function objectPrefixes(o,idx,depth){
+  depth=depth||0;if(!o||depth>8)return [];
+  if(isGroup(o))return members(o).reduce(function(out,name){return out.concat(objectPrefixes(idx.get(name.toLowerCase()),idx,depth+1));},[]);
+  if(/range/i.test(text(o.kind)))return [];
+  var p=prefix(o.network)||prefix(o.value,o.secondary);return p?[p]:[];
+ }
+ // A route or policy destination: a prefix, or the name of an address object or group.
+ function resolve(value,mask,idx){var p=prefix(value,mask);if(p)return [p];var o=idx&&idx.get(text(value).toLowerCase());return o?objectPrefixes(o,idx):[];}
+ function objectMatch(o,n,idx,depth){
+  depth=depth||0;if(!o||depth>8)return false;
+  if(isGroup(o))return members(o).some(function(name){return objectMatch(idx&&idx.get(name.toLowerCase()),n,idx,depth+1);});
   var kind=text(o.kind).toLowerCase(),v=text(o.value),s=text(o.secondary);
   if(/range/.test(kind)){var a=ip(v),b=ip(s);return a!==null&&b!==null&&n>=Math.min(a,b)&&n<=Math.max(a,b);}
   var p=prefix(o.network)||prefix(v,s);if(p&&p.bits===0&&!/any|all/i.test(text(o.name)))return false;
@@ -43,8 +57,10 @@
    var addrs=(x.addresses||[]).map(function(a){var n=ip(a.ip),p=prefix(a.network)||(n!==null?prefix(a.ip,a.mask||'32'):null);return n===null||!p?null:{ip:n,net:p,text:a.ip};}).filter(Boolean);
    return {name:text(x.name),vlan:text(x.vlan),vrf:text(x.vrf),disabled:!!x.disabled,description:text(x.description),addresses:addrs};
   });
-  var routes=(d.routes||[]).map(function(r){var p=prefix(r.destination,r.mask);if(!p)return null;var gw=ip(r.gateway);return {dest:p,gateway:gw,gatewayText:gw===null?'':text(r.gateway),interface:text(r.interface),vrf:text(r.vrf),distance:Number(r.distance)>=0&&text(r.distance)!==''?Number(r.distance):1,name:text(r.name),disabled:!!r.disabled,source:text(r.source)||'configuration'};}).filter(Boolean);
-  return {index:i,name:text(d.name)||'Device '+(i+1),interfaces:interfaces,routes:routes,policyRoutes:d.policyRoutes||[],objects:d.objects||[]};
+  var idx=index(d.objects),routes=[];
+  (d.routes||[]).forEach(function(r){var named=!prefix(r.destination,r.mask),gw=ip(r.gateway);resolve(r.destination,r.mask,idx).forEach(function(p){routes.push({dest:p,gateway:gw,gatewayText:gw===null?'':text(r.gateway),interface:text(r.interface),vrf:text(r.vrf),distance:Number(r.distance)>=0&&text(r.distance)!==''?Number(r.distance):1,name:text(r.name)+(named&&text(r.name)!==text(r.destination)?' to '+text(r.destination):''),disabled:!!r.disabled});});});
+  var policyRoutes=(d.policyRoutes||[]).map(function(p){var any=function(v){return !text(v)||/^(any|all)$/i.test(text(v));};return {name:text(p.name),gateway:text(p.gateway),interface:text(p.interface),source:any(p.source)?null:resolve(p.source,'',idx),destination:any(p.destination)?null:resolve(p.destination,'',idx)};});
+  return {index:i,name:text(d.name)||'Device '+(i+1),interfaces:interfaces,routes:routes,policyRoutes:policyRoutes,objects:d.objects||[],idx:idx};
  }
  // Best route on one device: connected subnets and configured routes, longest prefix first,
  // then connected before static, then the lowest administrative distance.
@@ -73,7 +89,7 @@
     else if(contains(a.net,n)&&a.net.bits<32)subnets.push({device:d.name,interface:x.name,vlan:x.vlan,network:prefixText(a.net),gateway:a.text,vrf:x.vrf,disabled:x.disabled,boundary:a.net.bits<31&&(n===a.net.n||n===(a.net.n|(~maskOf(a.net.bits)>>>0))>>>0)});
    });});
    var b=bestRoute(d,n,'');routes.push({device:d.name,kind:b?b.kind:'none',route:b?describeRoute(b):'No route: traffic to this address is dropped',prefix:b?prefixText(b.dest):''});
-   d.objects.forEach(function(o){if(objectMatch(o,n))objects.push({device:d.name,name:text(o.name),kind:text(o.kind),value:[text(o.value),text(o.secondary)].filter(Boolean).join(' ')});});
+   d.objects.forEach(function(o){if(objectMatch(o,n,d.idx))objects.push({device:d.name,name:text(o.name),kind:text(o.kind),value:[text(o.value),text(o.secondary)].filter(Boolean).join(' ')});});
   });
   var arp=(live.arp||[]).filter(function(a){return ip(a.ip)===n;}).map(function(a){return {device:text(a.device),mac:text(a.mac),interface:text(a.iface)};});
   var macs=new Set(arp.map(function(a){return a.mac.toLowerCase();}).filter(Boolean));
@@ -108,7 +124,7 @@
    var self=owners([dev],t);
    if(self.length){hops.push({device:dev.name,via:via,decision:'Destination is this device ('+self[0].interface.name+')',kind:'local'});status='reached';outcome=ipText(t)+' is an address of '+dev.name+'.';break;}
    var b=bestRoute(dev,t,vrf);
-   (dev.policyRoutes||[]).forEach(function(p){var src=prefix(p.source),dst=prefix(p.destination);if((!src||contains(src,s))&&(!dst||contains(dst,t))&&(src||dst))notes.push('Policy route "'+text(p.name)+'" on '+dev.name+' may send this traffic'+(p.gateway?' to '+text(p.gateway):'')+(p.interface?' out '+text(p.interface):'')+' instead of the routing table.');});
+   (dev.policyRoutes||[]).forEach(function(p){var inList=function(list,n){return !list||list.some(function(x){return contains(x,n);});};if((p.source||p.destination)&&inList(p.source,s)&&inList(p.destination,t))notes.push('Policy route "'+text(p.name)+'" on '+dev.name+' may send this traffic'+(p.gateway?' to '+text(p.gateway):'')+(p.interface?' out '+text(p.interface):'')+' instead of the routing table.');});
    if(!b){hops.push({device:dev.name,via:via,decision:'No route to '+ipText(t)+(vrf?' in VRF '+vrf:''),kind:'drop'});status='dropped';outcome='Dropped on '+dev.name+': no route to '+ipText(t)+(vrf?' in VRF '+vrf:'')+' and no default route.';break;}
    if(b.kind==='connected'){hops.push({device:dev.name,via:via,decision:describeRoute(b)+(b.interface.vlan?' (VLAN '+b.interface.vlan+')':''),kind:'deliver'});if(b.interface.disabled)notes.push(b.interface.name+' on '+dev.name+' is shut down.');status='reached';outcome=ipText(t)+' is on a subnet connected to '+dev.name+' ('+b.interface.name+(b.interface.vlan?', VLAN '+b.interface.vlan:'')+').';
     var owner=owners(devices,t).filter(function(o){return o.device!==dev;})[0];

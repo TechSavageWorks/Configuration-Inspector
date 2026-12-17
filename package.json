@@ -1,6 +1,6 @@
 {
   "name": "configuration-inspector",
-  "version": "5.79.0",
+  "version": "5.80.0",
   "private": true,
   "scripts": {
     "test": "node tests/run-tests.cjs",

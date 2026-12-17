@@ -1,5 +1,13 @@
 # Configuration Inspector development handoff
 
+## 5.80.0 — Troubleshoot uses route policies and named destinations
+
+- `troubleDevices()` (app.js) treats a route policy with any source, no `inbound` and no `service` as a route
+  (SonicWall `routepolicy`); numeric-only interface values are dropped. troubleshoot.js resolves route and policy
+  destinations/sources that name address objects or groups (`resolve`, `objectPrefixes`; ranges are skipped, nesting
+  capped at 8) and matches groups through their members. Tests: troubleshoot-tests (SonicWall-style device) and
+  troubleshoot-browser (the built-in SonicWall example).
+
 ## index.html split into source files (no version change)
 
 - The inline application code and styles moved out of `webview/index.html` into `webview/app.js` (UI controller,

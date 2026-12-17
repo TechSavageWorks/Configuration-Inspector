@@ -67,4 +67,19 @@ p=T.trace('192.168.5.5','10.0.10.25',site);eq(p.status,'unknown','unknown source
 p=T.trace('10.0.10.25','10.0.10.2',site);eq(p.hops.map(h=>h.device+' '+h.kind),['EXAMPLE-CORE deliver','EXAMPLE-ACCESS local'],'same subnet: delivered on the subnet to the device that owns the address');
 ok(p.notes.some(n=>/also on EXAMPLE-ACCESS \(10\.0\.10\.2\)\. The trace assumes EXAMPLE-CORE \(10\.0\.10\.1\)/.test(n)),'gateway choice is explained: '+p.notes);
 ok(!T.trace('10.0.10.25','x',site).ok,'bad destination is refused');
+// Firewalls whose routes name address objects and groups (SonicWall route policies).
+const sw={name:'EXAMPLE-SW',interfaces:[{name:'X0',addresses:[{ip:'10.20.10.1',mask:'255.255.255.0'}]},{name:'X1',addresses:[{ip:'203.0.113.10',mask:'255.255.255.248'}]}],
+ routes:[{destination:'0.0.0.0/0',gateway:'203.0.113.9',name:'Default route'},{destination:'HQ Network',gateway:'10.20.10.254',name:'HQ route'},{destination:'Remote Sites',gateway:'10.20.10.253',name:'Sites'},{destination:'Unknown Object',gateway:'10.20.10.252',name:'Broken'}],
+ policyRoutes:[{name:'Guests out ISP2',source:'Guest Subnet',destination:'Any',gateway:'198.51.100.1'}],
+ objects:[{name:'HQ Network',kind:'Network',value:'10.10.0.0',secondary:'255.255.0.0',network:'10.10.0.0/16'},{name:'Site A',kind:'Network',value:'10.31.0.0',secondary:'255.255.0.0'},{name:'Site B',kind:'Host',value:'10.32.0.5',secondary:'255.255.255.255'},
+  {name:'Remote Sites',kind:'Group',value:'0.0.0.0',secondary:'0.0.0.0',members:'Site A, Site B'},{name:'Guest Subnet',kind:'Network',value:'10.20.40.0',secondary:'255.255.255.0'},{name:'Loop',kind:'Group',value:'0.0.0.0',secondary:'0.0.0.0',members:'Loop'}]};
+p=T.trace('10.20.10.50','10.10.5.5',[sw]);
+eq(p.hops.map(h=>h.decision),['Route to 10.10.0.0/16 via 10.20.10.254 (HQ route to HQ Network)'],'named destination resolves through the address object');
+p=T.trace('10.20.10.50','10.32.0.5',[sw]);ok(/Route to 10\.32\.0\.5\/32 via 10\.20\.10\.253/.test(p.hops[0].decision),'group members become routes: '+p.hops[0].decision);
+p=T.trace('10.20.10.50','10.31.9.9',[sw]);ok(/10\.31\.0\.0\/16 via 10\.20\.10\.253/.test(p.hops[0].decision),'every group member is used');
+p=T.trace('10.20.10.50','10.99.0.1',[sw]);ok(/Default route/.test(p.hops[0].decision),'unknown object names are ignored, not treated as any');
+r=T.lookup('10.32.0.5',[sw]);eq(r.objects.map(o=>o.name),['Site B','Remote Sites'],'groups match through their members, a group that contains itself does not hang');
+r=T.lookup('10.20.40.9',[sw]);ok(!r.objects.some(o=>o.name==='Remote Sites'||o.name==='Loop'),'a group is not "any" because of its 0.0.0.0 placeholder');
+p=T.trace('10.20.10.50','8.8.8.8',[{...sw,policyRoutes:[{name:'Guests out ISP2',source:'Guest Subnet',destination:'Any',gateway:'198.51.100.1'},{name:'LAN out ISP2',source:'10.20.10.0/24',destination:'Any',gateway:'198.51.100.1'}]}]);
+ok(p.notes.some(n=>/LAN out ISP2/.test(n))&&!p.notes.some(n=>/Guests out ISP2/.test(n)),'policy routes with named sources match only their own source: '+p.notes);
 console.log(checks+' troubleshooting checks passed');

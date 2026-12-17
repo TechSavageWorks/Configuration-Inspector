@@ -2244,9 +2244,14 @@
       var interfaces=(m.categories.interfaces||[]).filter(function(r){return !r.summary.featureRoot;}).map(function(r){var s=r.summary,list=r.addresses&&r.addresses.length?r.addresses:s.ip?[{ip:s.ip,mask:s.mask,network:s.network}]:[];return {name:r.name,vlan:s.vlan||'',vrf:s.vrf||'',disabled:interfaceIsInactive(r),addresses:list.filter(function(a){return a&&a.ip&&/^\d+\.\d+\.\d+\.\d+$/.test(String(a.ip).trim());})};}).filter(function(x){return x.addresses.length;});
       var routeRecords=(m.categories.routes||[]).filter(function(r){return !r.summary.featureRoot&&r.summary.destination&&r.summary.destination!=='Not specified';});
       function nz(v){return v&&v!=='Not specified'?v:'';}
-      var routes=routeRecords.filter(function(r){return !/policy/i.test(r.family);}).map(function(r){var s=r.summary;return {destination:s.destination,gateway:nz(s.gateway),interface:nz(s.interface),vrf:s.vrf||'',distance:nz(s.administrativeDistance),name:r.name,disabled:/^disabled$/i.test(s.status||'')};});
-      var policyRoutes=routeRecords.filter(function(r){return /policy/i.test(r.family)&&!/^disabled$/i.test(r.summary.status||'');}).map(function(r){var s=r.summary;return {name:r.name,source:nz(s.source),destination:nz(s.destination),gateway:nz(s.gateway),interface:nz(s.interface)};});
-      var objects=(m.categories.addresses||[]).filter(function(r){return !r.summary.featureRoot&&r.summary.value;}).map(function(r){var s=r.summary;return {name:r.name,kind:s.kind,value:s.value,secondary:s.secondary,network:s.network};});
+      // Some firewalls (SonicWall route policies) keep their whole routing table as policies. A policy
+      // that matches any source and no inbound interface or service is an ordinary route.
+      function anySource(s){return !nz(s.source)||/^(?:any|all|0\.0\.0\.0\/0)$/i.test(s.source);}
+      function plain(r){var s=r.summary;return !/policy/i.test(r.family)||anySource(s)&&!nz(s.inbound)&&!nz(s.service);}
+      function iface(v){v=nz(v);return /^\d+$/.test(v)?'':v;}
+      var routes=routeRecords.filter(plain).map(function(r){var s=r.summary;return {destination:s.destination,mask:s.mask||'',gateway:nz(s.gateway),interface:iface(s.interface),vrf:s.vrf||'',distance:nz(s.administrativeDistance),name:r.name,disabled:/^disabled$/i.test(s.status||'')};});
+      var policyRoutes=routeRecords.filter(function(r){return !plain(r)&&!/^disabled$/i.test(r.summary.status||'');}).map(function(r){var s=r.summary;return {name:r.name,source:nz(s.source),destination:nz(s.destination),gateway:nz(s.gateway),interface:iface(s.interface)};});
+      var objects=(m.categories.addresses||[]).filter(function(r){return !r.summary.featureRoot&&(r.summary.value||r.summary.members);}).map(function(r){var s=r.summary;return {name:r.name,kind:s.kind,value:s.value,secondary:s.secondary,network:s.network,members:s.members||''};});
       return {name:m.meta.name||m.meta.filename,interfaces:interfaces,routes:routes,policyRoutes:policyRoutes,objects:objects};
     });});
   }
