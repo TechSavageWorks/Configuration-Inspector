@@ -17,7 +17,7 @@ const CORE_BROWSER = [
   'tests/navigation-browser.cjs', 'tests/updates-browser.cjs', 'tests/polish-browser.cjs',
   'tests/recent-files-browser.cjs', 'tests/cisco-3650-browser.cjs', 'tests/report-summary-browser.cjs',
   'tests/site-overview-browser.cjs', 'tests/site-map-links-browser.cjs', 'tests/site-map-features-browser.cjs',
-  'tests/migration-browser.cjs', 'tests/ui-pickers-browser.cjs',
+  'tests/migration-browser.cjs', 'tests/ui-pickers-browser.cjs', 'tests/csp-browser.cjs',
 ];
 // Slower tests and the files whose changes call for them (prefix match on changed paths).
 const DIAGRAM = ['webview/nds_engine.js', 'webview/site_map.js', 'scripts/sync-nds-'];

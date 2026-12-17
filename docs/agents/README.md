@@ -15,18 +15,20 @@ Give a new rule the next free number (rule 1 if `rules/` does not exist yet), pu
 ## Numbered rules
 
 - [Rule 1](rules/001-010.md#rule-1): the client report and client workbook share one data path and one set of report options; the workbook never writes formulas.
+- [Rule 2](rules/001-010.md#rule-2): Content-Security-Policy in `index.html`; add exactly the source a feature needs, with a test.
+- [Rule 3](rules/001-010.md#rule-3): the Windows build is skipped for docs-only changes and already-released versions (`scripts/windows_build_needed.py`).
 
 ## Moved sections
 
 - [Gotchas (part 1 of 2)](gotchas-1.md)
 - [Gotchas (part 2 of 2)](gotchas-2.md)
-- [Retired: the app's own network diagram](retired-network-diagram.md) (reference only; the code was removed in 5.77.0)
+- [Retired: the app's own network diagram](retired-network-diagram.md) (reference only; the code was removed in 5.78.0)
 
 ## Gotchas: what each part covers
 
 [Part 1](gotchas-1.md):
 
-- Network diagram (owner decision, 5.72.0, made the default in 5.77.0): the app draws its diagrams wit…
+- Network diagram (owner decision, 5.72.0, made the default in 5.78.0): the app draws its diagrams wit…
 - Site map links (owner request: ports must be clear and never sit on a line): `SWSiteMap.layout` give…
 - Site map like a monitoring map (owner request, 5.75.0: "like Auvik"): every `siteMapModel()` link ge…
 - Site map link clean-up (`siteMapModel`): a neighbour on a logical interface (`logical()`: VLAN/loopb…
@@ -46,7 +48,7 @@ Give a new rule the next free number (rule 1 if `rules/` does not exist yet), pu
 - Headers are pinned by `pinHeaders()` after every `renderContent()` on pages that scroll
 - Elements that use `display:flex` (such as `.site-link-row`) override the `hidden`
 - Dropdowns are in-app (owner request): the `ui-pickers` script at the end of index.html opens a style…
-- Repository move (5.75.1): the updater accepts release downloads under `TechSavage1989` or `TechSavag…
+- Repository move (5.75.1; feed on TechSavageWorks from 5.77.0): the updater accepts release downloads under `TechSavage1989` or `TechSavag…
 - The updater UI (`updateCardBody`, `updateWhatsNew`, `updateTransfer` in index.html) renders release
 - Hardware from ports (owner request: no blank faceplates): `portsModel()` in hardware.js names the mo…
 - Links from configurations (`configLinks` in index.html): only the closest name matches count, LAG

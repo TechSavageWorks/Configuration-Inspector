@@ -2,6 +2,9 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
+  <!-- Content-Security-Policy (5.77.0): text from imported configurations can never load or send
+       anything outside the app. Only the NetBox device-type catalog may be fetched. See docs/agents. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com/repos/netbox-community/devicetype-library/; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f1f4f9">
   <meta name="description" content="Explore firewall and switch configurations locally. Inspect interfaces, policies, NAT, objects, routing, and VPN settings.">
@@ -1012,7 +1015,7 @@ body{font-size:14px}.brand-mark{background:linear-gradient(145deg,#287dc6,#15578
       <div id="page-heading"></div>
       <div id="workspace-tabs"></div><div id="workspace-notice"></div>
       <div id="content"></div>
-      <footer class="page-footer"><span id="version-label">Config Inspector 5.77.0</span></footer>
+      <footer class="page-footer"><span id="version-label">Config Inspector 5.78.0</span></footer>
     </main>
   </div>
   <input type="file" id="import-file" multiple accept=".exp,.txt,.json,.conf,.cfg,.xml,.tar,.set,.log,.backup,.rsc,.xlsx,.csv,.vssx,.vstx,.vsdx,.vss" hidden>
@@ -4624,7 +4627,7 @@ function pJ(L,pan){const d=E(),I={},R={},T={};
 (function(root,factory){'use strict';root.SWAppStorage=factory(root);})(typeof window!=='undefined'?window:globalThis,function(root){
   'use strict';
   var KEYS=['config-studio.theme','config-inspector-device-specs-v1','config-inspector-auto-specs','config-inspector-recent-pending','config-inspector-nav-collapsed',
-    // Left by the diagram tool removed in 5.77.0; nothing reads them now.
+    // Left by the diagram tool removed in 5.78.0; nothing reads them now.
     'config-inspector-diagram-edits','config-inspector-diagram-meta','config-inspector-stencil-choice','config-inspector-stencil-points','config-inspector-paper','config-inspector-link-styles','config-inspector-hardware-pack','config-inspector-nds-optics','config-inspector-labs'];
   function create(options){
     options=options||{};var bridge=options.bridge||root.chrome&&root.chrome.webview,storage=options.storage,pending=new Map();
@@ -6600,7 +6603,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
 <script id="app-updates">
 (function(root,factory){'use strict';root.SWUpdates=factory(root);})(typeof window!=='undefined'?window:globalThis,function(root){
   'use strict';
-  var repository='https://github.com/TechSavage1989/Configuration-Inspector',maxWorkspace=96*1024*1024;
+  var repository='https://github.com/TechSavageWorks/Configuration-Inspector',maxWorkspace=96*1024*1024;
   function presentation(value){
     var v=value||{},phase=v.error?'error':v.state||'idle',size=Number(v.size),bytes=Number(v.bytes);
     size=Number.isFinite(size)&&size>0?size:0;bytes=Number.isFinite(bytes)&&bytes>0?Math.min(bytes,size||bytes):0;
@@ -6627,7 +6630,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     return {compareText:compareText,compareMode:['records','text','fields'].includes(data.compareMode)?data.compareMode:'records',models:models.slice(0,data.count),model:data.selected<0?null:models[data.selected],comparison:data.comparison<0?null:models[data.comparison],view:typeof data.view==='string'?data.view:'overview',scope:typeof data.scope==='string'?data.scope:'',categoryTabs:data.categoryTabs&&typeof data.categoryTabs==='object'&&!Array.isArray(data.categoryTabs)?data.categoryTabs:{},showUnassigned:!!data.showUnassigned,showEmpty:!!data.showEmpty};
   }
   function create(options){
-    options=options||{};var bridge=options.bridge||root.chrome&&root.chrome.webview,native=!!(bridge&&typeof bridge.postMessage==='function'&&typeof bridge.addEventListener==='function'),state={current:'5.77.0',state:'idle',message:'',automatic:true,busy:false,ready:false,available:false},handlers={},restoring=false,installing=false;
+    options=options||{};var bridge=options.bridge||root.chrome&&root.chrome.webview,native=!!(bridge&&typeof bridge.postMessage==='function'&&typeof bridge.addEventListener==='function'),state={current:'5.78.0',state:'idle',message:'',automatic:true,busy:false,ready:false,available:false},handlers={},restoring=false,installing=false;
     var commands=['update-ui-ready','update-status','update-check','update-download','update-later','update-auto-on','update-auto-off','update-restored','update-restore-failed'];
     function request(command){if(!native)throw new Error('Built-in updates are available in the Windows desktop edition.');if(!commands.includes(command))throw new Error('Unknown update action.');bridge.postMessage(command);}
     if(native)bridge.addEventListener('message',async function(event){
@@ -9304,7 +9307,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     return '<div class="site-page">'+tabs+summary+panels[current]+'</div>';
   }
   // Kept current by scripts/version.py, which replaces the release string on each bump.
-  var APP_VERSION='5.77.0';
+  var APP_VERSION='5.78.0';
   // Client report: one section per open configuration. Port states use the same
   // classification as Interfaces at a glance, evaluated with each model active.
   function withModel(m,fn){var saved={model:state.model,usage:state.interfaceUsageCache,recordMap:state.recordMap};state.model=m;state.interfaceUsageCache=null;state.recordMap=new Map(m.records.map(function(r){return [r.id,r];}));try{return fn();}finally{state.model=saved.model;state.interfaceUsageCache=saved.usage;state.recordMap=saved.recordMap;}}
@@ -9992,7 +9995,7 @@ Observed: `+t.liveState}],a=fd(e,o,u,"Port inventory",i,r.ports,"inventory");r.l
     }
   }
   function showHelp(){
-    openModal(modalHeader('About Config Inspector','Firewall and switch configuration explorer / version 5.77.0')+
+    openModal(modalHeader('About Config Inspector','Firewall and switch configuration explorer / version 5.78.0')+
       '<div class="modal-body"><div class="help-section"><h3>Open and explore</h3><p>Import SonicWall EXP, FortiGate FortiOS text, Palo Alto configuration XML, Sophos Firewall XML or export TAR, Aruba AOS or AOS-CX text, Cisco IOS or NX-OS text, Juniper Junos text or XML, Meraki API JSON, or a JSON snapshot exported by this application. The device type is detected automatically. You can also drop a file anywhere in the window. Select an interface or record for a plain-language explanation and key facts. Related objects show their IP addresses or service ports. Advanced details contains all original fields. Use Copy summary for readable facts and Back to return from a related item.</p></div>'+
       '<div class="help-section"><h3>Configuration sections</h3><p>Choose a root section in the sidebar, then select one of its indented subsections. Each subsection opens its own page. Routes, objects, members and other primary definitions appear before related settings. Security pages are grouped by function, including web, applications, files, intrusion prevention and SSL/TLS inspection. Certificate objects remain under Certificates. Empty subsections are hidden by default. Use View options to show empty sections, or Configuration sections and All original fields to inspect untranslated settings. Configuration context, search and table filters apply to the selected view.</p></div>'+
       '<div class="help-section"><h3>Choose access rule zones</h3><p>In Access Rules, choose From zone and To zone independently. All zones leaves that side unrestricted. Swap reverses the direction. Clear zone filters removes the pair while keeping the table filters. Search, configured state, and IP version filters combine with the pair, and CSV includes all matching rules. A matrix cell selects its zone pair. Interface and zone details offer outgoing and incoming rules.</p></div>'+

@@ -1,7 +1,7 @@
 # Retired: the app's own network diagram
 
 Config Inspector drew its own network diagrams (`webview/diagram.js`, vendor stencils, hardware packs and a diagram
-editor) until 5.75.1. In 5.77.0 the NetworkDiagramStudio engine became the Network diagram and that code was removed
+editor) until 5.75.1. In 5.78.0 the NetworkDiagramStudio engine became the Network diagram and that code was removed
 (owner decision, 5.72.0: one diagram engine for both apps). These notes were the rules for the removed code. They no
 longer apply to this repository, but they record what the owner asked of a diagram: use them when a drawing problem
 is fixed in NetworkDiagramStudio. The code is in the history at tag `v5.75.1`.

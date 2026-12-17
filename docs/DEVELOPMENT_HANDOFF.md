@@ -1,6 +1,6 @@
 # Configuration Inspector development handoff
 
-## 5.77.0 — Network diagram on NetworkDiagramStudio's engine; the old drawing removed
+## 5.78.0 — Network diagram on NetworkDiagramStudio's engine; the old drawing removed
 
 - `netdiagram` is in the sidebar whenever `siteMapAvailable()` (no preview flag; `NDS_ON`, `DIAGRAM_ON`,
   `setNdsPreview` and the App settings "Preview features" section are gone). A stored `diagram` view opens it.
@@ -20,6 +20,18 @@
 - Next: owner check of a Visio download from a real site; then split index.html into modules.
 
 - Documentation (Dec 6 2026, docs only, no version change): README.md moved to the shared showcase layout of docs/REPOSITORY_STANDARDS.md (logo in docs/images/logo.png, resized from webview/icon.png; long walkthroughs in collapsible blocks); the standard file was updated to the shared version.
+
+## 5.77.0 — Update feed on TechSavageWorks, Content-Security-Policy, docs-only builds skip Windows
+
+- `repository`, `repositoryURL` and `feedURL` in `webview/update_protocol.h` (and the UI link in `updates.js`)
+  now use `TechSavageWorks/Configuration-Inspector`. `repositoryURLs` still accepts release downloads under either
+  owner, new name first; `safeURL` still allows GitHub's `api.github.com/repositories/<id>` redirect.
+  `backfill_portable.py` defaults to the new name. Copies older than 5.77.0 keep using the old feed via GitHub's redirect.
+- `webview/index.html` has a `<meta http-equiv="Content-Security-Policy">` right after the charset (rule 2 in
+  `docs/agents/rules/001-010.md`). `tests/csp-browser.cjs` (core set) loads the app with no violations and checks
+  outside requests are refused.
+- `build-release.yml` has a `plan` job (`scripts/windows_build_needed.py`, rule 3): docs-only changes and pushes
+  to `main` whose VERSION is already released skip `route`/`windows`; `publish` still runs for portable backfill.
 
 ## 5.76.0 — report options and client workbook (Excel)
 

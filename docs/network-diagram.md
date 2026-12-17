@@ -1,7 +1,7 @@
 # Network diagram
 
 **Network diagram** (sidebar, under **Site map**) draws documentation pages for the site from the configurations and
-monitoring exports you have open. Since 5.77.0 it is a regular feature: it uses the same diagram engine as
+monitoring exports you have open. Since 5.78.0 it is a regular feature: it uses the same diagram engine as
 NetworkDiagramStudio, so both apps draw the same pages from the same files.
 
 ## What it draws
@@ -39,7 +39,7 @@ site is drawn. They are drawn again when you open or close a file.
 ## The earlier diagram tool
 
 Config Inspector 5.75.1 and earlier had a diagram tool of its own (switched off from 5.69.0), with an editor, vendor
-Visio stencils and hardware packs. It was removed in 5.77.0 in favour of the shared engine. Stencil files, hardware
+Visio stencils and hardware packs. It was removed in 5.78.0 in favour of the shared engine. Stencil files, hardware
 packs and diagram edits saved by it are no longer used. Its code is in the repository history at tag `v5.75.1`, and
 the owner's requests for it are kept for diagram work in
 [agents/retired-network-diagram.md](agents/retired-network-diagram.md).

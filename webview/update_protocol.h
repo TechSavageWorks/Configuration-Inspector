@@ -12,17 +12,17 @@
 #include <vector>
 
 namespace ci_update {
-inline constexpr const char* repository="TechSavage1989/Configuration-Inspector";
-inline constexpr const char* repositoryURL="https://github.com/TechSavage1989/Configuration-Inspector";
-inline constexpr const char* feedURL="https://api.github.com/repos/TechSavage1989/Configuration-Inspector/releases/latest";
-// The repository is moving from the TechSavage1989 account to the TechSavageWorks
-// organization (same name). GitHub then reports asset URLs under the new owner and
-// answers the feed URL with a 301 to api.github.com/repositories/<id>/..., which
-// safeURL already allows (host check only). Release URLs under either owner are
-// official; the feed and repository URLs above stay on the old owner, which redirects.
+inline constexpr const char* repository="TechSavageWorks/Configuration-Inspector";
+inline constexpr const char* repositoryURL="https://github.com/TechSavageWorks/Configuration-Inspector";
+inline constexpr const char* feedURL="https://api.github.com/repos/TechSavageWorks/Configuration-Inspector/releases/latest";
+// The repository moved from the TechSavage1989 account to the TechSavageWorks
+// organization (same name). From 5.77.0 the feed asks the new owner directly instead of
+// relying on GitHub's redirect. Release URLs under either owner stay official, so a
+// release whose assets GitHub still reports under the old owner installs too; if GitHub
+// answers with a 301 to api.github.com/repositories/<id>/..., safeURL allows it (host check).
 inline constexpr std::array<const char*,2> repositoryURLs={
- "https://github.com/TechSavage1989/Configuration-Inspector",
- "https://github.com/TechSavageWorks/Configuration-Inspector"};
+ "https://github.com/TechSavageWorks/Configuration-Inspector",
+ "https://github.com/TechSavage1989/Configuration-Inspector"};
 inline constexpr const char* assetName="Config_Inspector.exe";
 inline constexpr uint64_t maxBinary=64ull*1024*1024;
 inline constexpr uint64_t maxWorkspace=96ull*1024*1024;

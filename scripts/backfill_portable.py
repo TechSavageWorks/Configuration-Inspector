@@ -7,9 +7,9 @@ import subprocess
 import tempfile
 from package_portable import EXE, ZIP, SIDECAR, build, sha256, verify
 
-# The repository is moving from the TechSavage1989 account to the TechSavageWorks
+# The repository moved from the TechSavage1989 account to the TechSavageWorks
 # organization (same name). Both are official; CI passes the current one.
-OFFICIAL_REPOSITORIES = ('TechSavage1989/Configuration-Inspector', 'TechSavageWorks/Configuration-Inspector')
+OFFICIAL_REPOSITORIES = ('TechSavageWorks/Configuration-Inspector', 'TechSavage1989/Configuration-Inspector')
 
 
 def current_repository(environ=os.environ):
