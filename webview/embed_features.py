@@ -99,6 +99,18 @@ end = source.index('</script>', start)
 engine = (root / 'nds_engine.js').read_text(encoding='utf-8')
 assert '</script' not in engine.lower()
 source = source[:start] + marker + '\n' + engine + '\n' + source[end:]
+# The application's own code and styles, edited in these files and copied in whole (no added line breaks), so the
+# single-file build stays the one artifact the app and the tests load.
+for tag, block_id, filename in [('style', 'app-styles', 'app.css'), ('script', 'app-core', 'core.js'),
+                                ('script', 'app-importers', 'importers.js'), ('script', 'app-demo', 'demo.js'),
+                                ('script', 'app-main', 'app.js'), ('script', 'ui-pickers', 'ui_pickers.js')]:
+    marker = '<' + tag + ' id="' + block_id + '">'
+    assert source.count(marker) == 1, 'Expected one ' + marker + ' in index.html'
+    start = source.index(marker) + len(marker)
+    end = source.index('</' + tag + '>', start)
+    body = (root / filename).read_text()  # same default encoding as the page itself, so bytes round-trip on Windows too
+    assert '</' + tag not in body.lower(), filename + ' must not contain </' + tag
+    source = source[:start] + body + source[end:]
 # One canonical icon for the browser favicon and rendered app identity.
 icon = base64.b64encode((root / 'icon.svg').read_text(encoding='utf-8').encode('utf-8')).decode('ascii')
 source = re.sub(r'<link\b[^>]*\brel=["\']icon["\'][^>]*>', '', source, flags=re.IGNORECASE)

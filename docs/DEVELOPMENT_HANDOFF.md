@@ -1,5 +1,14 @@
 # Configuration Inspector development handoff
 
+## index.html split into source files (no version change)
+
+- The inline application code and styles moved out of `webview/index.html` into `webview/app.js` (UI controller,
+  about 600 KB), `app.css` (main styles), `core.js` (SWCore), `importers.js` (SWImporters), `demo.js` and
+  `ui_pickers.js`. `embed_features.py` copies each in whole between `<script id="app-main">` (and the other ids) and
+  its closing tag, so the built page is byte-for-byte what it was apart from the new `id` attributes. Edit the
+  source files, run `python3 webview/embed_features.py`; CI fails if index.html drifts.
+- Next step if wanted: split `app.js` by page (site map, network diagram, comparison pages) into more modules.
+
 ## 5.79.0 — Troubleshoot page (address lookup and path trace)
 
 - `webview/troubleshoot.js` (embedded `troubleshoot`, `window.SWTroubleshoot`): IPv4 prefix parsing (CIDR, dotted and
